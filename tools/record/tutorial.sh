@@ -63,12 +63,12 @@ step 07-cross-sc cure publish --target win-x64 --mode self-contained
 step 07-cross-smoke cure smoke --publish-dir artifacts/publish/win-x64/self-contained
 
 cp Program.cs "$OUT/Program-original.cs"
-sed -i 's|app.MapHealthChecks("/health/live");|app.MapGet("/time", () => System.Text.Json.JsonSerializer.Serialize(new { now = DateTime.UtcNow }));\napp.MapHealthChecks("/health/live");|' Program.cs
+sed -i 's|await app.RunAsync();|app.MapGet("/time", () => System.Text.Json.JsonSerializer.Serialize(new { now = DateTime.UtcNow }));\n\nawait app.RunAsync();|' Program.cs
 step 08-incompatible cure publish --target linux-x64
 step 08-fallback cure publish --target linux-x64 --allow-fallback self-contained
 cp "$OUT/Program-original.cs" Program.cs
-sed -i 's|app.MapHealthChecks("/health/live");|app.MapGet("/time", () => new TimeInfo(DateTime.UtcNow));\napp.MapHealthChecks("/health/live");|; s|\[JsonSerializable(typeof(Greeting))\]|[JsonSerializable(typeof(Greeting))]\n[JsonSerializable(typeof(TimeInfo))]|' Program.cs
-printf '\npublic sealed record TimeInfo(DateTime Now);\n' >> Program.cs
+sed -i 's|await app.RunAsync();|app.MapGet("/time", () => new TimeInfo(DateTime.UtcNow));\n\nawait app.RunAsync();|' Program.cs
+printf 'namespace Hello;\n\npublic record TimeInfo(DateTime Now);\n' > TimeInfo.cs
 step 08-fixed cure publish --target linux-x64
 
 cd "$ROOT/work"

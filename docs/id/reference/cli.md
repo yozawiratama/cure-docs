@@ -16,6 +16,7 @@ cure <command> [options]
 | `cure diagnostics` | Bangun dengan profil strict dan ringkas temuan |
 | `cure benchmark` | Jalankan proyek benchmark |
 | `cure autoimport resolve --rsp <file>` | Resolusi AutoImport. Dipanggil oleh build, bukan oleh kamu |
+| `cure json resolve --rsp <file>` | Menulis context JSON untuk record proyek API. Dipanggil oleh build, bukan oleh kamu |
 
 ## Opsi global
 
@@ -101,7 +102,8 @@ variabel .NET dihapus.
 | `not-run` | Tidak ada lingkungan yang cocok | 7 |
 
 Aplikasimu harus menangani `--smoke`: nyalakan, buktikan siap, cetak sesuatu, keluar 0. Templat sudah
-menyediakannya.
+menyediakannya: di proyek API `CureApp.Build` yang menanganinya (memanggil `/health/live` dan keluar 1
+bila gagal), dan templat worker punya cabangnya di `Program.cs`.
 
 ## Kode keluar
 

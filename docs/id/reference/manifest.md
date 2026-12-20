@@ -47,11 +47,11 @@ dipublish di masing-masing sistem.
   "nativeDependencyDiscovery": "not-available",
   "nativeDependencies": null,
   "artifacts": [
-    { "path": "Hello.exe", "bytes": 12674560, "category": "MainExecutable", "sha256": "85dd17e0…" },
-    { "path": "Hello.pdb", "bytes": 54644736, "category": "Symbols", "sha256": "0d2a47ee…" }
+    { "path": "Hello.exe", "bytes": 12710400, "category": "MainExecutable", "sha256": "befe2e26…" },
+    { "path": "Hello.pdb", "bytes": 54800384, "category": "Symbols", "sha256": "cff00a2b…" }
   ],
-  "mainExecutableBytes": 12674560,
-  "totalBytes": 67319578,
+  "mainExecutableBytes": 12710400,
+  "totalBytes": 67511066,
   "compatibilityWarnings": [],
   "cleanEnvironmentTest": {
     "status": "passed-unclean",

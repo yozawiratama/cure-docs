@@ -59,41 +59,52 @@ cd Hello
 Hello.csproj
 Hello.slnx
 Program.cs
-Greeter.cs
+Greeting.cs
 appsettings.json
 cure.json
-cure/                      ← milik Cure: props, konfigurasi analyzer, DLL analyzer
+cure/                      ← milik Cure: props, targets, CureApp.cs, konfigurasi analyzer, DLL analyzer
 tests/Hello.Tests/         ← satu tes yang sudah lulus
 ```
 
-`Program.cs` pendek dan sudah memuat tiga keputusan yang membuatnya lolos NativeAOT:
+`Program.cs` adalah seluruh aplikasinya:
 
 ```csharp
-// CreateSlimBuilder: a minimal host that is compatible with trimming and NativeAOT.
-var builder = WebApplication.CreateSlimBuilder(args);
-builder.Services.ConfigureHttpJsonOptions(options =>
-    options.SerializerOptions.TypeInfoResolverChain.Insert(0, AppJsonContext.Default));
-builder.Services.AddHealthChecks();
+var app = CureApp.Build(args);
 
-var app = builder.Build();
+app.MapGet("/", () => Greeting.For("Hello"));
 
-app.MapGet("/", () => Greeter.For("Hello"));
-app.MapHealthChecks("/health/live");
+await app.RunAsync();
 ```
 
-Di bagian bawah berkas:
+`Greeting.cs` adalah data yang dikembalikannya:
 
 ```csharp
-// JSON serialization through the source generator: no reflection, safe for NativeAOT.
-[JsonSerializable(typeof(Greeting))]
-internal sealed partial class AppJsonContext : JsonSerializerContext;
+namespace Hello;
+
+public record Greeting(string Service, string Status)
+{
+    public static Greeting For(string service) => new(service, "ok");
+}
 ```
 
-Ingat baris `[JsonSerializable]` ini. Di [tutorial 5](/id/tutorial/05-refusal) kamu akan sengaja
-melanggarnya.
+Tidak ada builder, tidak ada baris `using`, dan tidak ada pendaftaran JSON, karena tiga hal terjadi di
+luar dua berkas ini:
 
-Ada juga cabang `--smoke`: aplikasi menyala di port acak, memanggil `/health/live` miliknya sendiri,
-mencetak `smoke: ok`, lalu keluar. `cure smoke` memakai cabang ini.
+| Apa | Tempatnya | Cara mengambil alih |
+|---|---|---|
+| Host: builder ramping yang kompatibel NativeAOT, health check, `/health/live` | `cure/CureApp.cs`, ASP.NET Core biasa yang bisa kamu baca | Tulis builder sendiri, atau pakai `CureApp.Build(args, builder => ...)` untuk menambah layanan |
+| JSON tanpa refleksi: setiap `record` di proyek didaftarkan, berikut bentuk larik dan list-nya | `obj/.../CureJsonContext.g.cs`, ditulis `cure` sebelum setiap kompilasi | Setel `<CureJson>false</CureJson>` dan tulis `JsonSerializerContext` sendiri |
+| Mode `--smoke`: menyala di port acak, memanggil `/health/live`, mencetak `smoke: ok`, keluar 0 | `cure/CureApp.cs` | Tangani `--smoke` sendiri sebelum `RunAsync()` |
+
+Namespace proyek diimpor di semua berkas lewat satu baris `<Using Include="Hello" />` di
+`Hello.csproj`.
+
+::: warning Build membutuhkan CLI `cure`
+Karena pendaftaran JSON ditulis sebelum kompilasi, `dotnet build` biasa hanya jalan di mesin yang
+punya `cure`. Tanpanya build berhenti dengan `LJS9001`; hasil lama tidak pernah dikompilasi.
+:::
+
+Di [tutorial 5](/id/tutorial/05-refusal) kamu akan melihat apa yang terjadi kalau JSON melewati jalur ini.
 
 ## Bangun
 

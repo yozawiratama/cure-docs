@@ -99,6 +99,8 @@ An example and its fix are in [tutorial 5](/tutorial/05-refusal).
 | `LAI0007` | reserved. 0.1 does not emit it; the case falls to `CS0103`/`CS0246` | write a normal `using` |
 | `LAI9001` | `dotnet build` could not find `cure` | use `cure build` or put `cure` on PATH |
 | `LAI9002` | resolution failed; see the `LAI` lines above it | fix the findings above it |
+| `LJS9001` | an API project lets Cure write its JSON context, and `dotnet build` could not find `cure` | use `cure build`, put `cure` on PATH, or set `<CureJson>false</CureJson>` and write the context by hand |
+| `LJS9002` | `cure json resolve` failed; see the message above it | fix what the message names |
 
 ## Language of the messages
 

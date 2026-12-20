@@ -99,6 +99,8 @@ Contoh dan perbaikannya ada di [tutorial 5](/id/tutorial/05-refusal).
 | `LAI0007` | dicadangkan. 0.1 belum memancarkannya; kasusnya jatuh ke `CS0103`/`CS0246` | tulis `using` biasa |
 | `LAI9001` | `cure` tidak ditemukan oleh `dotnet build` | pakai `cure build` atau pasang `cure` di PATH |
 | `LAI9002` | resolusi gagal; lihat `LAI` di atasnya | perbaiki temuan di atasnya |
+| `LJS9001` | proyek API menyerahkan context JSON ke Cure, dan `cure` tidak ditemukan oleh `dotnet build` | pakai `cure build`, pasang `cure` di PATH, atau setel `<CureJson>false</CureJson>` dan tulis context sendiri |
+| `LJS9002` | `cure json resolve` gagal; lihat pesan di atasnya | perbaiki yang disebut pesan itu |
 
 ## Bahasa pesan
 

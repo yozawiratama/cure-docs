@@ -59,41 +59,52 @@ cd Hello
 Hello.csproj
 Hello.slnx
 Program.cs
-Greeter.cs
+Greeting.cs
 appsettings.json
 cure.json
-cure/                      ← owned by Cure: props, analyzer configuration, analyzer DLL
+cure/                      ← owned by Cure: props, targets, CureApp.cs, analyzer configuration, analyzer DLL
 tests/Hello.Tests/         ← one test that already passes
 ```
 
-`Program.cs` is short and already holds the three decisions that make it pass NativeAOT:
+`Program.cs` is the whole application:
 
 ```csharp
-// CreateSlimBuilder: a minimal host that is compatible with trimming and NativeAOT.
-var builder = WebApplication.CreateSlimBuilder(args);
-builder.Services.ConfigureHttpJsonOptions(options =>
-    options.SerializerOptions.TypeInfoResolverChain.Insert(0, AppJsonContext.Default));
-builder.Services.AddHealthChecks();
+var app = CureApp.Build(args);
 
-var app = builder.Build();
+app.MapGet("/", () => Greeting.For("Hello"));
 
-app.MapGet("/", () => Greeter.For("Hello"));
-app.MapHealthChecks("/health/live");
+await app.RunAsync();
 ```
 
-At the bottom of the file:
+`Greeting.cs` is the data it returns:
 
 ```csharp
-// JSON serialization through the source generator: no reflection, safe for NativeAOT.
-[JsonSerializable(typeof(Greeting))]
-internal sealed partial class AppJsonContext : JsonSerializerContext;
+namespace Hello;
+
+public record Greeting(string Service, string Status)
+{
+    public static Greeting For(string service) => new(service, "ok");
+}
 ```
 
-Remember this `[JsonSerializable]` line. In [tutorial 5](/tutorial/05-refusal) you will break it on
-purpose.
+There is no builder, no `using` line, and no JSON registration, because three things happen outside
+these two files:
 
-There is also a `--smoke` branch: the application starts on a random port, calls its own
-`/health/live`, prints `smoke: ok`, and exits. `cure smoke` uses that branch.
+| What | Where it lives | How to take it back |
+|---|---|---|
+| The host: a slim NativeAOT-compatible builder, health checks, `/health/live` | `cure/CureApp.cs`, plain ASP.NET Core you can read | Write the builder yourself, or pass `CureApp.Build(args, builder => ...)` to add services |
+| JSON without reflection: every `record` in the project is registered, with its array and list forms | `obj/.../CureJsonContext.g.cs`, written by `cure` before each compile | Set `<CureJson>false</CureJson>` and write your own `JsonSerializerContext` |
+| The `--smoke` mode: start on a random port, call `/health/live`, print `smoke: ok`, exit 0 | `cure/CureApp.cs` | Handle `--smoke` yourself before `RunAsync()` |
+
+The project's own namespace is imported everywhere by one `<Using Include="Hello" />` line in
+`Hello.csproj`.
+
+::: warning The build needs the `cure` CLI
+Because the JSON registration is written before compilation, a plain `dotnet build` works only where
+`cure` is installed. Without it the build stops with `LJS9001`; it never compiles an old result.
+:::
+
+In [tutorial 5](/tutorial/05-refusal) you will see what happens when JSON goes around this.
 
 ## Build
 

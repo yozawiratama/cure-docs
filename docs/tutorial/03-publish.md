@@ -62,14 +62,14 @@ Target:      win-x64
 Mode:        native-aot
 Runtime:     no .NET Runtime/CoreCLR/JIT; native OS dependencies may remain
 
-Main executable:       12.09 MB (12,674,560 B)
+Main executable:       12.12 MB (12,710,400 B)
 Application files:     0 B (0 B)
 Runtime components:    0 B (0 B)
 Native dependencies:   0 B (0 B)
-Symbols/debug files:   52.11 MB (54,644,736 B)
+Symbols/debug files:   52.26 MB (54,800,384 B)
 Other files:           282 B (282 B)
 -----------------------------------------------
-Total publish output:  64.20 MB (67,319,578 B)  [5 files]
+Total publish output:  64.38 MB (67,511,066 B)  [5 files]
 
 ReadyToRun:            disabled
 Self-contained:        not applicable (NativeAOT)
@@ -91,14 +91,14 @@ Target:      linux-x64
 Mode:        native-aot
 Runtime:     no .NET Runtime/CoreCLR/JIT; native OS dependencies may remain
 
-Main executable:       12.27 MB (12,862,568 B)
+Main executable:       12.29 MB (12,883,608 B)
 Application files:     0 B (0 B)
 Runtime components:    0 B (0 B)
 Native dependencies:   0 B (0 B)
-Symbols/debug files:   24.66 MB (25,856,864 B)
+Symbols/debug files:   24.75 MB (25,956,800 B)
 Other files:           282 B (282 B)
 -----------------------------------------------
-Total publish output:  36.93 MB (38,719,714 B)  [5 files]
+Total publish output:  37.04 MB (38,840,690 B)  [5 files]
 
 ReadyToRun:            disabled
 Self-contained:        not applicable (NativeAOT)
@@ -147,10 +147,10 @@ ls -l artifacts/publish/linux-x64/native-aot
 
 ```text [Windows]
          119  appsettings.json
-       2,888  cure-publish.json
+       2,890  cure-publish.json
          110  cure.json
-  12,674,560  Hello.exe
-  54,644,736  Hello.pdb
+  12,710,400  Hello.exe
+  54,800,384  Hello.pdb
           53  Hello.staticwebassets.endpoints.json
 ```
 

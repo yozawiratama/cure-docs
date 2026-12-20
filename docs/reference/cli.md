@@ -16,6 +16,7 @@ cure <command> [options]
 | `cure diagnostics` | Build with the strict profile and summarise the findings |
 | `cure benchmark` | Run the benchmark project |
 | `cure autoimport resolve --rsp <file>` | AutoImport resolution. Called by the build, not by you |
+| `cure json resolve --rsp <file>` | Writes the JSON context for the records of an API project. Called by the build, not by you |
 
 ## Global options
 
@@ -100,7 +101,8 @@ the .NET variables removed.
 | `not-run` | No suitable environment | 7 |
 
 Your application has to handle `--smoke`: start, prove it is ready, print something, exit 0. The
-templates already do.
+templates already do: in an API project `CureApp.Build` handles it (it calls `/health/live` and exits
+1 when that fails), and the worker template has the branch in `Program.cs`.
 
 ## Exit codes
 

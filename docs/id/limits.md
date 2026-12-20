@@ -57,6 +57,14 @@ bukan mesin terpisah. Mesin yang sungguh terpisah baru ada lewat CI.
 - **NativeAOT tidak bisa lintas sistem operasi.** Target `linux-*` dibangun di Linux; `win-*` di Windows.
 - **Biner native tetap bergantung pada OS tujuan**: libc, dan saat jalan libicu serta OpenSSL.
 - **Analyzer berbasis pola.** `CURE1003` dan `CURE2001` heuristik dan tidak mengikuti alur antar-metode.
+- **Context JSON yang dihasilkan mengikuti konvensi, bukan endpoint-mu.** Ia mendaftarkan setiap `record`
+  di proyek API, berikut bentuk larik, `List<T>`, dan `IEnumerable<T>`. Class, record generik, dan bentuk
+  koleksi lain tidak didaftarkan; mengembalikannya dari endpoint gagal saat jalan dengan galat
+  `JsonTypeInfo`. Tambahkan sendiri lewat `CureJsonContext` parsial, atau setel `<CureJson>false</CureJson>`.
+- **Proyek API membutuhkan CLI `cure` saat build**, karena context JSON ditulis sebelum kompilasi.
+  Itu termasuk build di CI dan Docker.
+- **Baru templat API yang ringkas.** Templat worker masih memuat builder dan cabang `--smoke` di
+  `Program.cs`.
 - **AutoImport** hanya untuk anggota statis, hanya mode `strict`, dan belum terintegrasi dengan editor.
 - **Extension VS Code** tidak memberi IntelliSense atau debug.
 - **Bahasa.** Pesan terminal berbahasa Inggris atau Indonesia (`CURE_LANG=id`). Manifest, diagnostik

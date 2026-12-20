@@ -7,8 +7,7 @@ This is the core of Cure: **the mode never drops silently.**
 
 ## Write incompatible code
 
-Open `Program.cs` in the `Hello` project. Right above the line `app.MapHealthChecks("/health/live");`
-add:
+Open `Program.cs` in the `Hello` project. Right above the line `await app.RunAsync();` add:
 
 ```csharp
 app.MapGet("/time", () => System.Text.Json.JsonSerializer.Serialize(new { now = DateTime.UtcNow }));
@@ -35,11 +34,11 @@ cure publish --target linux-x64
 
 ```text [Windows]
 info: Publishing native-aot for win-x64 ...
-  C:\work\cure-try\Hello\Program.cs(13,27): warning IL2026: Using member 'System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, JsonSerializerOptions)' which has 'RequiresUnreferencedCodeAttribute' can break functionality when trimming application code. ...
-  C:\work\cure-try\Hello\Program.cs(13,27): warning IL3050: Using member 'System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, JsonSerializerOptions)' which has 'RequiresDynamicCodeAttribute' can break functionality when AOT compiling. ...
+  C:\work\cure-try\Hello\Program.cs(5,27): warning IL2026: Using member 'System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, JsonSerializerOptions)' which has 'RequiresUnreferencedCodeAttribute' can break functionality when trimming application code. ...
+  C:\work\cure-try\Hello\Program.cs(5,27): warning IL3050: Using member 'System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, JsonSerializerOptions)' which has 'RequiresDynamicCodeAttribute' can break functionality when AOT compiling. ...
 error: The application is not NativeAOT-compatible yet: 4 blocker(s).
   IL2026: Using member 'System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, JsonSerializerOptions)' ...
-      at C:\work\cure-try\Hello\Program.cs(13,27)
+      at C:\work\cure-try\Hello\Program.cs(5,27)
   ...
 
 No artifact was declared valid; the mode was NOT lowered automatically.
@@ -51,11 +50,11 @@ Options:
 
 ```text [Linux]
 info: Publishing native-aot for linux-x64 ...
-  /home/dev/work/cure-try/Hello/Program.cs(13,27): warning IL2026: Using member 'System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, JsonSerializerOptions)' which has 'RequiresUnreferencedCodeAttribute' can break functionality when trimming application code. ...
-  /home/dev/work/cure-try/Hello/Program.cs(13,27): warning IL3050: Using member 'System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, JsonSerializerOptions)' which has 'RequiresDynamicCodeAttribute' can break functionality when AOT compiling. ...
+  /home/dev/work/cure-try/Hello/Program.cs(5,27): warning IL2026: Using member 'System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, JsonSerializerOptions)' which has 'RequiresUnreferencedCodeAttribute' can break functionality when trimming application code. ...
+  /home/dev/work/cure-try/Hello/Program.cs(5,27): warning IL3050: Using member 'System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, JsonSerializerOptions)' which has 'RequiresDynamicCodeAttribute' can break functionality when AOT compiling. ...
 error: The application is not NativeAOT-compatible yet: 4 blocker(s).
   IL2026: Using member 'System.Text.Json.JsonSerializer.Serialize<TValue>(TValue, JsonSerializerOptions)' ...
-      at /home/dev/work/cure-try/Hello/Program.cs(13,27)
+      at /home/dev/work/cure-try/Hello/Program.cs(5,27)
   ...
 
 No artifact was declared valid; the mode was NOT lowered automatically.
@@ -107,7 +106,7 @@ Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 Main executable:       158.50 KB (162,304 B)
 Runtime components:    104.83 MB (109,918,264 B)
 -----------------------------------------------
-Total publish output:  105.54 MB (110,669,203 B)  [339 files]
+Total publish output:  105.55 MB (110,678,683 B)  [339 files]
 
 Warnings:
 - Fallback from NativeAOT: NativeAOT not compatible: IL2026, IL3050 (4 blocker(s)).
@@ -128,7 +127,7 @@ Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 
 Main executable:       76.42 KB (78,256 B)
 -----------------------------------------------
-Total publish output:  104.62 MB (109,696,899 B)  [336 files]
+Total publish output:  104.62 MB (109,706,307 B)  [336 files]
 
 Warnings:
 - Fallback from NativeAOT: NativeAOT not compatible: IL2026, IL3050 (4 blocker(s)).
@@ -154,15 +153,16 @@ Replace the `/time` line with a version that uses a named type:
 app.MapGet("/time", () => new TimeInfo(DateTime.UtcNow));
 ```
 
-Register the type with the JSON source generator, at the bottom of `Program.cs`:
+Then create `TimeInfo.cs`:
 
 ```csharp
-[JsonSerializable(typeof(Greeting))]
-[JsonSerializable(typeof(TimeInfo))]
-internal sealed partial class AppJsonContext : JsonSerializerContext;
+namespace Hello;
 
-public sealed record TimeInfo(DateTime Now);
+public record TimeInfo(DateTime Now);
 ```
+
+That is all. The next build finds the new record and registers it for JSON by itself; there is no
+context class to edit.
 
 Publish again:
 
@@ -182,17 +182,17 @@ cure publish --target linux-x64
 
 ```text [Windows]
 Mode:        native-aot
-Main executable:       12.13 MB (12,720,640 B)
+Main executable:       12.19 MB (12,785,664 B)
 ```
 
 ```text [Linux]
 Mode:        native-aot
-Main executable:       12.31 MB (12,903,992 B)
+Main executable:       12.34 MB (12,937,752 B)
 ```
 
 :::
 
-Native again, and only 0.04 MB larger for one new endpoint.
+Native again, and less than 0.1 MB larger for one new endpoint.
 
 ## What to remember
 

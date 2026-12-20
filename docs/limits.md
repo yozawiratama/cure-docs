@@ -59,6 +59,14 @@ a separate machine. A truly separate machine only exists through CI.
 - **A native binary still depends on the destination OS**: libc, and at run time libicu and OpenSSL.
 - **The analyzers are pattern-based.** `CURE1003` and `CURE2001` are heuristics and do not follow flow
   across methods.
+- **The generated JSON context follows a convention, not your endpoints.** It registers every `record`
+  of an API project, with its array, `List<T>`, and `IEnumerable<T>` forms. Classes, generic records,
+  and other collection shapes are not registered; returning one from an endpoint fails at run time with
+  a `JsonTypeInfo` error. Add it yourself in a partial `CureJsonContext`, or set `<CureJson>false</CureJson>`.
+- **An API project needs the `cure` CLI at build time**, because the JSON context is written before
+  compilation. That includes CI and Docker builds.
+- **Only the API template is short.** The worker template still carries its builder and `--smoke`
+  branch in `Program.cs`.
 - **AutoImport** covers static members only, has only the `strict` mode, and is not integrated with
   editors.
 - **The VS Code extension** gives no IntelliSense or debugging.

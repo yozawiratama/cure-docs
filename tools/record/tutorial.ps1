@@ -75,11 +75,12 @@ Step '07-cross-sc' { cure publish --target linux-x64 --mode self-contained }
 Step '07-cross-smoke' { cure smoke --publish-dir artifacts\publish\linux-x64\self-contained }
 
 $prog = Get-Content Program.cs -Raw
-Set-Content Program.cs $prog.Replace('app.MapHealthChecks("/health/live");', "app.MapGet(`"/time`", () => System.Text.Json.JsonSerializer.Serialize(new { now = DateTime.UtcNow }));`napp.MapHealthChecks(`"/health/live`");")
+Set-Content Program.cs $prog.Replace('await app.RunAsync();', "app.MapGet(`"/time`", () => System.Text.Json.JsonSerializer.Serialize(new { now = DateTime.UtcNow }));`n`nawait app.RunAsync();")
 Step '08-incompatible' { cure publish --target win-x64 }
 Step '08-fallback' { cure publish --target win-x64 --allow-fallback self-contained }
-$fixed = $prog.Replace('app.MapHealthChecks("/health/live");', "app.MapGet(`"/time`", () => new TimeInfo(DateTime.UtcNow));`napp.MapHealthChecks(`"/health/live`");").Replace('[JsonSerializable(typeof(Greeting))]', "[JsonSerializable(typeof(Greeting))]`n[JsonSerializable(typeof(TimeInfo))]") + "`npublic sealed record TimeInfo(DateTime Now);`n"
+$fixed = $prog.Replace('await app.RunAsync();', "app.MapGet(`"/time`", () => new TimeInfo(DateTime.UtcNow));`n`nawait app.RunAsync();")
 Set-Content Program.cs $fixed
+Set-Content TimeInfo.cs "namespace Hello;`n`npublic record TimeInfo(DateTime Now);"
 Step '08-fixed' { cure publish --target win-x64 }
 Copy-Item Program.cs "$Root\out\08-Program-fixed.cs"
 

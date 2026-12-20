@@ -62,13 +62,13 @@ Mode:        self-contained
 Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 
 Main executable:       76.42 KB (78,256 B)
-Application files:     32.00 KB (32,768 B)
+Application files:     37.00 KB (37,888 B)
 Runtime components:    104.42 MB (109,496,808 B)
 Native dependencies:   0 B (0 B)
-Symbols/debug files:   34.05 KB (34,872 B)
+Symbols/debug files:   38.30 KB (39,224 B)
 Other files:           50.74 KB (51,956 B)
 -----------------------------------------------
-Total publish output:  104.61 MB (109,694,660 B)  [336 files]
+Total publish output:  104.62 MB (109,704,132 B)  [336 files]
 ```
 
 ```text [Linux]
@@ -78,13 +78,13 @@ Mode:        self-contained
 Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 
 Main executable:       158.50 KB (162,304 B)
-Application files:     31.50 KB (32,256 B)
+Application files:     37.00 KB (37,888 B)
 Runtime components:    104.83 MB (109,918,264 B)
 Native dependencies:   383.76 KB (392,968 B)
-Symbols/debug files:   33.83 KB (34,640 B)
+Symbols/debug files:   38.03 KB (38,940 B)
 Other files:           119.82 KB (122,698 B)
 -----------------------------------------------
-Total publish output:  105.54 MB (110,663,130 B)  [339 files]
+Total publish output:  105.55 MB (110,673,062 B)  [339 files]
 ```
 
 :::
