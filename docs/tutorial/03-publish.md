@@ -149,18 +149,18 @@ ls -l artifacts/publish/linux-x64/native-aot
          119  appsettings.json
        2,890  cure-publish.json
          110  cure.json
-  12,710,400  Hello.exe
-  54,800,384  Hello.pdb
+  13,178,880  Hello.exe
+  56,700,928  Hello.pdb
           53  Hello.staticwebassets.endpoints.json
 ```
 
 ```text [Linux]
--rwxr-xr-x 1 dev dev 12862568 Dec 20 17:24 Hello
--rwxr-xr-x 1 dev dev 25856864 Dec 20 17:24 Hello.dbg
--rw-r--r-- 1 dev dev       53 Dec 20 17:24 Hello.staticwebassets.endpoints.json
--rw-r--r-- 1 dev dev      119 Dec 20 17:23 appsettings.json
--rw-r--r-- 1 dev dev     3359 Dec 20 17:24 cure-publish.json
--rw-r--r-- 1 dev dev      110 Dec 20 17:23 cure.json
+-rwxr-xr-x 1 dev dev 13183224 Dec 20 20:28 Hello
+-rwxr-xr-x 1 dev dev 26868544 Dec 20 20:28 Hello.dbg
+-rw-r--r-- 1 dev dev       53 Dec 20 20:28 Hello.staticwebassets.endpoints.json
+-rw-r--r-- 1 dev dev      127 Dec 20 20:27 appsettings.json
+-rw-r--r-- 1 dev dev     3359 Dec 20 20:28 cure-publish.json
+-rw-r--r-- 1 dev dev      118 Dec 20 20:27 cure.json
 ```
 
 :::

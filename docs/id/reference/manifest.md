@@ -94,8 +94,8 @@ dipublish di masing-masing sistem.
     "libm.so.6"
   ],
   "artifacts": [
-    { "path": "Hello", "bytes": 12862568, "category": "MainExecutable", "sha256": "…" },
-    { "path": "Hello.dbg", "bytes": 25856864, "category": "Symbols", "sha256": "…" }
+    { "path": "Hello", "bytes": 13183224, "category": "MainExecutable", "sha256": "…" },
+    { "path": "Hello.dbg", "bytes": 26868544, "category": "Symbols", "sha256": "…" }
   ],
   "cleanEnvironmentTest": {
     "status": "passed-unclean",
