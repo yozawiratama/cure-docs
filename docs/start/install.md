@@ -3,6 +3,11 @@
 `cure` is not on nuget.org yet. You install it from a local feed built from its source. Every step is
 shown for PowerShell (Windows) and bash (Linux). macOS is not supported in 0.1 and has not been tested.
 
+::: warning On Windows, use PowerShell, not cmd
+The Windows commands on this site are written for PowerShell. `cure` itself also works in cmd, but steps
+such as `Remove-Item` and `Get-ChildItem` do not. If your prompt starts with `PS`, you are in PowerShell.
+:::
+
 ## Prerequisites
 
 ::: code-group

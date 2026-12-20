@@ -5,6 +5,11 @@
 Jalankan semua perintah dari folder kerjamu (`C:\work\cure-try` atau `~/work/cure-try`), yang dibuat di
 [halaman pasang](/id/start/install#_4-siapkan-folder-kerja).
 
+::: warning Di Windows, pakai PowerShell, bukan cmd
+Perintah Windows di situs ini ditulis untuk PowerShell. `cure` sendiri juga jalan di cmd, tetapi langkah
+seperti `Remove-Item` dan `Get-ChildItem` tidak. Kalau prompt-mu diawali `PS`, kamu ada di PowerShell.
+:::
+
 ## Buat proyek
 
 ::: code-group

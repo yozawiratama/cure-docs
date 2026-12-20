@@ -95,7 +95,7 @@ This command exits with code 6, because under the `strict` profile both findings
 ::: code-group
 
 ```powershell [PowerShell]
-cure build '-p:CureQualityProfile=strict' --no-incremental
+cure build -p:CureQualityProfile=strict --no-incremental
 ```
 
 ```bash [bash]
@@ -179,7 +179,7 @@ public static class Bad
 ::: code-group
 
 ```powershell [PowerShell]
-cure build '-p:CureQualityProfile=strict' --no-incremental
+cure build -p:CureQualityProfile=strict --no-incremental
 ```
 
 ```bash [bash]

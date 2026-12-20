@@ -5,6 +5,11 @@
 Run every command from your work folder (`C:\work\cure-try` or `~/work/cure-try`), created on the
 [install page](/start/install#_4-make-a-work-folder).
 
+::: warning On Windows, use PowerShell, not cmd
+The Windows commands on this site are written for PowerShell. `cure` itself also works in cmd, but steps
+such as `Remove-Item` and `Get-ChildItem` do not. If your prompt starts with `PS`, you are in PowerShell.
+:::
+
 ## Create the project
 
 ::: code-group

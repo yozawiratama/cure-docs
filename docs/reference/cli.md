@@ -29,9 +29,9 @@ cure <command> [options]
 Options that `cure` does not know on `build`, `test`, and `dev` are passed on to `dotnet`, for example
 `cure build --no-incremental` or `cure build -p:CureQualityProfile=strict`.
 
-::: tip PowerShell needs quotes around `-p:`
-PowerShell splits `-p:Name=value` unless it is quoted: `cure build '-p:CureQualityProfile=strict'`.
-bash does not need the quotes.
+::: tip Quotes around `-p:`
+`-p:Name=value` needs no quotes in PowerShell, cmd, or bash. When the value has spaces, use double
+quotes: `"-p:Name=two words"`. Single quotes do not work in cmd: it passes them on as ordinary characters.
 :::
 
 ## Language

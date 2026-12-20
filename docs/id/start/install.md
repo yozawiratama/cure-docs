@@ -4,6 +4,11 @@
 Setiap langkah ditulis untuk PowerShell (Windows) dan bash (Linux). macOS belum didukung di 0.1 dan
 belum pernah diuji.
 
+::: warning Di Windows, pakai PowerShell, bukan cmd
+Perintah Windows di situs ini ditulis untuk PowerShell. `cure` sendiri juga jalan di cmd, tetapi langkah
+seperti `Remove-Item` dan `Get-ChildItem` tidak. Kalau prompt-mu diawali `PS`, kamu ada di PowerShell.
+:::
+
 ## Prasyarat
 
 ::: code-group

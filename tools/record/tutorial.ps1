@@ -46,7 +46,7 @@ public static class Bad
 '@
 Step '05-build-warn' { cure build --no-incremental }
 Step '05-diagnostics' { cure diagnostics }
-Step '05-build-strict' { cure build '-p:CureQualityProfile=strict' --no-incremental }
+Step '05-build-strict' { cure build -p:CureQualityProfile=strict --no-incremental }
 Step '05-publish-bad' { cure publish --target win-x64 }
 Set-Content Bad.cs @'
 namespace Hello;
@@ -61,7 +61,7 @@ public static class Bad
     }
 }
 '@
-Step '05-build-fixed' { cure build '-p:CureQualityProfile=strict' --no-incremental }
+Step '05-build-fixed' { cure build -p:CureQualityProfile=strict --no-incremental }
 Remove-Item Bad.cs
 
 Step '06-no-target' { cure publish }

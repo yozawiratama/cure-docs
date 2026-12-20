@@ -29,9 +29,9 @@ cure <command> [options]
 Opsi yang tidak dikenal `cure` pada `build`, `test`, dan `dev` diteruskan ke `dotnet`, misalnya
 `cure build --no-incremental` atau `cure build -p:CureQualityProfile=strict`.
 
-::: tip PowerShell butuh tanda kutip di sekitar `-p:`
-PowerShell memecah `-p:Nama=nilai` kalau tidak dikutip: `cure build '-p:CureQualityProfile=strict'`.
-Di bash tidak perlu dikutip.
+::: tip Tanda kutip di sekitar `-p:`
+`-p:Nama=nilai` tidak perlu dikutip di PowerShell, cmd, maupun bash. Bila nilainya berspasi, pakai kutip
+ganda: `"-p:Nama=dua kata"`. Kutip tunggal tidak bekerja di cmd: ia diteruskan sebagai huruf biasa.
 :::
 
 ## Bahasa

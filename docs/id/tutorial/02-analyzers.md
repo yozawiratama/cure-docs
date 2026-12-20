@@ -97,7 +97,7 @@ Perintah ini keluar dengan kode 6, karena di profil `strict` kedua temuan itu er
 ::: code-group
 
 ```powershell [PowerShell]
-cure build '-p:CureQualityProfile=strict' --no-incremental
+cure build -p:CureQualityProfile=strict --no-incremental
 ```
 
 ```bash [bash]
@@ -181,7 +181,7 @@ public static class Bad
 ::: code-group
 
 ```powershell [PowerShell]
-cure build '-p:CureQualityProfile=strict' --no-incremental
+cure build -p:CureQualityProfile=strict --no-incremental
 ```
 
 ```bash [bash]
