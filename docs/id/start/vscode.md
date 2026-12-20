@@ -46,13 +46,13 @@ dalam bahasa Indonesia (misalnya **Tampilkan laporan publish**); lihat setelan `
 
 ## Coba cepat
 
-Lakukan ini setelah menyelesaikan [tutorial 1](/id/tutorial/01-first-api), supaya proyek `Hello` sudah
+Lakukan ini setelah menyelesaikan [API pertama](/id/tutorial/01-first-api), supaya proyek `Hello` sudah
 ada.
 
 1. Buka foldernya di VS Code: `code Hello` dari folder kerjamu.
 2. Lihat status bar kiri bawah: `Cure: Hello · target? · native`.
 3. `Ctrl+Shift+P` → **Cure: Build**. Terminal menampilkan keluaran `cure build`.
-4. Buat berkas `Bad.cs` dari [tutorial 2](/id/tutorial/02-analyzers), lalu **Cure: Build** lagi.
+4. Buat berkas `Bad.cs` dari [Analyzer menangkap kesalahan](/id/tutorial/02-analyzers), lalu **Cure: Build** lagi.
    Buka panel Problems: `CURE1001` dan `CURE1002` muncul. Klik salah satunya.
 5. Klik status bar, pilih target sistemmu sendiri (`win-x64` atau `linux-x64`).
 6. Hapus `Bad.cs`, lalu `Ctrl+Shift+P` → **Cure: Publish**. Setelah selesai, notifikasi menawarkan
@@ -114,4 +114,4 @@ code --uninstall-extension cure-experimental.dotnet-cure
 
 :::
 
-Lanjut: [Tutorial 1](/id/tutorial/01-first-api).
+Lanjut: [API pertama](/id/tutorial/01-first-api).

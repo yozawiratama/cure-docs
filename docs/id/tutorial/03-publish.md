@@ -1,4 +1,4 @@
-# 3. Publish NativeAOT
+# Publish NativeAOT
 
 **Tujuan:** menghasilkan executable native, membaca laporan ukurannya, dan mengujinya. Sekitar 8 menit;
 publish pertama memakan 1–2 menit.
@@ -36,7 +36,7 @@ Kode keluar 2. Cure tidak menebak target: OS, arsitektur, dan libc harus dinyata
 ## Publish
 
 Publish untuk sistem yang sedang kamu pakai. NativeAOT tidak bisa lintas sistem operasi; itu bahasan
-[tutorial 4](/id/tutorial/04-clean-machine).
+[Uji mesin bersih](/id/tutorial/04-clean-machine).
 
 ::: code-group
 
@@ -127,7 +127,7 @@ bukan dari kode kamu. Menutupnya berarti memperbarui SDK. Lihat [Batas](/id/limi
 - **Total.** Cure melaporkan seluruh folder, bukan hanya executable, supaya angkanya tidak menyesatkan.
 - **Warnings** jujur soal batas. Di Windows, Cure tidak bisa mendaftar pustaka native yang dibutuhkan
   executable. Di Linux ia menyebut dua pustaka yang wajib ada di mesin tujuan; lanjutannya di
-  [tutorial 4](/id/tutorial/04-clean-machine#yang-dibutuhkan-di-mesin-linux-tujuan).
+  [Uji mesin bersih](/id/tutorial/04-clean-machine#yang-dibutuhkan-di-mesin-linux-tujuan).
 
 ## Lihat hasilnya
 
@@ -211,7 +211,7 @@ warning: The application ran, but the test environment is NOT proven clean: host
 
 Kode keluarnya 0 dan statusnya `passed-unclean`. Aplikasinya jalan, tetapi Cure menolak menyebut
 lingkungannya bersih, karena mesin ini punya .NET SDK. Status `passed-clean` hanya diberikan bila
-lingkungan terbukti tanpa .NET. Itu bahasan [tutorial 4](/id/tutorial/04-clean-machine).
+lingkungan terbukti tanpa .NET. Itu bahasan [Uji mesin bersih](/id/tutorial/04-clean-machine).
 
 ## Manifest
 
@@ -251,4 +251,4 @@ cure publish --target linux-x64 --save-baseline
 Publish berikutnya menampilkan selisih terhadap angka ini, sehingga kenaikan ukuran terlihat saat
 terjadi.
 
-Lanjut: [4. Uji mesin bersih](/id/tutorial/04-clean-machine).
+Lanjut: [API yang lebih besar: daftar tugas](/id/tutorial/tasks-api).

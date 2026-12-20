@@ -1,4 +1,4 @@
-# 2. Analyzer menangkap kesalahan
+# Analyzer menangkap kesalahan
 
 **Tujuan:** melihat analyzer Cure menandai dua kesalahan async, lalu melihat bedanya di profil `strict`.
 Sekitar 5 menit.
@@ -206,4 +206,4 @@ rm Bad.cs
 
 Daftar lengkap ID ada di [Diagnostik](/id/reference/diagnostics).
 
-Lanjut: [3. Publish NativeAOT](/id/tutorial/03-publish).
+Lanjut: [Uji mesin bersih](/id/tutorial/04-clean-machine).

@@ -1,4 +1,4 @@
-# 7. Worker dengan TaskScope
+# Worker dengan TaskScope
 
 **Tujuan:** membuat layanan latar, memakai pustaka `Cure.Async` dari feed lokal, dan mem-publish-nya
 sebagai NativeAOT. Sekitar 10 menit.
@@ -245,7 +245,7 @@ cure smoke --publish-dir artifacts/publish/linux-x64/native-aot
 
 :::
 
-Statusnya `passed-unclean`, dengan alasan yang sama seperti di tutorial 3.
+Statusnya `passed-unclean`, dengan alasan yang sama seperti di "Publish NativeAOT".
 
 Worker di bawah 5 MB, API sekitar 12,5 MB. Selisihnya adalah ASP.NET Core.
 
@@ -255,9 +255,7 @@ Worker di bawah 5 MB, API sekitar 12,5 MB. Selisihnya adalah ASP.NET Core.
 lebih banyak daripada `Task.WhenAll`. Pakai untuk mengatur pekerjaan yang masing-masing memakan
 milidetik atau lebih, bukan di lintasan panas yang dipanggil jutaan kali.
 
-## Selesai
+## Berikutnya
 
-Kamu sudah melewati seluruh alur: buat, bangun, tes, analisis, publish native, uji bersih, penolakan
-dan fallback, AutoImport, dan pustaka.
-
-Sebelum menilai, baca [Batas dan yang belum terbukti](/id/limits).
+Kamu sudah membangun tiga jenis program. Bagian berikutnya menunjukkan apa yang ditambahkan Cure pada
+.NET biasa, mulai dari [Analyzer menangkap kesalahan](/id/tutorial/02-analyzers).

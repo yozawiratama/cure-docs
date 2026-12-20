@@ -10,7 +10,7 @@ who built it.
 
 ## Example
 
-From [tutorial 3](/tutorial/03-publish), shortened. The two tabs are the same application published on
+From [Publish NativeAOT](/tutorial/03-publish), shortened. The two tabs are the same application published on
 each system.
 
 ::: code-group

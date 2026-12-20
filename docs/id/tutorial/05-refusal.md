@@ -1,4 +1,4 @@
-# 5. Saat NativeAOT menolak
+# Saat NativeAOT menolak
 
 **Tujuan:** sengaja menulis kode yang tidak kompatibel dengan NativeAOT, melihat Cure menolaknya, lalu
 mencoba kedua jalan keluar. Sekitar 10 menit.
@@ -72,7 +72,7 @@ Kode keluar 3. Perhatikan tiga hal:
   dengan peringatan ini bisa gagal saat jalan.
 - Sebabnya disebut sampai berkas, baris, dan kolom.
 - Hasil publish yang ditolak tidak dipindahkan ke folder publish. Yang masih ada di
-  `artifacts/publish/<rid>/native-aot` adalah hasil publish sah sebelumnya, dari tutorial 3.
+  `artifacts/publish/<rid>/native-aot` adalah hasil publish sah sebelumnya, dari "Publish NativeAOT".
 
 ## Jalan keluar A: fallback yang diminta
 
@@ -203,4 +203,4 @@ Kembali native, dan bertambah kurang dari 0,1 MB untuk satu endpoint baru.
 | Tidak kompatibel, `--allow-fallback self-contained` | 0 | self-contained, tercatat sebagai fallback |
 | Error kompilasi biasa | 6 | tidak ada yang baru |
 
-Lanjut: [6. AutoImport](/id/tutorial/06-autoimport).
+Lanjut: [AutoImport](/id/tutorial/06-autoimport).

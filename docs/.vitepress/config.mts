@@ -6,6 +6,8 @@ type Labels = {
   start: string; tutorial: string; reference: string; limits: string; limitsLong: string
   whatIs: string; install: string; vscode: string
   t: [string, string, string, string, string, string, string]
+  basics: string; build: string; adds: string; platforms: string
+  tasksApi: string; tasksCli: string; webPage: string; desktop: string; soon: string
   cli: string; diagnostics: string; manifest: string
 }
 
@@ -19,7 +21,7 @@ function nav(p: string, l: Labels): DefaultTheme.NavItem[] {
 }
 
 function sidebar(p: string, l: Labels): DefaultTheme.SidebarItem[] {
-  const slugs = ['01-first-api', '02-analyzers', '03-publish', '04-clean-machine', '05-refusal', '06-autoimport', '07-worker']
+  const t = (slug: string, text: string) => ({ text, link: `${p}/tutorial/${slug}` })
   return [
     {
       text: l.start,
@@ -27,9 +29,21 @@ function sidebar(p: string, l: Labels): DefaultTheme.SidebarItem[] {
         { text: l.whatIs, link: `${p}/start/what-is` },
         { text: l.install, link: `${p}/start/install` },
         { text: l.vscode, link: `${p}/start/vscode` },
+        { text: l.platforms, link: `${p}/platforms` },
       ],
     },
-    { text: l.tutorial, items: slugs.map((s, i) => ({ text: `${i + 1}. ${l.t[i]}`, link: `${p}/tutorial/${s}` })) },
+    { text: l.basics, items: [t('01-first-api', l.t[0]), t('03-publish', l.t[2])] },
+    {
+      text: l.build,
+      items: [
+        t('tasks-api', l.tasksApi),
+        t('tasks-cli', l.tasksCli),
+        t('07-worker', l.t[6]),
+        t('web-page', `${l.webPage} (${l.soon})`),
+        t('desktop', `${l.desktop} (${l.soon})`),
+      ],
+    },
+    { text: l.adds, items: [t('02-analyzers', l.t[1]), t('04-clean-machine', l.t[3]), t('05-refusal', l.t[4]), t('06-autoimport', l.t[5])] },
     {
       text: l.reference,
       items: [
@@ -47,6 +61,9 @@ const en: Labels = {
   limitsLong: 'Limits and what is unproven',
   whatIs: 'What is .NET Cure', install: 'Install', vscode: 'VS Code extension',
   t: ['First API', 'Analyzers catch mistakes', 'Publish NativeAOT', 'Clean-machine test', 'When NativeAOT refuses', 'AutoImport', 'Worker with TaskScope'],
+  basics: 'Tutorial · Basics', build: 'Tutorial · Build an application', adds: 'Tutorial · What Cure adds to .NET',
+  platforms: 'What you can build', tasksApi: 'A larger API', tasksCli: 'A command-line tool',
+  webPage: 'Web pages', desktop: 'Desktop', soon: 'in development',
   cli: 'CLI commands', diagnostics: 'Diagnostics', manifest: 'Publish manifest',
 }
 
@@ -55,6 +72,9 @@ const id: Labels = {
   limitsLong: 'Batas dan yang belum terbukti',
   whatIs: 'Apa itu .NET Cure', install: 'Pasang', vscode: 'Extension VS Code',
   t: ['API pertama', 'Analyzer menangkap kesalahan', 'Publish NativeAOT', 'Uji mesin bersih', 'Saat NativeAOT menolak', 'AutoImport', 'Worker dengan TaskScope'],
+  basics: 'Tutorial · Dasar', build: 'Tutorial · Membangun aplikasi', adds: 'Tutorial · Yang ditambahkan Cure pada .NET',
+  platforms: 'Apa yang bisa dibangun', tasksApi: 'API yang lebih besar', tasksCli: 'Alat baris perintah',
+  webPage: 'Halaman web', desktop: 'Desktop', soon: 'dalam pengembangan',
   cli: 'Perintah CLI', diagnostics: 'Diagnostik', manifest: 'Manifest publish',
 }
 

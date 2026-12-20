@@ -1,4 +1,4 @@
-# 5. When NativeAOT refuses
+# When NativeAOT refuses
 
 **Goal:** write code that is not compatible with NativeAOT on purpose, watch Cure refuse it, then try
 both ways out. About 10 minutes.
@@ -72,7 +72,7 @@ Exit code 3. Notice three things:
   these warnings can fail at run time.
 - The cause is named down to the file, line, and column.
 - The refused output is not moved into the publish folder. What is still in
-  `artifacts/publish/<rid>/native-aot` is the earlier valid publish, from tutorial 3.
+  `artifacts/publish/<rid>/native-aot` is the earlier valid publish, from "Publish NativeAOT".
 
 ## Way out A: a fallback you ask for
 
@@ -203,4 +203,4 @@ Native again, and less than 0.1 MB larger for one new endpoint.
 | Not compatible, `--allow-fallback self-contained` | 0 | self-contained, recorded as a fallback |
 | Ordinary compile error | 6 | nothing new |
 
-Next: [6. AutoImport](/tutorial/06-autoimport).
+Next: [AutoImport](/tutorial/06-autoimport).

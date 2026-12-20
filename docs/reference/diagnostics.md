@@ -187,7 +187,7 @@ mode, a single one of these warnings makes the publish refuse with exit code 3. 
 | `IL2026` | Calling an API that needs reflection over a type that cannot be analysed |
 | `IL3050` | Calling an API that needs code generation at run time |
 
-An example and its fix are in [tutorial 5](/tutorial/05-refusal).
+An example and its fix are in [When NativeAOT refuses](/tutorial/05-refusal).
 
 ## AutoImport
 

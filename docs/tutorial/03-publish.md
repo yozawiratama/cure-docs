@@ -1,4 +1,4 @@
-# 3. Publish NativeAOT
+# Publish NativeAOT
 
 **Goal:** produce a native executable, read its size report, and test it. About 8 minutes; the first
 publish takes 1–2 minutes.
@@ -36,7 +36,7 @@ Exit code 2. Cure does not guess the target: OS, architecture, and libc have to 
 ## Publish
 
 Publish for the system you are on. NativeAOT cannot cross operating systems; that is the subject of
-[tutorial 4](/tutorial/04-clean-machine).
+[Clean-machine test](/tutorial/04-clean-machine).
 
 ::: code-group
 
@@ -127,7 +127,7 @@ for your code. Closing it means updating the SDK. See [Limits](/limits).
 - **Total.** Cure reports the whole folder, not just the executable, so the number does not mislead.
 - **Warnings** are honest about the limits. On Windows, Cure cannot list the native libraries the
   executable needs. On Linux it names two libraries the target machine must have; more on that in
-  [tutorial 4](/tutorial/04-clean-machine#what-the-linux-target-machine-needs).
+  [Clean-machine test](/tutorial/04-clean-machine#what-the-linux-target-machine-needs).
 
 ## Look at the result
 
@@ -211,7 +211,7 @@ warning: The application ran, but the test environment is NOT proven clean: host
 
 The exit code is 0 and the status is `passed-unclean`. The application runs, but Cure refuses to call
 the environment clean, because this machine has the .NET SDK. `passed-clean` is given only when the
-environment is proven to have no .NET. That is what [tutorial 4](/tutorial/04-clean-machine) is about.
+environment is proven to have no .NET. That is what [Clean-machine test](/tutorial/04-clean-machine) is about.
 
 ## The manifest
 
@@ -252,4 +252,4 @@ cure publish --target linux-x64 --save-baseline
 The next publish shows the difference against this number, so a size increase is visible when it
 happens.
 
-Next: [4. Clean-machine test](/tutorial/04-clean-machine).
+Next: [A larger API: a task list](/tutorial/tasks-api).

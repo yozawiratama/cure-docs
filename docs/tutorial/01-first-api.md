@@ -1,4 +1,4 @@
-# 1. First API
+# First API
 
 **Goal:** create an API, build it, test it, and run it. About 5 minutes.
 
@@ -109,7 +109,7 @@ Because the JSON registration is written before compilation, a plain `dotnet bui
 `cure` is installed. Without it the build stops with `LJS9001`; it never compiles an old result.
 :::
 
-In [tutorial 5](/tutorial/05-refusal) you will see what happens when JSON goes around this.
+In [When NativeAOT refuses](/tutorial/05-refusal) you will see what happens when JSON goes around this.
 
 ## Build
 
@@ -205,4 +205,4 @@ Go back to the first terminal and press `Ctrl+C` to stop.
   `--verbose` to see the exact SDK command.
 - Plain `dotnet` commands keep working on this project.
 
-Next: [2. Analyzers catch mistakes](/tutorial/02-analyzers).
+Next: [Publish NativeAOT](/tutorial/03-publish).

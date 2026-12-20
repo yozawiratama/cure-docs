@@ -1,4 +1,4 @@
-# 1. API pertama
+# API pertama
 
 **Tujuan:** membuat API, membangunnya, mengetesnya, dan menjalankannya. Sekitar 5 menit.
 
@@ -109,7 +109,7 @@ Karena pendaftaran JSON ditulis sebelum kompilasi, `dotnet build` biasa hanya ja
 punya `cure`. Tanpanya build berhenti dengan `LJS9001`; hasil lama tidak pernah dikompilasi.
 :::
 
-Di [tutorial 5](/id/tutorial/05-refusal) kamu akan melihat apa yang terjadi kalau JSON melewati jalur ini.
+Di [Saat NativeAOT menolak](/id/tutorial/05-refusal) kamu akan melihat apa yang terjadi kalau JSON melewati jalur ini.
 
 ## Bangun
 
@@ -205,4 +205,4 @@ Kembali ke terminal pertama dan tekan `Ctrl+C` untuk menghentikan.
   Tambahkan `--verbose` untuk melihat perintah SDK persisnya.
 - Perintah `dotnet` biasa tetap bekerja pada proyek ini.
 
-Lanjut: [2. Analyzer menangkap kesalahan](/id/tutorial/02-analyzers).
+Lanjut: [Publish NativeAOT](/id/tutorial/03-publish).

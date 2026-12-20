@@ -1,4 +1,4 @@
-# 6. AutoImport
+# AutoImport
 
 **Tujuan:** memanggil fungsi dari proyek lain tanpa menulis `using`, dan melihat bagaimana Cure
 menyelesaikannya. Sekitar 8 menit.
@@ -317,4 +317,4 @@ AutoImport menyembunyikan asal sebuah nama. Itu nyaman di skrip dan proyek kecil
 basis kode besar yang dibaca banyak orang. Editor juga belum mengenalnya: lihat
 [Batas](/id/limits).
 
-Lanjut: [7. Worker dengan TaskScope](/id/tutorial/07-worker).
+Itu halaman terakhir. Sebelum menilai, baca [Batas dan yang belum terbukti](/id/limits).

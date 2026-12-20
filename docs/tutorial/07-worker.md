@@ -1,4 +1,4 @@
-# 7. Worker with TaskScope
+# Worker with TaskScope
 
 **Goal:** create a background service, use the `Cure.Async` library from the local feed, and publish it
 as NativeAOT. About 10 minutes.
@@ -245,7 +245,7 @@ cure smoke --publish-dir artifacts/publish/linux-x64/native-aot
 
 :::
 
-The status is `passed-unclean`, for the same reason as in tutorial 3.
+The status is `passed-unclean`, for the same reason as in "Publish NativeAOT".
 
 The worker is under 5 MB and the API about 12.5 MB. The difference is ASP.NET Core.
 
@@ -255,9 +255,7 @@ The worker is under 5 MB and the API about 12.5 MB. The difference is ASP.NET Co
 `Task.WhenAll`. Use it to organise work where each piece takes a millisecond or more, not on a hot path
 called millions of times.
 
-## Done
+## Next
 
-You have walked the whole flow: create, build, test, analyse, publish native, clean test, refusal and
-fallback, AutoImport, and a library.
-
-Before you judge it, read [Limits and what is unproven](/limits).
+You have built three kinds of program. The next part shows what Cure adds to plain .NET, starting
+with [Analyzers catch mistakes](/tutorial/02-analyzers).

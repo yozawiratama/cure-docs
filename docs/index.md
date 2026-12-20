@@ -27,7 +27,7 @@ features:
 
 ## How to use this site
 
-Follow it in order. Every tutorial page holds the commands you type and the output that should appear.
+Every tutorial page holds the commands you type and the output that should appear.
 Each command is shown for **PowerShell** (Windows) and **bash** (Linux); pick your shell once on any
 command block and the whole site follows.
 
@@ -36,7 +36,8 @@ and Ubuntu 24.04 (in WSL), both with .NET SDK 10.0.103. macOS is not supported i
 tested.
 
 1. [Install](/start/install) `cure` and the [VS Code extension](/start/vscode). About 5 minutes.
-2. Work through [tutorials 1 to 7](/tutorial/01-first-api). About 45 minutes.
-3. Read [limits and what is unproven](/limits) before concluding anything.
+2. Work through the [tutorial](/tutorial/01-first-api): the basics first, then build an application. About 90 minutes for all of it.
+3. See [what you can build](/platforms) today and what is still in development.
+4. Read [limits and what is unproven](/limits) before concluding anything.
 
 If the output on your machine differs from what is written, that is a finding. Note the step.

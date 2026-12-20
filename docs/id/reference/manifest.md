@@ -10,7 +10,7 @@ bergantung pada siapa yang membangun.
 
 ## Contoh
 
-Dari [tutorial 3](/id/tutorial/03-publish), dipersingkat. Dua tab itu adalah aplikasi yang sama,
+Dari [Publish NativeAOT](/id/tutorial/03-publish), dipersingkat. Dua tab itu adalah aplikasi yang sama,
 dipublish di masing-masing sistem.
 
 ::: code-group

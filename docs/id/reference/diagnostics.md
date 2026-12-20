@@ -187,7 +187,7 @@ Ini peringatan dari SDK .NET, bukan dari Cure. Yang dilakukan Cure: saat `cure p
 | `IL2026` | Memanggil API yang butuh refleksi atas tipe yang tidak bisa dianalisis |
 | `IL3050` | Memanggil API yang butuh pembuatan kode saat jalan |
 
-Contoh dan perbaikannya ada di [tutorial 5](/id/tutorial/05-refusal).
+Contoh dan perbaikannya ada di [Saat NativeAOT menolak](/id/tutorial/05-refusal).
 
 ## AutoImport
 

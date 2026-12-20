@@ -1,4 +1,4 @@
-# 6. AutoImport
+# AutoImport
 
 **Goal:** call a function from another project without writing `using`, and see how Cure resolves it.
 About 8 minutes.
@@ -317,4 +317,4 @@ AutoImport hides where a name comes from. That is comfortable in scripts and sma
 hurts in a large code base read by many people. Editors do not know about it yet either: see
 [Limits](/limits).
 
-Next: [7. Worker with TaskScope](/tutorial/07-worker).
+That was the last page. Before you judge it, read [Limits and what is unproven](/limits).

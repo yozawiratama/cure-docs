@@ -1,4 +1,4 @@
-# 4. Uji mesin bersih
+# Uji mesin bersih
 
 **Tujuan:** memahami apa yang tidak bisa dilakukan NativeAOT lintas sistem operasi, dan mendapatkan
 status `passed-clean`: aplikasi jalan di lingkungan yang terbukti tanpa .NET. Sekitar 8 menit.
@@ -122,7 +122,7 @@ Total publish output:  105.61 MB (110,742,956 B)  [339 files]
 
 :::
 
-Bandingkan dengan tutorial 3: sekitar 12,5 MB dalam satu berkas melawan sekitar 105 MB dalam lebih dari
+Bandingkan dengan "Publish NativeAOT": sekitar 12,5 MB dalam satu berkas melawan sekitar 105 MB dalam lebih dari
 330 berkas. Keduanya tidak butuh .NET Runtime di target. Bedanya, yang ini membawa runtime-nya sendiri.
 
 ## Uji di tempat yang tidak punya .NET
@@ -184,12 +184,12 @@ persis di keduanya:
 cure publish --target <the rid of the machine you are on>
 ```
 
-Itu yang sudah kamu kerjakan di tutorial 3. Di Linux, build ini butuh .NET SDK, `clang`, dan
+Itu yang sudah kamu kerjakan di "Publish NativeAOT". Di Linux, build ini butuh .NET SDK, `clang`, dan
 `zlib1g-dev`.
 
 ## Mendapatkan `passed-clean` untuk hasil build Linux
 
-Di tutorial 3, `cure smoke` di mesinmu sendiri menjawab `passed-unclean`, dan itu benar: mesinnya punya
+Di "Publish NativeAOT", `cure smoke` di mesinmu sendiri menjawab `passed-unclean`, dan itu benar: mesinnya punya
 SDK. Untuk membuktikan hasil build Linux jalan tanpa .NET, ujinya harus terjadi di tempat yang tidak
 punya .NET. `cure smoke` mencoba, berurutan:
 
@@ -222,4 +222,4 @@ Biner NativeAOT tetap bergantung pada sistem operasinya. Manifest mencatatnya di
 Dua yang pertama dimuat saat aplikasi jalan, jadi tidak terlihat oleh `ldd`. Cure menyatakannya di
 laporan publish karena pernah terjebak sendiri di sini.
 
-Lanjut: [5. Saat NativeAOT menolak](/id/tutorial/05-refusal).
+Lanjut: [Saat NativeAOT menolak](/id/tutorial/05-refusal).

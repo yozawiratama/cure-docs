@@ -1,4 +1,4 @@
-# 4. Clean-machine test
+# Clean-machine test
 
 **Goal:** understand what NativeAOT cannot do across operating systems, and get the `passed-clean`
 status: the application runs in an environment proven to have no .NET. About 8 minutes.
@@ -122,7 +122,7 @@ Total publish output:  105.61 MB (110,742,956 B)  [339 files]
 
 :::
 
-Compare with tutorial 3: about 12.5 MB in one file against about 105 MB in more than 330 files. Neither
+Compare with "Publish NativeAOT": about 12.5 MB in one file against about 105 MB in more than 330 files. Neither
 needs a .NET Runtime on the target. The difference is that this one carries its own runtime.
 
 ## Test it where there is no .NET
@@ -183,11 +183,11 @@ exactly the same on both:
 cure publish --target <the rid of the machine you are on>
 ```
 
-That is what you did in tutorial 3. On Linux the build needs the .NET SDK, `clang`, and `zlib1g-dev`.
+That is what you did in "Publish NativeAOT". On Linux the build needs the .NET SDK, `clang`, and `zlib1g-dev`.
 
 ## Getting `passed-clean` for a Linux build
 
-In tutorial 3, `cure smoke` on your own machine answered `passed-unclean`, and that was correct: the
+In "Publish NativeAOT", `cure smoke` on your own machine answered `passed-unclean`, and that was correct: the
 machine has the SDK. To prove the Linux build runs without .NET, the test has to happen somewhere
 without .NET. `cure smoke` tries, in this order:
 
@@ -222,4 +222,4 @@ A NativeAOT binary still depends on its operating system. The manifest records t
 The first two are loaded at run time, so `ldd` does not show them. Cure states them in the publish
 report because it was caught by this itself.
 
-Next: [5. When NativeAOT refuses](/tutorial/05-refusal).
+Next: [When NativeAOT refuses](/tutorial/05-refusal).

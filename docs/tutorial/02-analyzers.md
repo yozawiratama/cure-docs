@@ -1,4 +1,4 @@
-# 2. Analyzers catch mistakes
+# Analyzers catch mistakes
 
 **Goal:** see the Cure analyzers flag two async mistakes, then see the difference under the `strict`
 profile. About 5 minutes.
@@ -204,4 +204,4 @@ rm Bad.cs
 
 The full list of IDs is in [Diagnostics](/reference/diagnostics).
 
-Next: [3. Publish NativeAOT](/tutorial/03-publish).
+Next: [Clean-machine test](/tutorial/04-clean-machine).

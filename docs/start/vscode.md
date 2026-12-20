@@ -43,12 +43,12 @@ The extension activates by itself when the open folder contains a `cure.json`.
 
 ## Quick try
 
-Do this after finishing [tutorial 1](/tutorial/01-first-api), so the `Hello` project exists.
+Do this after finishing [First API](/tutorial/01-first-api), so the `Hello` project exists.
 
 1. Open its folder in VS Code: `code Hello` from your work folder.
 2. Look at the status bar, bottom left: `Cure: Hello · target? · native`.
 3. `Ctrl+Shift+P` → **Cure: Build**. The terminal shows the output of `cure build`.
-4. Create the `Bad.cs` file from [tutorial 2](/tutorial/02-analyzers), then **Cure: Build** again.
+4. Create the `Bad.cs` file from [Analyzers catch mistakes](/tutorial/02-analyzers), then **Cure: Build** again.
    Open the Problems panel: `CURE1001` and `CURE1002` are there. Click one.
 5. Click the status bar and pick the target of your own system (`win-x64` or `linux-x64`).
 6. Delete `Bad.cs`, then `Ctrl+Shift+P` → **Cure: Publish**. When it finishes, the notification offers
@@ -110,4 +110,4 @@ code --uninstall-extension cure-experimental.dotnet-cure
 
 :::
 
-Next: [Tutorial 1](/tutorial/01-first-api).
+Next: [First API](/tutorial/01-first-api).

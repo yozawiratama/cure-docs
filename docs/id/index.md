@@ -27,7 +27,7 @@ features:
 
 ## Cara memakai situs ini
 
-Ikuti berurutan. Setiap halaman tutorial berisi perintah yang kamu ketik dan keluaran yang seharusnya
+Setiap halaman tutorial berisi perintah yang kamu ketik dan keluaran yang seharusnya
 muncul. Setiap perintah ditulis untuk **PowerShell** (Windows) dan **bash** (Linux); pilih shell-mu
 sekali di blok perintah mana pun, dan seluruh situs mengikutinya.
 
@@ -39,7 +39,8 @@ Keluaran `cure` ditampilkan dalam bahasa Inggris, bahasa bawaannya. Untuk pesan 
 terminalmu, setel `CURE_LANG=id`.
 
 1. [Pasang](/id/start/install) `cure` dan [extension VS Code](/id/start/vscode). Sekitar 5 menit.
-2. Kerjakan [tutorial 1 sampai 7](/id/tutorial/01-first-api). Sekitar 45 menit.
-3. Baca [batas dan yang belum terbukti](/id/limits) sebelum menyimpulkan apa pun.
+2. Kerjakan [tutorial](/id/tutorial/01-first-api): dasarnya dulu, lalu membangun aplikasi. Sekitar 90 menit untuk semuanya.
+3. Lihat [apa yang bisa dibangun](/id/platforms) hari ini dan apa yang masih dalam pengembangan.
+4. Baca [batas dan yang belum terbukti](/id/limits) sebelum menyimpulkan apa pun.
 
 Kalau keluaran di mesinmu berbeda dari yang tertulis, itu temuan. Catat langkahnya.
