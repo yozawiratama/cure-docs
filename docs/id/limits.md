@@ -61,7 +61,7 @@ bukan mesin terpisah. Mesin yang sungguh terpisah baru ada lewat CI.
   di proyek API dan sembilan tipe bawaan, berikut bentuk larik, `List<T>`, dan `IEnumerable<T>`.
   Mengembalikan tipe lain dari endpoint adalah error build `CURE3002`. Aturan itu tidak melihat nilai yang
   dioper sebagai `object` (`Results.Ok(value)`): kasus itu tetap gagal saat jalan, dan ditangkap `cure smoke`.
-  Tipe bawaan menambah sekitar 0,4 MB pada biner API NativeAOT (12,71 → 13,11 MB, win-x64, satu mesin).
+  Tipe bawaan menambah sekitar 0,4 MB pada biner API NativeAOT (12,12 → 12,51 MB, win-x64, satu mesin).
 - **Proyek API membutuhkan CLI `cure` saat build**, karena context JSON ditulis sebelum kompilasi.
   Itu termasuk build di CI dan Docker.
 - **Smoke worker membuktikan start, bukan kerja.** Ia lulus begitu semua hosted service menyala.

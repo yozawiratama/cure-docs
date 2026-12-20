@@ -247,7 +247,7 @@ cure smoke --publish-dir artifacts/publish/linux-x64/native-aot
 
 The status is `passed-unclean`, for the same reason as in tutorial 3.
 
-The worker is under 5 MB and the API about 12 MB. The difference is ASP.NET Core.
+The worker is under 5 MB and the API about 12.5 MB. The difference is ASP.NET Core.
 
 ## The price of TaskScope
 

@@ -16,7 +16,7 @@ hero:
       link: /id/
 features:
   - title: Small
-    details: The whole publish folder is measured, not just the executable. The sample API in this tutorial is about 12 MB as NativeAOT and about 105 MB as self-contained.
+    details: The whole publish folder is measured, not just the executable. The sample API in this tutorial is about 12.5 MB as NativeAOT and about 105 MB as self-contained.
   - title: Native
     details: NativeAOT first. If the application is not compatible yet, the publish fails and says why. The mode never drops silently.
   - title: Safe

@@ -62,14 +62,14 @@ Target:      win-x64
 Mode:        native-aot
 Runtime:     no .NET Runtime/CoreCLR/JIT; native OS dependencies may remain
 
-Main executable:       12.12 MB (12,710,400 B)
+Main executable:       12.51 MB (13,113,856 B)
 Application files:     0 B (0 B)
 Runtime components:    0 B (0 B)
 Native dependencies:   0 B (0 B)
-Symbols/debug files:   52.26 MB (54,800,384 B)
-Other files:           282 B (282 B)
+Symbols/debug files:   53.90 MB (56,520,704 B)
+Other files:           298 B (298 B)
 -----------------------------------------------
-Total publish output:  64.38 MB (67,511,066 B)  [5 files]
+Total publish output:  66.41 MB (69,634,842 B)  [5 files]
 
 ReadyToRun:            disabled
 Self-contained:        not applicable (NativeAOT)
@@ -91,14 +91,14 @@ Target:      linux-x64
 Mode:        native-aot
 Runtime:     no .NET Runtime/CoreCLR/JIT; native OS dependencies may remain
 
-Main executable:       12.29 MB (12,883,608 B)
+Main executable:       12.57 MB (13,183,192 B)
 Application files:     0 B (0 B)
 Runtime components:    0 B (0 B)
 Native dependencies:   0 B (0 B)
-Symbols/debug files:   24.75 MB (25,956,800 B)
-Other files:           282 B (282 B)
+Symbols/debug files:   25.63 MB (26,869,800 B)
+Other files:           298 B (298 B)
 -----------------------------------------------
-Total publish output:  37.04 MB (38,840,690 B)  [5 files]
+Total publish output:  38.20 MB (40,053,290 B)  [5 files]
 
 ReadyToRun:            disabled
 Self-contained:        not applicable (NativeAOT)
@@ -122,7 +122,7 @@ bukan dari kode kamu. Menutupnya berarti memperbarui SDK. Lihat [Batas](/id/limi
 ## Baca laporannya
 
 - **Mode: native-aot.** Tidak ada CoreCLR, tidak ada JIT.
-- **Main executable, sekitar 12 MB.** Ini yang kamu kirim.
+- **Main executable, sekitar 12,5 MB.** Ini yang kamu kirim.
 - **Symbols.** Berkas debug (`.pdb` di Windows, `.dbg` di Linux). Tidak perlu ikut ke server.
 - **Total.** Cure melaporkan seluruh folder, bukan hanya executable, supaya angkanya tidak menyesatkan.
 - **Warnings** jujur soal batas. Di Windows, Cure tidak bisa mendaftar pustaka native yang dibutuhkan

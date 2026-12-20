@@ -62,13 +62,13 @@ Mode:        self-contained
 Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 
 Main executable:       76.42 KB (78,256 B)
-Application files:     37.00 KB (37,888 B)
+Application files:     66.00 KB (67,584 B)
 Runtime components:    104.42 MB (109,496,808 B)
 Native dependencies:   0 B (0 B)
-Symbols/debug files:   38.30 KB (39,224 B)
+Symbols/debug files:   77.95 KB (79,824 B)
 Other files:           50.74 KB (51,956 B)
 -----------------------------------------------
-Total publish output:  104.62 MB (109,704,132 B)  [336 files]
+Total publish output:  104.69 MB (109,774,428 B)  [336 files]
 ```
 
 ```text [Linux]
@@ -78,18 +78,18 @@ Mode:        self-contained
 Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 
 Main executable:       158.50 KB (162,304 B)
-Application files:     37.00 KB (37,888 B)
+Application files:     66.00 KB (67,584 B)
 Runtime components:    104.83 MB (109,918,264 B)
 Native dependencies:   383.76 KB (392,968 B)
-Symbols/debug files:   38.03 KB (38,940 B)
-Other files:           119.82 KB (122,698 B)
+Symbols/debug files:   77.10 KB (78,952 B)
+Other files:           119.84 KB (122,714 B)
 -----------------------------------------------
-Total publish output:  105.55 MB (110,673,062 B)  [339 files]
+Total publish output:  105.61 MB (110,742,786 B)  [339 files]
 ```
 
 :::
 
-Bandingkan dengan tutorial 3: sekitar 12 MB dalam satu berkas melawan sekitar 105 MB dalam lebih dari
+Bandingkan dengan tutorial 3: sekitar 12,5 MB dalam satu berkas melawan sekitar 105 MB dalam lebih dari
 330 berkas. Keduanya tidak butuh .NET Runtime di target. Bedanya, yang ini membawa runtime-nya sendiri.
 
 ## Uji di tempat yang tidak punya .NET

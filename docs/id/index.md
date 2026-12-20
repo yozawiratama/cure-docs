@@ -16,7 +16,7 @@ hero:
       link: /
 features:
   - title: Small
-    details: Seluruh folder publish diukur, bukan hanya executable. API contoh di tutorial ini sekitar 12 MB sebagai NativeAOT dan sekitar 105 MB sebagai self-contained.
+    details: Seluruh folder publish diukur, bukan hanya executable. API contoh di tutorial ini sekitar 12,5 MB sebagai NativeAOT dan sekitar 105 MB sebagai self-contained.
   - title: Native
     details: NativeAOT lebih dulu. Kalau aplikasi belum kompatibel, publish gagal dengan sebabnya. Mode tidak pernah turun diam-diam.
   - title: Safe

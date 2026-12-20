@@ -106,7 +106,7 @@ Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 Main executable:       158.50 KB (162,304 B)
 Runtime components:    104.83 MB (109,918,264 B)
 -----------------------------------------------
-Total publish output:  105.55 MB (110,678,683 B)  [339 files]
+Total publish output:  105.62 MB (110,749,523 B)  [339 files]
 
 Warnings:
 - Fallback from NativeAOT: NativeAOT not compatible: IL2026, IL3050 (4 blocker(s)).
@@ -127,7 +127,7 @@ Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 
 Main executable:       76.42 KB (78,256 B)
 -----------------------------------------------
-Total publish output:  104.62 MB (109,706,307 B)  [336 files]
+Total publish output:  104.69 MB (109,776,067 B)  [336 files]
 
 Warnings:
 - Fallback from NativeAOT: NativeAOT not compatible: IL2026, IL3050 (4 blocker(s)).
@@ -138,7 +138,7 @@ Warnings:
 Kode keluar 0. Penurunan mode terjadi karena kamu memintanya, dan tercatat: di layar, dan di manifest
 pada `requestedDeploymentMode`, `deploymentMode`, dan `fallbackReason`.
 
-Harganya terlihat: sekitar 105 MB melawan sekitar 12 MB.
+Harganya terlihat: sekitar 105 MB melawan sekitar 12,5 MB.
 
 ::: info Yang tidak pernah jadi fallback
 `framework-dependent` tidak bisa dipakai sebagai fallback. Mode itu butuh .NET Runtime terpasang di
@@ -182,12 +182,12 @@ cure publish --target linux-x64
 
 ```text [Windows]
 Mode:        native-aot
-Main executable:       12.19 MB (12,785,152 B)
+Main executable:       12.56 MB (13,165,568 B)
 ```
 
 ```text [Linux]
 Mode:        native-aot
-Main executable:       12.34 MB (12,937,752 B)
+Main executable:       12.60 MB (13,216,712 B)
 ```
 
 :::
