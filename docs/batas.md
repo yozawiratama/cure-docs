@@ -1,0 +1,82 @@
+# Batas dan yang belum terbukti
+
+Halaman ini memisahkan yang sudah dibuktikan dari yang belum. Keadaan per 20 Desember 2026.
+
+Sumber kebenarannya `STATUS.md` di repo Cure. Kalau halaman ini dan STATUS berbeda, STATUS yang benar.
+
+## Sudah terbukti
+
+| Apa | Bukti |
+|---|---|
+| Build dan tes di Windows dan Linux | 0 peringatan; 104 dari 104 tes lulus di keduanya |
+| Alur CLI ujung-ke-ujung di Windows | 38 dari 38 pemeriksaan |
+| Alur publish di Linux (WSL) | 26 dari 26 pemeriksaan |
+| NativeAOT `linux-x64` di lingkungan tanpa .NET | API 12,60 MB dan worker 4,64 MB: `passed-clean` |
+| Fallback eksplisit di lingkungan tanpa .NET | `passed-clean` |
+| `cure` terpasang sebagai tool, dipakai di luar repo | seluruh tutorial di situs ini dijalankan begitu |
+| Extension VS Code | 10 pemeriksaan di VS Code 1.151 dengan profil terisolasi |
+
+## Belum terbukti
+
+| Apa | Keadaan |
+|---|---|
+| **`linux-arm64` penuh** | NativeAOT terbangun. Hanya worker dengan `--invariant-globalization` yang jalan di emulator. API belum pernah jalan di arm64 |
+| **CI** | Berkas alur kerja tertulis, belum pernah dijalankan. Repo belum punya remote |
+| **`win-x64` di mesin tanpa .NET** | Hanya `passed-unclean` |
+| **Image container** | Dockerfile dihasilkan; image belum pernah dibangun |
+| **Waktu start** | Belum terukur secara sah |
+| **Tutorial di mesin lain** | Direkam di satu mesin: Windows 11 x64, SDK 10.0.103 |
+
+## Arti "bersih" pada bukti Linux
+
+Uji dijalankan sebagai pengguna WSL biasa, tanpa `dotnet` di PATH dan tanpa folder .NET sistem. SDK
+pembangun ada di distro yang sama, di folder yang hanya terbaca root. Ini pemisahan lewat izin berkas,
+bukan mesin terpisah. Mesin yang sungguh terpisah baru ada lewat CI.
+
+## Temuan terbuka
+
+- **Peringatan keamanan `NU1903`.** NuGet melaporkan kerentanan tingkat tinggi pada
+  `Microsoft.DotNet.ILCompiler` 10.0.3 yang dibawa SDK 10.0.103. Muncul di setiap publish NativeAOT.
+  Menutupnya berarti memperbarui SDK.
+- **Tautan bantuan diagnostik** masih `https://example.invalid/...`.
+- **`cure diagnostics`** menggolongkan `CA1050` sebagai "kebenaran"; seharusnya gaya.
+- **Publish yang ditolak membiarkan hasil sah sebelumnya di folder publish.** Artefak lama tidak
+  ditimpa, tetapi juga tidak ditandai basi. Belum diputuskan apakah ini perilaku yang diinginkan.
+
+## Batas rancangan
+
+- **NativeAOT tidak bisa lintas OS.** Target `linux-*` harus dibangun di Linux; `win-*` di Windows.
+- **Biner native tetap bergantung pada OS tujuan**: libc, dan saat jalan libicu serta OpenSSL.
+- **Analyzer berbasis pola.** `CURE1003` dan `CURE2001` heuristik dan tidak mengikuti alur antar-metode.
+- **AutoImport** hanya untuk anggota statis, hanya mode `strict`, dan belum terintegrasi dengan editor.
+- **Extension VS Code** tidak memberi IntelliSense atau debug.
+
+## Angka kinerja
+
+Satu mesin, 64 koneksi, 10 detik, median dari 3 kali. Variasi antar-jalankan 19–34%, jadi selisih kecil
+tidak berarti apa-apa.
+
+| | Permintaan/detik | p99 | Memori | Ukuran deploy |
+|---|---|---|---|---|
+| Rust | 39.449 | 4,13 ms | 9,4 MB | 0,95 MB |
+| **Cure, NativeAOT** | 28.794 | 7,55 ms | 28,4 MB | 12,5 MB |
+| .NET, JIT | 25.939 | 4,55 ms | 57,2 MB | 105,5 MB |
+| .NET, NativeAOT polos | 23.919 | 6,68 ms | 29,1 MB | — |
+| Go | 19.362 | 13,34 ms | 20,7 MB | 5,81 MB |
+
+Yang bisa dikatakan: Cure tidak menambah beban di atas .NET NativeAOT polos, dan memakai sekitar
+separuh memori .NET JIT. Yang tidak bisa dikatakan: setara Rust. Rust unggul di ketiga ukuran.
+
+Pustaka Cure punya harganya sendiri: `TaskScope` 2–3× lebih lambat dan sekitar 5× alokasi dibanding
+`Task.WhenAll`; `MemoryBuffer` sekitar 2,2× lebih lambat dari `ArrayPool` langsung.
+
+## Menunggu keputusan
+
+- Nama produk dan namespace `Cure.*`.
+- Bahasa pesan CLI (sekarang Indonesia).
+- Apakah repo diberi remote supaya CI berjalan.
+- Apakah SDK diperbarui untuk menutup `NU1903`.
+
+## Belum diperiksa pihak kedua
+
+Semua bukti di atas adalah uji oleh pembangunnya sendiri. Belum ada pemeriksaan independen.

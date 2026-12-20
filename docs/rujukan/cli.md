@@ -1,0 +1,91 @@
+# Perintah CLI
+
+```text
+cure <perintah> [opsi]
+```
+
+| Perintah | Kerjanya |
+|---|---|
+| `cure new <api\|worker\|console> <nama>` | Buat proyek baru yang langsung bisa dibangun. `--autoimport` mengaktifkan AutoImport |
+| `cure dev` | Jalankan aplikasi (`dotnet run`) |
+| `cure build` | Bangun proyek (`dotnet build`) |
+| `cure test` | Jalankan tes (`dotnet test`) |
+| `cure publish --target <rid>` | Publish native-first dengan manifest dan laporan ukuran |
+| `cure smoke --publish-dir <dir>` | Uji asap hasil publish di lingkungan target |
+| `cure doctor` | Periksa SDK, toolchain native, dan lingkungan |
+| `cure diagnostics` | Bangun dengan profil strict dan ringkas temuan |
+| `cure benchmark` | Jalankan proyek benchmark |
+| `cure autoimport resolve --rsp <file>` | Resolusi AutoImport. Dipanggil oleh build, bukan oleh kamu |
+
+## Opsi global
+
+| Opsi | Arti |
+|---|---|
+| `--help`, `-h` | Bantuan. Juga per perintah: `cure publish --help` |
+| `--verbose`, `-v` | Tampilkan perintah SDK yang dijalankan |
+| `--version` | Versi |
+
+Opsi yang tidak dikenal `cure` pada `build`, `test`, dan `dev` diteruskan ke `dotnet`, misalnya
+`cure build --no-incremental` atau `cure build '-p:CureQualityProfile=strict'`.
+
+## `cure publish`
+
+Empat sumbu yang terpisah. Opsi eksplisit menang atas `--profile`.
+
+| Sumbu | Opsi | Nilai | Bawaan |
+|---|---|---|---|
+| Mode deploy | `--mode` | `native`, `self-contained`, `framework-dependent` | `native` |
+| Mutu | `--quality` | `dev`, `production`, `strict` | `production` |
+| Optimasi | `--opt` | `size`, `balanced`, `speed` | `balanced` |
+| Kemasan | `--package` | `dir`, `single-file`, `container` | `dir` |
+
+`--profile <nama>` adalah bundel: `lean-production`, `lean-native`, `lean-self-contained`,
+`lean-framework-dependent`, `lean-dev`, `lean-strict`.
+
+| Opsi | Arti |
+|---|---|
+| `--target <rid>` | **Wajib.** Contoh: `win-x64`, `linux-x64`, `linux-arm64`, `linux-musl-x64` |
+| `--allow-fallback self-contained` | Izinkan turun ke self-contained bila NativeAOT tidak mungkin. Tanpa opsi ini publish gagal |
+| `--ready-to-run` | Optimasi start untuk mode CoreCLR. Bukan untuk NativeAOT |
+| `--trim` | Trimming penuh untuk self-contained. Keputusan eksplisit |
+| `--invariant-globalization` | Buang data ICU. Mengubah perilaku budaya dan pengurutan |
+| `--build-image` | Bangun image container dengan Docker dan ukur ukurannya |
+| `--save-baseline` | Simpan ukuran build ini sebagai pembanding |
+| `--project <csproj>` | Bawaan: satu-satunya `.csproj` di folder kerja |
+| `--output <dir>` | Bawaan: `artifacts/publish/<rid>/<mode>` |
+
+## `cure smoke`
+
+```text
+cure smoke --publish-dir <dir> [--timeout <detik>] [-- argumen aplikasi]
+```
+
+Menjalankan executable hasil publish dengan argumen `--smoke`, lalu mencatat hasilnya ke manifest.
+Urutan lingkungan yang dicoba: Docker, WSL (dengan QEMU bila arsitektur berbeda), lalu host dengan
+variabel .NET dihapus.
+
+| Status | Arti | Kode keluar |
+|---|---|---|
+| `passed-clean` | Jalan, dan lingkungan terbukti tanpa .NET | 0 |
+| `passed-unclean` | Jalan, tetapi lingkungan punya .NET | 0 |
+| `not-applicable` | Mode `framework-dependent` memang butuh runtime | 0 |
+| `failed` | Aplikasi keluar dengan kode bukan nol | 7 |
+| `not-run` | Tidak ada lingkungan yang cocok | 7 |
+
+Aplikasimu harus menangani `--smoke`: nyalakan, buktikan siap, cetak sesuatu, keluar 0. Templat sudah
+menyediakannya.
+
+## Kode keluar
+
+| Kode | Arti |
+|---|---|
+| 0 | sukses |
+| 1 | gagal umum |
+| 2 | pemakaian salah |
+| 3 | tidak kompatibel NativeAOT; tidak ada artefak baru |
+| 4 | target tidak didukung dari host ini |
+| 5 | toolchain native tidak ada |
+| 6 | build gagal |
+| 7 | smoke gagal atau tidak bisa dijalankan |
+
+Kode ini stabil dan aman dipakai di skrip CI.
