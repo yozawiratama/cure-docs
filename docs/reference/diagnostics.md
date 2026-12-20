@@ -23,6 +23,7 @@ Code that passes is not necessarily correct.
 | `CURE1003` | detached task | suggestion | warning | error | heuristic |
 | `CURE2001` | buffer not returned | warning | warning | error | heuristic |
 | `CURE3001` | dynamic code | suggestion | warning | error | exact |
+| `CURE3002` | endpoint type not in the JSON context | error | error | error | exact |
 
 ### CURE1001: blocking on a task
 
@@ -73,6 +74,30 @@ Assembly.LoadFrom("plugin.dll");             // CURE3001
 ```
 
 Not available under NativeAOT. It complements, and does not replace, the SDK's `IL2xxx` and `IL3xxx`.
+
+### CURE3002: endpoint type not in the JSON context
+
+```csharp
+app.MapGet("/a", () => new Plain());         // CURE3002: Plain is a class
+app.MapGet("/b", () => new { Id = 1 });      // CURE3002: anonymous object
+app.MapGet("/c", () => TimeSpan.Zero);       // CURE3002: not a registered built-in type
+app.MapGet("/d", () => new Item("x"));       // fine: Item is a record
+app.MapGet("/e", () => 42);                  // fine
+```
+
+Such code builds, runs in development, and publishes. Then the NativeAOT binary answers 500, and not
+only on that endpoint: on every endpoint. So it is an error in all three profiles.
+
+What an endpoint may return, or read with `[FromBody]`:
+
+- any `record` of the project that is not generic, private, protected, or file-local;
+- `string`, `bool`, `int`, `long`, `double`, `decimal`, `Guid`, `DateTime`, `DateTimeOffset`;
+- an array, `List<T>`, or `IEnumerable<T>` of any of the above, and `Dictionary<string, string>`;
+- a result object such as `TypedResults.Ok(item)`, when what it carries is in this list.
+
+Anything else: put it in a record. The rule runs only in projects that use `CureApp`. It does not see
+a value passed as `object`, as in `Results.Ok(value)`; `cure smoke` is what catches that case.
+If you register a type yourself in a partial `CureJsonContext`, silence the rule for that line.
 
 ## NativeAOT compatibility (`IL2xxx`, `IL3xxx`)
 

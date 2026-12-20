@@ -58,9 +58,10 @@ bukan mesin terpisah. Mesin yang sungguh terpisah baru ada lewat CI.
 - **Biner native tetap bergantung pada OS tujuan**: libc, dan saat jalan libicu serta OpenSSL.
 - **Analyzer berbasis pola.** `CURE1003` dan `CURE2001` heuristik dan tidak mengikuti alur antar-metode.
 - **Context JSON yang dihasilkan mengikuti konvensi, bukan endpoint-mu.** Ia mendaftarkan setiap `record`
-  di proyek API, berikut bentuk larik, `List<T>`, dan `IEnumerable<T>`. Class, record generik, dan bentuk
-  koleksi lain tidak didaftarkan; mengembalikannya dari endpoint gagal saat jalan dengan galat
-  `JsonTypeInfo`. Tambahkan sendiri lewat `CureJsonContext` parsial, atau setel `<CureJson>false</CureJson>`.
+  di proyek API dan sembilan tipe bawaan, berikut bentuk larik, `List<T>`, dan `IEnumerable<T>`.
+  Mengembalikan tipe lain dari endpoint adalah error build `CURE3002`. Aturan itu tidak melihat nilai yang
+  dioper sebagai `object` (`Results.Ok(value)`): kasus itu tetap gagal saat jalan, dan ditangkap `cure smoke`.
+  Tipe bawaan menambah sekitar 0,4 MB pada biner API NativeAOT (12,71 → 13,11 MB, win-x64, satu mesin).
 - **Proyek API membutuhkan CLI `cure` saat build**, karena context JSON ditulis sebelum kompilasi.
   Itu termasuk build di CI dan Docker.
 - **Smoke worker membuktikan start, bukan kerja.** Ia lulus begitu semua hosted service menyala.

@@ -19,7 +19,7 @@ Nama ".NET Cure" masih sementara, dan versi ini 0.1 eksperimental.
 
 - **CLI `cure`**: `new`, `dev`, `build`, `test`, `publish`, `smoke`, `doctor`, `diagnostics`.
 - **Tiga templat**: `api`, `worker`, `console`. Semuanya lolos NativeAOT sejak dibuat.
-- **Analyzer**: `CURE1001`–`CURE3001`, ikut ke setiap proyek hasil `cure new`.
+- **Analyzer**: `CURE1001`–`CURE3002`, ikut ke setiap proyek hasil `cure new`.
 - **Publish dengan gerbang**: nol peringatan `IL2xxx`/`IL3xxx`, atau gagal.
 - **Manifest** `cure-publish.json` dan laporan ukuran untuk setiap publish.
 - **Pustaka**: `Cure.Async` (`TaskScope`, `CureChannel`), `Cure.Memory` (`MemoryBuffer`),

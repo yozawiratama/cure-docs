@@ -60,9 +60,10 @@ a separate machine. A truly separate machine only exists through CI.
 - **The analyzers are pattern-based.** `CURE1003` and `CURE2001` are heuristics and do not follow flow
   across methods.
 - **The generated JSON context follows a convention, not your endpoints.** It registers every `record`
-  of an API project, with its array, `List<T>`, and `IEnumerable<T>` forms. Classes, generic records,
-  and other collection shapes are not registered; returning one from an endpoint fails at run time with
-  a `JsonTypeInfo` error. Add it yourself in a partial `CureJsonContext`, or set `<CureJson>false</CureJson>`.
+  of an API project and nine built-in types, with their array, `List<T>`, and `IEnumerable<T>` forms.
+  Returning anything else from an endpoint is the build error `CURE3002`. The rule cannot see a value
+  passed as `object` (`Results.Ok(value)`): that still fails at run time, and `cure smoke` catches it.
+  The built-in types add about 0.4 MB to a NativeAOT API binary (12.71 → 13.11 MB, win-x64, one machine).
 - **An API project needs the `cure` CLI at build time**, because the JSON context is written before
   compilation. That includes CI and Docker builds.
 - **The worker smoke proves start, not work.** It passes once every hosted service has started. A
