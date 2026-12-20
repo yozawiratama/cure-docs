@@ -47,11 +47,11 @@ each system.
   "nativeDependencyDiscovery": "not-available",
   "nativeDependencies": null,
   "artifacts": [
-    { "path": "Hello.exe", "bytes": 13113856, "category": "MainExecutable", "sha256": "befe2e26…" },
-    { "path": "Hello.pdb", "bytes": 56520704, "category": "Symbols", "sha256": "cff00a2b…" }
+    { "path": "Hello.exe", "bytes": 13178880, "category": "MainExecutable", "sha256": "befe2e26…" },
+    { "path": "Hello.pdb", "bytes": 56700928, "category": "Symbols", "sha256": "cff00a2b…" }
   ],
-  "mainExecutableBytes": 13113856,
-  "totalBytes": 69634842,
+  "mainExecutableBytes": 13178880,
+  "totalBytes": 69880090,
   "compatibilityWarnings": [],
   "cleanEnvironmentTest": {
     "status": "passed-unclean",

@@ -55,7 +55,10 @@ a separate machine. A truly separate machine only exists through CI.
 
 ## Limits by design
 
-- **NativeAOT cannot cross operating systems.** `linux-*` targets are built on Linux, `win-*` on Windows.
+- **NativeAOT crosses operating systems in one direction only, and experimentally.** `cure publish --cross`
+  builds `linux-x64` (glibc) on a Windows x64 host with the zig link toolchain. The binary was run on
+  Ubuntu 24.04. Its symbols cannot be stripped, so it is about 57 MB instead of about 12.5 MB. Every other
+  pair, including arm64, musl and macOS, is still refused: build on the target OS.
 - **A native binary still depends on the destination OS**: libc, and at run time libicu and OpenSSL.
 - **The analyzers are pattern-based.** `CURE1003` and `CURE2001` are heuristics and do not follow flow
   across methods.
@@ -92,6 +95,32 @@ What can be said: Cure adds no load on top of plain .NET NativeAOT, and uses abo
 
 The Cure libraries have their own price: `TaskScope` is 2–3× slower and allocates about 5× more than
 `Task.WhenAll`; `MemoryBuffer` is about 2.2× slower than using `ArrayPool` directly.
+
+## Async numbers
+
+Windows 11, 8 cores, NativeAOT, best of 2–3 runs. Go is 1.26.1. Sources are in the Cure repository under
+`benchmarks/async-vs-go`.
+
+| Workload | Go | .NET 10, default | Cure project |
+|---|---|---|---|
+| 2000 tasks that each block for 50 ms | no equivalent for `time.Sleep` | about 10,000 ms | about 480 ms |
+| 2000 tasks that each await a 50 ms delay | 55 ms | 54 ms | same code path |
+| 8000 CPU-bound tasks of 1 ms | not measured | 1,078 ms | 1,034 ms |
+| 1 million tasks that yield once | 610 ms, 26 MB | 888 ms, 190 MB | not changed by Cure |
+| 5 million messages through a channel | 277 ms, 9 MB | 605 ms, 12 MB | not changed by Cure |
+| 100,000 tasks asleep for 1 s | 1,297 ms, 863 MB | 1,087 ms, 58 MB | not changed by Cure |
+
+What Cure does: a project uses the .NET thread pool with a floor of 256 threads (set in
+`cure/Cure.Quality.props`, overridable with `ThreadPoolMinThreads`), and `CURE1004` rejects the blocking
+call in the production profile. What it does not do: make tasks or channels cheaper. Go is still 1.5–2×
+faster there.
+
+On Ubuntu 24.04 (WSL) the blocking workload took 12,911 ms with the floor removed and 423–439 ms with
+it. HTTP throughput of the template API was compared before and after the thread pool change in three
+paired runs (64 connections, 8 seconds): 14,109 → 14,242, 48,597 → 53,229 and 53,977 → 60,640 requests
+per second. No drop was seen; the spread between runs is far larger than the difference, so no gain is
+claimed either. Start time and idle memory did not change (632 → 626 ms, 24.9 MB). Not measured: Rust's
+Tokio, and the other workloads on Linux.
 
 ## Waiting for a decision
 

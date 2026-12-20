@@ -21,6 +21,8 @@ yang lolos belum tentu benar.
 | `CURE1001` | memblokir task | peringatan | peringatan | error | pasti |
 | `CURE1002` | `async void` | peringatan | error | error | pasti |
 | `CURE1003` | task dilepas | saran | peringatan | error | heuristik |
+| `CURE1004` | menunggu sambil memblokir di kode async | peringatan | error | error | pasti |
+| `CURE1005` | I/O sinkron di kode async | saran | peringatan | error | heuristik |
 | `CURE2001` | buffer tidak dikembalikan | peringatan | peringatan | error | heuristik |
 | `CURE3001` | kode dinamis | saran | peringatan | error | pasti |
 | `CURE3002` | tipe endpoint tidak ada di context JSON | error | error | error | pasti |
@@ -55,6 +57,36 @@ _ = Task.Run(Work);                          // CURE1003
 ```
 
 Heuristik. Anak `TaskScope.Spawn` dikecualikan karena pemiliknya adalah scope.
+
+### CURE1004: menunggu sambil memblokir di kode async
+
+```csharp
+async Task Bad()  { Thread.Sleep(50); await Next(); }       // CURE1004
+Task Worse()      => Task.Run(() => Thread.Sleep(50));      // CURE1004
+async Task Good() { await Task.Delay(50); await Next(); }
+```
+
+Juga `Task.WaitAll`, `Task.WaitAny`, `SemaphoreSlim.Wait`, `ManualResetEventSlim.Wait`, dan
+`WaitHandle.WaitOne`. Berlaku di dalam method async, lambda async, atau fungsi lokal async, dan di
+dalam lambda yang diberikan ke `Task.Run`, `TaskScope.Spawn`, atau `Task.Factory.StartNew`. Kode
+sinkron biasa boleh memblokir, begitu juga task yang dimulai dengan `TaskCreationOptions.LongRunning`.
+
+Kenapa ini error di production: panggilan seperti itu menahan thread pool yang dibutuhkan task lain.
+Terukur, 2000 task yang masing-masing memblokir 50 ms butuh sekitar 10 detik, bukan 55 ms.
+
+### CURE1005: I/O sinkron di kode async
+
+```csharp
+async Task<string> Bad()  { await Next(); return File.ReadAllText(path); }            // CURE1005
+async Task<string> Good() { await Next(); return await File.ReadAllTextAsync(path); }
+```
+
+Dikenali dari tipe dan nama: `File.ReadAll*`, `WriteAll*`, `AppendAll*`; `Read`, `Write`, `Flush`,
+`CopyTo` pada stream; `ReadToEnd` dan `ReadLine` pada reader; `HttpClient.Send`; serta panggilan
+`DbConnection`, `DbCommand`, `DbDataReader` yang punya bentuk async. `MemoryStream` dan
+`StringReader` dilewati karena tidak pernah menunggu. Tempat berlakunya sama dengan `CURE1004`.
+
+Heuristik: method pustaka yang memblokir di dalamnya tidak terlihat.
 
 ### CURE2001: buffer tidak dikembalikan
 
@@ -98,6 +130,52 @@ Yang boleh dikembalikan endpoint, atau dibaca lewat `[FromBody]`:
 Selain itu: bungkus dalam record. Aturan ini hanya jalan di proyek yang memakai `CureApp`. Ia tidak
 melihat nilai yang dioper sebagai `object`, seperti `Results.Ok(value)`; kasus itu ditangkap `cure smoke`.
 Bila kamu mendaftarkan tipe sendiri lewat `CureJsonContext` parsial, bungkam aturan ini di baris itu.
+
+## Kepemilikan (eksperimental, mati secara default)
+
+Tiga aturan yang memeriksa siapa pemilik sebuah nilai, saat kompilasi. Aturan ini mati sampai proyek
+menyalakannya di `.editorconfig`:
+
+```ini
+[*.cs]
+dotnet_diagnostic.CURE4001.severity = error
+dotnet_diagnostic.CURE4002.severity = error
+dotnet_diagnostic.CURE4003.severity = error
+```
+
+| ID | Tentang |
+|---|---|
+| `CURE4001` | nilai dipakai setelah dipindahkan ke parameter `[Consumes]` |
+| `CURE4002` | task mengubah variabel atau koleksi yang dibagi dengan kode yang memulainya |
+| `CURE4003` | nilai dipakai setelah `Dispose()` dipanggil padanya |
+
+```csharp
+static void Send([Consumes] Buffer buffer) { ... }
+static void Forward(Buffer buffer) => Send(buffer);   // tanpa atribut, tetapi meneruskan nilainya
+
+var a = new Buffer();
+Forward(a);
+Use(a);                                  // CURE4001: moved into 'Forward', which passes it on to 'Send'
+
+int count = 0;
+await Task.Run(() => count++);           // CURE4002
+
+var file = Open();
+file.Dispose();
+Use(file);                               // CURE4003
+```
+
+`[Consumes]` dikenali dari namanya: deklarasikan `sealed class ConsumesAttribute : Attribute` di
+proyekmu. Contoh yang bisa dijalankan ada di repositori Cure, di `samples/ownership-spike`.
+
+Yang diikuti: panggilan sedalam apa pun di dalam proyek, konstruktor, nama lain untuk nilai yang sama
+(`var b = a;`), field milik `this` di dalam satu member, `if`/`else`, serta `return`, `throw`,
+`break`, atau `continue` yang keluar lebih awal.
+
+Yang **tidak** diikuti, sehingga kode yang lolos belum terbukti aman: field yang dipindahkan di satu
+member lalu dipakai di member lain; nilai yang dicapai lewat properti atau koleksi; method di assembly
+lain kecuali parameternya membawa `[Consumes]`; dan alur kendali di luar kasus di atas. Ini pemeriksa
+untuk kesalahan umum, bukan borrow checker Rust.
 
 ## Kompatibilitas NativeAOT (`IL2xxx`, `IL3xxx`)
 

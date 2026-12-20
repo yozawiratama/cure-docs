@@ -71,6 +71,7 @@ Four separate axes. An explicit option wins over `--profile`.
 |---|---|
 | `--target <rid>` | **Required.** For example `win-x64`, `linux-x64`, `linux-arm64`, `linux-musl-x64` |
 | `--allow-fallback self-contained` | Allow dropping to self-contained when NativeAOT is not possible. Without it the publish fails |
+| `--cross` | NativeAOT for another OS. Experimental: only `linux-x64` from a Windows x64 host. Downloads the zig link toolchain from NuGet; the project file is not changed |
 | `--ready-to-run` | Startup optimization for the CoreCLR modes. Not for NativeAOT |
 | `--trim` | Full trimming for self-contained. An explicit decision |
 | `--invariant-globalization` | Drop the ICU data. Changes culture and sorting behaviour |

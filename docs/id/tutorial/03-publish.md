@@ -62,14 +62,14 @@ Target:      win-x64
 Mode:        native-aot
 Runtime:     no .NET Runtime/CoreCLR/JIT; native OS dependencies may remain
 
-Main executable:       12.51 MB (13,113,856 B)
+Main executable:       12.57 MB (13,178,880 B)
 Application files:     0 B (0 B)
 Runtime components:    0 B (0 B)
 Native dependencies:   0 B (0 B)
-Symbols/debug files:   53.90 MB (56,520,704 B)
+Symbols/debug files:   54.07 MB (56,700,928 B)
 Other files:           298 B (298 B)
 -----------------------------------------------
-Total publish output:  66.41 MB (69,634,842 B)  [5 files]
+Total publish output:  66.64 MB (69,880,090 B)  [5 files]
 
 ReadyToRun:            disabled
 Self-contained:        not applicable (NativeAOT)
@@ -91,14 +91,14 @@ Target:      linux-x64
 Mode:        native-aot
 Runtime:     no .NET Runtime/CoreCLR/JIT; native OS dependencies may remain
 
-Main executable:       12.57 MB (13,183,192 B)
+Main executable:       12.57 MB (13,183,224 B)
 Application files:     0 B (0 B)
 Runtime components:    0 B (0 B)
 Native dependencies:   0 B (0 B)
-Symbols/debug files:   25.63 MB (26,869,800 B)
+Symbols/debug files:   25.62 MB (26,868,544 B)
 Other files:           298 B (298 B)
 -----------------------------------------------
-Total publish output:  38.20 MB (40,053,290 B)  [5 files]
+Total publish output:  38.20 MB (40,052,066 B)  [5 files]
 
 ReadyToRun:            disabled
 Self-contained:        not applicable (NativeAOT)

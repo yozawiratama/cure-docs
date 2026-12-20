@@ -106,7 +106,7 @@ Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 Main executable:       158.50 KB (162,304 B)
 Runtime components:    104.83 MB (109,918,264 B)
 -----------------------------------------------
-Total publish output:  105.62 MB (110,749,523 B)  [339 files]
+Total publish output:  105.62 MB (110,749,695 B)  [339 files]
 
 Warnings:
 - Fallback from NativeAOT: NativeAOT not compatible: IL2026, IL3050 (4 blocker(s)).
@@ -127,7 +127,7 @@ Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 
 Main executable:       76.42 KB (78,256 B)
 -----------------------------------------------
-Total publish output:  104.69 MB (109,776,067 B)  [336 files]
+Total publish output:  104.69 MB (109,776,237 B)  [336 files]
 
 Warnings:
 - Fallback from NativeAOT: NativeAOT not compatible: IL2026, IL3050 (4 blocker(s)).
@@ -182,12 +182,12 @@ cure publish --target linux-x64
 
 ```text [Windows]
 Mode:        native-aot
-Main executable:       12.56 MB (13,165,568 B)
+Main executable:       12.62 MB (13,230,592 B)
 ```
 
 ```text [Linux]
 Mode:        native-aot
-Main executable:       12.60 MB (13,216,712 B)
+Main executable:       12.60 MB (13,216,744 B)
 ```
 
 :::

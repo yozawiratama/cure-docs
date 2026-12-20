@@ -72,6 +72,7 @@ Empat sumbu yang terpisah. Opsi eksplisit menang atas `--profile`.
 |---|---|
 | `--target <rid>` | **Wajib.** Contoh: `win-x64`, `linux-x64`, `linux-arm64`, `linux-musl-x64` |
 | `--allow-fallback self-contained` | Izinkan turun ke self-contained bila NativeAOT tidak mungkin. Tanpa opsi ini publish gagal |
+| `--cross` | NativeAOT untuk OS lain. Eksperimental: hanya `linux-x64` dari host Windows x64. Mengunduh toolchain link zig dari NuGet; berkas proyek tidak diubah |
 | `--ready-to-run` | Optimasi start untuk mode CoreCLR. Bukan untuk NativeAOT |
 | `--trim` | Trimming penuh untuk self-contained. Keputusan eksplisit |
 | `--invariant-globalization` | Buang data ICU. Mengubah perilaku budaya dan pengurutan |

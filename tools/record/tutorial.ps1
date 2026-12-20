@@ -71,6 +71,8 @@ Step '06-smoke' { cure smoke --publish-dir artifacts\publish\win-x64\native-aot 
 Step '06-manifest' { Get-Content artifacts\publish\win-x64\native-aot\cure-publish.json; $global:LASTEXITCODE = 0 }
 
 Step '07-cross-native' { cure publish --target linux-x64 }
+Step '07-cross-zig' { cure publish --target linux-x64 --cross }
+Step '07-cross-zig-smoke' { cure smoke --publish-dir artifacts\publish\linux-x64\native-aot }
 Step '07-cross-sc' { cure publish --target linux-x64 --mode self-contained }
 Step '07-cross-smoke' { cure smoke --publish-dir artifacts\publish\linux-x64\self-contained }
 

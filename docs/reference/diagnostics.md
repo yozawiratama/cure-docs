@@ -21,6 +21,8 @@ Code that passes is not necessarily correct.
 | `CURE1001` | blocking on a task | warning | warning | error | exact |
 | `CURE1002` | `async void` | warning | error | error | exact |
 | `CURE1003` | detached task | suggestion | warning | error | heuristic |
+| `CURE1004` | blocking wait in async code | warning | error | error | exact |
+| `CURE1005` | synchronous I/O in async code | suggestion | warning | error | heuristic |
 | `CURE2001` | buffer not returned | warning | warning | error | heuristic |
 | `CURE3001` | dynamic code | suggestion | warning | error | exact |
 | `CURE3002` | endpoint type not in the JSON context | error | error | error | exact |
@@ -55,6 +57,36 @@ _ = Task.Run(Work);                          // CURE1003
 ```
 
 Heuristic. Children of `TaskScope.Spawn` are excluded because the scope owns them.
+
+### CURE1004: blocking wait in async code
+
+```csharp
+async Task Bad()  { Thread.Sleep(50); await Next(); }       // CURE1004
+Task Worse()      => Task.Run(() => Thread.Sleep(50));      // CURE1004
+async Task Good() { await Task.Delay(50); await Next(); }
+```
+
+Also `Task.WaitAll`, `Task.WaitAny`, `SemaphoreSlim.Wait`, `ManualResetEventSlim.Wait`, and
+`WaitHandle.WaitOne`. It applies inside an async method, async lambda, or async local function, and
+inside a lambda handed to `Task.Run`, `TaskScope.Spawn`, or `Task.Factory.StartNew`. Ordinary
+synchronous code may block, and so may a task started with `TaskCreationOptions.LongRunning`.
+
+Why it is an error in production: such a call holds a pool thread that other tasks need. Measured,
+2000 tasks that each block for 50 ms took about 10 seconds instead of 55 ms.
+
+### CURE1005: synchronous I/O in async code
+
+```csharp
+async Task<string> Bad()  { await Next(); return File.ReadAllText(path); }            // CURE1005
+async Task<string> Good() { await Next(); return await File.ReadAllTextAsync(path); }
+```
+
+Recognised by type and name: `File.ReadAll*`, `WriteAll*`, `AppendAll*`; `Read`, `Write`, `Flush`,
+`CopyTo` on a stream; `ReadToEnd` and `ReadLine` on a reader; `HttpClient.Send`; and the
+`DbConnection`, `DbCommand`, `DbDataReader` calls that have an async form. `MemoryStream` and
+`StringReader` are skipped because they never wait. Same places as `CURE1004`.
+
+A heuristic: a library method that blocks inside is not seen.
 
 ### CURE2001: buffer not returned
 
@@ -98,6 +130,52 @@ What an endpoint may return, or read with `[FromBody]`:
 Anything else: put it in a record. The rule runs only in projects that use `CureApp`. It does not see
 a value passed as `object`, as in `Results.Ok(value)`; `cure smoke` is what catches that case.
 If you register a type yourself in a partial `CureJsonContext`, silence the rule for that line.
+
+## Ownership (experimental, off by default)
+
+Three rules that check who owns a value, at compile time. They are off until a project turns them on
+in `.editorconfig`:
+
+```ini
+[*.cs]
+dotnet_diagnostic.CURE4001.severity = error
+dotnet_diagnostic.CURE4002.severity = error
+dotnet_diagnostic.CURE4003.severity = error
+```
+
+| ID | About |
+|---|---|
+| `CURE4001` | a value is used after it was moved into a `[Consumes]` parameter |
+| `CURE4002` | a task changes a variable or collection it shares with the code that started it |
+| `CURE4003` | a value is used after `Dispose()` was called on it |
+
+```csharp
+static void Send([Consumes] Buffer buffer) { ... }
+static void Forward(Buffer buffer) => Send(buffer);   // no attribute, but it hands the value on
+
+var a = new Buffer();
+Forward(a);
+Use(a);                                  // CURE4001: moved into 'Forward', which passes it on to 'Send'
+
+int count = 0;
+await Task.Run(() => count++);           // CURE4002
+
+var file = Open();
+file.Dispose();
+Use(file);                               // CURE4003
+```
+
+`[Consumes]` is recognised by name: declare `sealed class ConsumesAttribute : Attribute` in your
+project. A runnable example is in the Cure repository under `samples/ownership-spike`.
+
+What is followed: calls to any depth inside the project, constructors, another name for the same value
+(`var b = a;`), fields of `this` inside one member, `if`/`else`, and an early `return`, `throw`,
+`break` or `continue`.
+
+What is **not** followed, so code that passes is not proven safe: a field moved in one member and used
+in another; values reached through properties or collections; methods in another assembly unless their
+parameter carries `[Consumes]`; and control flow beyond the cases above. This is a checker for common
+mistakes, not Rust's borrow checker.
 
 ## NativeAOT compatibility (`IL2xxx`, `IL3xxx`)
 

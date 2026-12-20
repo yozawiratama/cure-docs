@@ -6,7 +6,7 @@ status: the application runs in an environment proven to have no .NET. About 8 m
 The two shells take different roads here, because a developer machine always has the .NET SDK and is
 therefore never "clean" by itself.
 
-## NativeAOT cannot cross operating systems
+## NativeAOT does not cross operating systems by itself
 
 Ask for the *other* operating system:
 
@@ -26,7 +26,7 @@ cure publish --target win-x64
 
 ```text [Windows]
 error: NativeAOT does not support compiling across operating systems: host 'win-x64' cannot produce target 'linux-x64'.
-  next step: run the same publish inside WSL or on Linux CI, or choose --mode self-contained (CoreCLR can be published across operating systems).
+  next step: add --cross to link with the zig toolchain from NuGet (experimental), run the same publish inside WSL or on Linux CI, or choose --mode self-contained.
 ```
 
 ```text [Linux]
@@ -37,7 +37,40 @@ error: NativeAOT does not support compiling across operating systems: host 'linu
 :::
 
 Exit code 4. This is a NativeAOT limit, not a Cure one. Cure refuses before the build starts and names
-the two ways out.
+the ways out.
+
+### Experimental: a Linux binary from Windows
+
+On a Windows x64 host there is a third way, for `linux-x64` only. It has to be asked for:
+
+```powershell
+cure publish --target linux-x64 --cross
+```
+
+```text
+warning: EXPERIMENTAL cross-OS NativeAOT: linking for linux-x64 with zig (Vezel.Zig.Toolsets.win-x64 0.17.1.1) through PublishAotCross 1.0.0, downloaded from NuGet for this publish only. Symbols are not stripped, and the glibc baseline is the toolchain's choice.
+info: Restoring the cross-OS link toolchain from NuGet ...
+info: Publishing native-aot for linux-x64 ...
+
+Mode:        native-aot
+Main executable:       56.83 MB (59,592,624 B)
+Total publish output:  56.83 MB (59,592,906 B)  [4 files]
+```
+
+The .NET compiler still produces the code; only the last step, linking, is done by the zig toolchain,
+which Cure downloads from NuGet for this publish. Your project file is not changed, and the manifest
+records the toolchain under `crossToolchain`. Check it the same way as any other build:
+
+```powershell
+cure smoke --publish-dir artifacts\publish\linux-x64\native-aot
+```
+
+```text
+info: PASSED in a clean environment: wsl
+```
+
+The price: the symbols cannot be stripped by this toolchain, so the file is about 57 MB where a build
+made on Linux is about 12.5 MB. Other targets (arm64, musl, macOS) and other hosts are still refused.
 
 ## The first way out: self-contained for the other OS
 
@@ -65,10 +98,10 @@ Main executable:       76.42 KB (78,256 B)
 Application files:     66.00 KB (67,584 B)
 Runtime components:    104.42 MB (109,496,808 B)
 Native dependencies:   0 B (0 B)
-Symbols/debug files:   77.95 KB (79,824 B)
-Other files:           50.74 KB (51,956 B)
+Symbols/debug files:   78.00 KB (79,876 B)
+Other files:           50.86 KB (52,076 B)
 -----------------------------------------------
-Total publish output:  104.69 MB (109,774,428 B)  [336 files]
+Total publish output:  104.69 MB (109,774,600 B)  [336 files]
 ```
 
 ```text [Linux]
@@ -81,10 +114,10 @@ Main executable:       158.50 KB (162,304 B)
 Application files:     66.00 KB (67,584 B)
 Runtime components:    104.83 MB (109,918,264 B)
 Native dependencies:   383.76 KB (392,968 B)
-Symbols/debug files:   77.10 KB (78,952 B)
-Other files:           119.84 KB (122,714 B)
+Symbols/debug files:   77.15 KB (79,004 B)
+Other files:           119.95 KB (122,832 B)
 -----------------------------------------------
-Total publish output:  105.61 MB (110,742,786 B)  [339 files]
+Total publish output:  105.61 MB (110,742,956 B)  [339 files]
 ```
 
 :::

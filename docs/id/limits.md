@@ -54,7 +54,10 @@ bukan mesin terpisah. Mesin yang sungguh terpisah baru ada lewat CI.
 
 ## Batas rancangan
 
-- **NativeAOT tidak bisa lintas sistem operasi.** Target `linux-*` dibangun di Linux; `win-*` di Windows.
+- **NativeAOT lintas sistem operasi hanya satu arah, dan eksperimental.** `cure publish --cross` membangun
+  `linux-x64` (glibc) di host Windows x64 dengan toolchain link zig. Binernya dijalankan di Ubuntu 24.04.
+  Simbolnya tidak bisa dipisahkan, jadi ukurannya sekitar 57 MB, bukan sekitar 12,5 MB. Pasangan lain,
+  termasuk arm64, musl, dan macOS, tetap ditolak: bangun di OS tujuan.
 - **Biner native tetap bergantung pada OS tujuan**: libc, dan saat jalan libicu serta OpenSSL.
 - **Analyzer berbasis pola.** `CURE1003` dan `CURE2001` heuristik dan tidak mengikuti alur antar-metode.
 - **Context JSON yang dihasilkan mengikuti konvensi, bukan endpoint-mu.** Ia mendaftarkan setiap `record`
@@ -89,6 +92,32 @@ separuh memori .NET JIT. Yang tidak bisa dikatakan: setara Rust. Rust unggul di 
 
 Pustaka Cure punya harganya sendiri: `TaskScope` 2–3× lebih lambat dan sekitar 5× alokasi dibanding
 `Task.WhenAll`; `MemoryBuffer` sekitar 2,2× lebih lambat dari `ArrayPool` langsung.
+
+## Angka async
+
+Windows 11, 8 core, NativeAOT, terbaik dari 2–3 kali jalan. Go versi 1.26.1. Sumbernya ada di repositori
+Cure, di `benchmarks/async-vs-go`.
+
+| Beban | Go | .NET 10, default | Proyek Cure |
+|---|---|---|---|
+| 2000 task yang masing-masing memblokir 50 ms | tidak ada padanannya untuk `time.Sleep` | sekitar 10.000 ms | sekitar 480 ms |
+| 2000 task yang masing-masing menunggu delay 50 ms | 55 ms | 54 ms | jalur kode yang sama |
+| 8000 task CPU murni 1 ms | tidak diukur | 1.078 ms | 1.034 ms |
+| 1 juta task yang yield sekali | 610 ms, 26 MB | 888 ms, 190 MB | tidak diubah Cure |
+| 5 juta pesan lewat channel | 277 ms, 9 MB | 605 ms, 12 MB | tidak diubah Cure |
+| 100.000 task tidur 1 detik | 1.297 ms, 863 MB | 1.087 ms, 58 MB | tidak diubah Cure |
+
+Yang dilakukan Cure: proyek memakai thread pool .NET dengan batas bawah 256 thread (disetel di
+`cure/Cure.Quality.props`, bisa diganti lewat `ThreadPoolMinThreads`), dan `CURE1004` menolak panggilan
+yang memblokir di profil production. Yang tidak dilakukannya: membuat task atau channel lebih murah. Di
+situ Go masih 1,5–2× lebih cepat.
+
+Di Ubuntu 24.04 (WSL) beban yang memblokir butuh 12.911 ms tanpa batas bawah dan 423–439 ms dengan batas
+bawah. Throughput HTTP API templat dibandingkan sebelum dan sesudah perubahan thread pool dalam tiga
+pasang pengukuran (64 koneksi, 8 detik): 14.109 → 14.242, 48.597 → 53.229, dan 53.977 → 60.640 request
+per detik. Tidak terlihat penurunan; sebaran antar-pengukuran jauh lebih besar daripada selisihnya, jadi
+kenaikan juga tidak diklaim. Waktu start dan memory saat diam tidak berubah (632 → 626 ms, 24,9 MB).
+Belum diukur: Tokio milik Rust, dan beban lain di Linux.
 
 ## Menunggu keputusan
 
