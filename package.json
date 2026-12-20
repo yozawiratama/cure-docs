@@ -2,7 +2,7 @@
   "name": "cure-docs",
   "private": true,
   "version": "0.1.0",
-  "description": "Dokumentasi dan tutorial .NET Cure (eksperimental)",
+  "description": "Documentation and tutorial for .NET Cure (experimental), English and Indonesian",
   "type": "module",
   "scripts": {
     "dev": "vitepress dev docs --port 5177",

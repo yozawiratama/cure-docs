@@ -24,7 +24,7 @@ yang lolos belum tentu benar.
 | `CURE2001` | buffer tidak dikembalikan | peringatan | peringatan | error | heuristik |
 | `CURE3001` | kode dinamis | saran | peringatan | error | pasti |
 
-### CURE1001 — memblokir task
+### CURE1001: memblokir task
 
 ```csharp
 int Bad(Task<int> t) => t.Result;            // CURE1001
@@ -37,7 +37,7 @@ beban menyebabkan kelaparan thread.
 Positif palsu yang diketahui: task yang sudah pasti selesai, seperti `Task.CompletedTask` atau hasil
 `WhenAll`.
 
-### CURE1002 — async void
+### CURE1002: async void
 
 ```csharp
 async void Bad() { await Work(); }           // CURE1002
@@ -47,7 +47,7 @@ async Task Good() { await Work(); }
 Pengecualiannya tidak bisa ditangkap pemanggil dan menjatuhkan proses. Event handler
 (`object sender, EventArgs e`) dikecualikan.
 
-### CURE1003 — task dilepas
+### CURE1003: task dilepas
 
 ```csharp
 _ = Task.Run(Work);                          // CURE1003
@@ -55,7 +55,7 @@ _ = Task.Run(Work);                          // CURE1003
 
 Heuristik. Anak `TaskScope.Spawn` dikecualikan karena pemiliknya adalah scope.
 
-### CURE2001 — buffer tidak dikembalikan
+### CURE2001: buffer tidak dikembalikan
 
 ```csharp
 var b = MemoryBuffer.Rent(16);               // CURE2001
@@ -65,7 +65,7 @@ using var ok = MemoryBuffer.Rent(16);
 Heuristik lokal: dianggap aman bila ada `using`, pemanggilan `Dispose`, `return`, atau diteruskan sebagai
 argumen. Analisis tidak mengikuti alur antar-metode.
 
-### CURE3001 — kode dinamis
+### CURE3001: kode dinamis
 
 ```csharp
 var m = new DynamicMethod(...);              // CURE3001
@@ -84,7 +84,7 @@ Ini peringatan dari SDK .NET, bukan dari Cure. Yang dilakukan Cure: saat `cure p
 | `IL2026` | Memanggil API yang butuh refleksi atas tipe yang tidak bisa dianalisis |
 | `IL3050` | Memanggil API yang butuh pembuatan kode saat jalan |
 
-Contoh dan perbaikannya ada di [tutorial 5](/tutorial/05-menolak).
+Contoh dan perbaikannya ada di [tutorial 5](/id/tutorial/05-refusal).
 
 ## AutoImport
 
@@ -99,6 +99,11 @@ Contoh dan perbaikannya ada di [tutorial 5](/tutorial/05-menolak).
 | `LAI0007` | dicadangkan. 0.1 belum memancarkannya; kasusnya jatuh ke `CS0103`/`CS0246` | tulis `using` biasa |
 | `LAI9001` | `cure` tidak ditemukan oleh `dotnet build` | pakai `cure build` atau pasang `cure` di PATH |
 | `LAI9002` | resolusi gagal; lihat `LAI` di atasnya | perbaiki temuan di atasnya |
+
+## Bahasa pesan
+
+Pesan analyzer dan AutoImport hanya berbahasa Inggris. Ini diagnostik kompiler, dan `CURE_LANG` tidak
+mengubahnya.
 
 ## Tautan bantuan di pesan
 

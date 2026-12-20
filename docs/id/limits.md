@@ -8,24 +8,30 @@ Sumber kebenarannya `STATUS.md` di repo Cure. Kalau halaman ini dan STATUS berbe
 
 | Apa | Bukti |
 |---|---|
-| Build dan tes di Windows dan Linux | 0 peringatan; 104 dari 104 tes lulus di keduanya |
-| Alur CLI ujung-ke-ujung di Windows | 38 dari 38 pemeriksaan |
+| Build dan tes di Windows dan Linux | 0 peringatan; 114 dari 114 tes lulus di keduanya |
+| Alur CLI ujung-ke-ujung di Windows | 40 dari 40 pemeriksaan |
 | Alur publish di Linux (WSL) | 26 dari 26 pemeriksaan |
 | NativeAOT `linux-x64` di lingkungan tanpa .NET | API 12,60 MB dan worker 4,64 MB: `passed-clean` |
 | Fallback eksplisit di lingkungan tanpa .NET | `passed-clean` |
-| `cure` terpasang sebagai tool, dipakai di luar repo | seluruh tutorial di situs ini dijalankan begitu |
-| Extension VS Code | 18 pemeriksaan di VS Code 1.151 dengan profil terisolasi; jawaban dialog disuntikkan skrip |
+| `cure` terpasang sebagai tool, dipakai di luar repo | seluruh tutorial di situs ini dijalankan begitu, di Windows dan di Linux |
+| Skrip feed untuk host non-Windows (`eng/pack.sh`) | dijalankan di Ubuntu 24.04; tool Linux untuk tutorial berasal dari sana |
+| Extension VS Code | 18 pemeriksaan di VS Code 1.151 pada Windows dengan profil terisolasi; jawaban dialog disuntikkan skrip |
 
 ## Belum terbukti
 
 | Apa | Keadaan |
 |---|---|
+| **macOS** | Belum didukung di 0.1: tidak ada target `osx-*`. Belum ada yang dijalankan di macOS |
 | **`linux-arm64` penuh** | NativeAOT terbangun. Hanya worker dengan `--invariant-globalization` yang jalan di emulator. API belum pernah jalan di arm64 |
+| **Distro Linux lain, musl** | Yang dipakai hanya Ubuntu 24.04 (glibc 2.39) di WSL |
 | **CI** | Berkas alur kerja tertulis, belum pernah dijalankan. Repo belum punya remote |
 | **`win-x64` di mesin tanpa .NET** | Hanya `passed-unclean` |
+| **Jalur Docker pada `cure smoke`** | Docker tidak tersedia di mesin uji |
 | **Image container** | Dockerfile dihasilkan; image belum pernah dibangun |
+| **Extension VS Code di Linux atau macOS** | Baru dijalankan di Windows. Jalur tampilan Indonesia hanya dicakup tes unit |
+| **`Ctrl+C` pada `cure dev`** | Penghentian belum terbukti lewat skrip di kedua sistem; harus dicoba dengan tangan |
 | **Waktu start** | Belum terukur secara sah |
-| **Tutorial di mesin lain** | Direkam di satu mesin: Windows 11 x64, SDK 10.0.103 |
+| **Tutorial di mesin lain** | Direkam di satu mesin Windows 11 x64 dan distro WSL-nya |
 
 ## Arti "bersih" pada bukti Linux
 
@@ -39,17 +45,22 @@ bukan mesin terpisah. Mesin yang sungguh terpisah baru ada lewat CI.
   `Microsoft.DotNet.ILCompiler` 10.0.3 yang dibawa SDK 10.0.103. Muncul di setiap publish NativeAOT.
   Menutupnya berarti memperbarui SDK.
 - **Tautan bantuan diagnostik** masih `https://example.invalid/...`.
-- **`cure diagnostics`** menggolongkan `CA1050` sebagai "kebenaran"; seharusnya gaya.
+- **`cure diagnostics`** menggolongkan `CA1050` sebagai "correctness"; seharusnya gaya.
 - **Publish yang ditolak membiarkan hasil sah sebelumnya di folder publish.** Artefak lama tidak
   ditimpa, tetapi juga tidak ditandai basi. Belum diputuskan apakah ini perilaku yang diinginkan.
+- **Publish fallback ditulis ke folder `native-aot`**, folder dari mode yang diminta, padahal isinya
+  self-contained. Manifest menyatakan mode yang sebenarnya.
+- **`cure doctor` di Linux menyebut WSL** pada petunjuk Docker-nya. WSL hanya ada di Windows.
 
 ## Batas rancangan
 
-- **NativeAOT tidak bisa lintas OS.** Target `linux-*` harus dibangun di Linux; `win-*` di Windows.
+- **NativeAOT tidak bisa lintas sistem operasi.** Target `linux-*` dibangun di Linux; `win-*` di Windows.
 - **Biner native tetap bergantung pada OS tujuan**: libc, dan saat jalan libicu serta OpenSSL.
 - **Analyzer berbasis pola.** `CURE1003` dan `CURE2001` heuristik dan tidak mengikuti alur antar-metode.
 - **AutoImport** hanya untuk anggota statis, hanya mode `strict`, dan belum terintegrasi dengan editor.
 - **Extension VS Code** tidak memberi IntelliSense atau debug.
+- **Bahasa.** Pesan terminal berbahasa Inggris atau Indonesia (`CURE_LANG=id`). Manifest, diagnostik
+  analyzer dan AutoImport, serta pesan exception pustaka hanya berbahasa Inggris.
 
 ## Angka kinerja
 
@@ -61,7 +72,7 @@ tidak berarti apa-apa.
 | Rust | 39.449 | 4,13 ms | 9,4 MB | 0,95 MB |
 | **Cure, NativeAOT** | 28.794 | 7,55 ms | 28,4 MB | 12,5 MB |
 | .NET, JIT | 25.939 | 4,55 ms | 57,2 MB | 105,5 MB |
-| .NET, NativeAOT polos | 23.919 | 6,68 ms | 29,1 MB | — |
+| .NET, NativeAOT polos | 23.919 | 6,68 ms | 29,1 MB | tidak diukur |
 | Go | 19.362 | 13,34 ms | 20,7 MB | 5,81 MB |
 
 Yang bisa dikatakan: Cure tidak menambah beban di atas .NET NativeAOT polos, dan memakai sekitar
@@ -73,7 +84,6 @@ Pustaka Cure punya harganya sendiri: `TaskScope` 2–3× lebih lambat dan sekita
 ## Menunggu keputusan
 
 - Nama produk dan namespace `Cure.*`.
-- Bahasa pesan CLI (sekarang Indonesia).
 - Apakah repo diberi remote supaya CI berjalan.
 - Apakah SDK diperbarui untuk menutup `NU1903`.
 

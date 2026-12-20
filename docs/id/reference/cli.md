@@ -1,7 +1,7 @@
 # Perintah CLI
 
 ```text
-cure <perintah> [opsi]
+cure <command> [options]
 ```
 
 | Perintah | Kerjanya |
@@ -26,7 +26,32 @@ cure <perintah> [opsi]
 | `--version` | Versi |
 
 Opsi yang tidak dikenal `cure` pada `build`, `test`, dan `dev` diteruskan ke `dotnet`, misalnya
-`cure build --no-incremental` atau `cure build '-p:CureQualityProfile=strict'`.
+`cure build --no-incremental` atau `cure build -p:CureQualityProfile=strict`.
+
+::: tip PowerShell butuh tanda kutip di sekitar `-p:`
+PowerShell memecah `-p:Nama=nilai` kalau tidak dikutip: `cure build '-p:CureQualityProfile=strict'`.
+Di bash tidak perlu dikutip.
+:::
+
+## Bahasa
+
+Pesan berbahasa Inggris secara bawaan. Setel variabel lingkungan `CURE_LANG` ke `id` untuk bahasa
+Indonesia.
+
+::: code-group
+
+```powershell [PowerShell]
+$env:CURE_LANG = "id"
+```
+
+```bash [bash]
+export CURE_LANG=id
+```
+
+:::
+
+Yang berubah hanya yang dicetak ke terminal. Manifest publish, pesan analyzer, dan berkas yang
+dihasilkan selalu berbahasa Inggris.
 
 ## `cure publish`
 
@@ -54,10 +79,13 @@ Empat sumbu yang terpisah. Opsi eksplisit menang atas `--profile`.
 | `--project <csproj>` | Bawaan: satu-satunya `.csproj` di folder kerja |
 | `--output <dir>` | Bawaan: `artifacts/publish/<rid>/<mode>` |
 
+NativeAOT tidak bisa lintas sistem operasi: target `linux-*` harus dibangun di Linux dan target `win-*`
+di Windows. `self-contained` bisa dipublish untuk OS lain.
+
 ## `cure smoke`
 
 ```text
-cure smoke --publish-dir <dir> [--timeout <detik>] [-- argumen aplikasi]
+cure smoke --publish-dir <dir> [--timeout <seconds>] [-- application arguments]
 ```
 
 Menjalankan executable hasil publish dengan argumen `--smoke`, lalu mencatat hasilnya ke manifest.
@@ -89,3 +117,6 @@ menyediakannya.
 | 7 | smoke gagal atau tidak bisa dijalankan |
 
 Kode ini stabil dan aman dipakai di skrip CI.
+
+`cure build`, `cure test`, dan `cure dev` adalah pengecualian: ketiganya meneruskan kode keluar SDK atau
+aplikasimu. `cure build` yang gagal keluar dengan 1, kode yang dikembalikan `dotnet build`, bukan 6.

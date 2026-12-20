@@ -1,31 +1,66 @@
 # 3. Publish NativeAOT
 
-**Tujuan:** menghasilkan executable native, membaca laporan ukurannya, dan mengujinya. Sekitar 8 menit;
-publish pertama memakan 1–2 menit.
+**Goal:** produce a native executable, read its size report, and test it. About 8 minutes; the first
+publish takes 1–2 minutes.
 
-## Target wajib disebut
+## The target has to be named
 
-```powershell
+::: code-group
+
+```powershell [PowerShell]
 cure publish
 ```
 
-Perintah ini gagal dengan kode 2. Cure tidak menebak target: OS, arsitektur, dan libc harus dinyatakan.
+```bash [bash]
+cure publish
+```
+
+:::
+
+::: code-group
+
+```text [Windows]
+error: --target is required; the deployment target is never inferred from the build machine.
+  next step: example: cure publish --target linux-x64 (this host: win-x64).
+```
+
+```text [Linux]
+error: --target is required; the deployment target is never inferred from the build machine.
+  next step: example: cure publish --target linux-x64 (this host: linux-x64).
+```
+
+:::
+
+Exit code 2. Cure does not guess the target: OS, architecture, and libc have to be stated.
 
 ## Publish
 
-```powershell
+Publish for the system you are on. NativeAOT cannot cross operating systems; that is the subject of
+[tutorial 4](/tutorial/04-clean-machine).
+
+::: code-group
+
+```powershell [PowerShell]
 cure publish --target win-x64
 ```
 
-```text
-info: Publish native-aot untuk win-x64 ...
+```bash [bash]
+cure publish --target linux-x64
+```
 
-CURE PUBLISH ANALYSIS (semua ukuran: terukur dari direktori publish)
+:::
 
-Application: Halo
+::: code-group
+
+```text [Windows]
+info: Publishing native-aot for win-x64 ...
+
+CURE PUBLISH ANALYSIS (all sizes: measured from the publish directory)
+
+Application: Hello
 Target:      win-x64
 Mode:        native-aot
-Runtime:     tanpa .NET Runtime/CoreCLR/JIT; dependensi OS native bisa tetap ada
+Runtime:     no .NET Runtime/CoreCLR/JIT; native OS dependencies may remain
 
 Main executable:       12.09 MB (12,674,560 B)
 Application files:     0 B (0 B)
@@ -34,58 +69,119 @@ Native dependencies:   0 B (0 B)
 Symbols/debug files:   52.11 MB (54,644,736 B)
 Other files:           282 B (282 B)
 -----------------------------------------------
-Total publish output:  64.20 MB (67,319,578 B)  [5 berkas]
+Total publish output:  64.20 MB (67,319,578 B)  [5 files]
 
 ReadyToRun:            disabled
 Self-contained:        not applicable (NativeAOT)
 NativeAOT:             enabled
-Trimming:              full (melekat pada NativeAOT; dijaga gerbang nol-peringatan)
+Trimming:              full (inherent to NativeAOT; guarded by the zero-warning gate)
 Optimization policy:   balanced
 
 Warnings:
-- Dependensi pustaka native tidak bisa ditemukan otomatis di host ini.
+- Native library dependencies could not be discovered automatically on this host.
 ```
 
-::: warning Peringatan NU1903
-Setiap publish NativeAOT dengan SDK 10.0.103 menampilkan `warning NU1903` tentang
-`Microsoft.DotNet.ILCompiler` 10.0.3. Itu peringatan keamanan dari NuGet untuk paket yang dibawa SDK,
-bukan dari kode kamu. Menutupnya berarti memperbarui SDK. Lihat [Batas](/batas).
+```text [Linux]
+info: Publishing native-aot for linux-x64 ...
+
+CURE PUBLISH ANALYSIS (all sizes: measured from the publish directory)
+
+Application: Hello
+Target:      linux-x64
+Mode:        native-aot
+Runtime:     no .NET Runtime/CoreCLR/JIT; native OS dependencies may remain
+
+Main executable:       12.27 MB (12,862,568 B)
+Application files:     0 B (0 B)
+Runtime components:    0 B (0 B)
+Native dependencies:   0 B (0 B)
+Symbols/debug files:   24.66 MB (25,856,864 B)
+Other files:           282 B (282 B)
+-----------------------------------------------
+Total publish output:  36.93 MB (38,719,714 B)  [5 files]
+
+ReadyToRun:            disabled
+Self-contained:        not applicable (NativeAOT)
+NativeAOT:             enabled
+Trimming:              full (inherent to NativeAOT; guarded by the zero-warning gate)
+Optimization policy:   balanced
+
+Warnings:
+- OS dependency: libicu MUST be present on the target: without it the application stops at startup. ...
+- OS dependency: OpenSSL (libssl) MUST be present on the target when the application uses cryptography, hashing, HTTPS, or TLS: ...
+```
+
 :::
 
-## Baca laporannya
+::: warning The NU1903 warning
+Every NativeAOT publish with SDK 10.0.103 prints `warning NU1903` about
+`Microsoft.DotNet.ILCompiler` 10.0.3. It is a NuGet security advisory for a package the SDK brings, not
+for your code. Closing it means updating the SDK. See [Limits](/limits).
+:::
 
-- **Mode: native-aot.** Tidak ada CoreCLR, tidak ada JIT.
-- **Main executable 12,09 MB.** Ini yang kamu kirim.
-- **Symbols 52,11 MB.** Berkas `.pdb` untuk debug. Tidak perlu ikut ke server.
-- **Total 64,20 MB.** Cure melaporkan seluruh folder, bukan hanya executable, supaya angkanya tidak
-  menyesatkan.
-- **Peringatan terakhir** jujur soal batas: di Windows, Cure tidak bisa mendaftar pustaka native yang
-  dibutuhkan executable.
+## Read the report
 
-## Lihat hasilnya
+- **Mode: native-aot.** No CoreCLR, no JIT.
+- **Main executable, about 12 MB.** This is what you ship.
+- **Symbols.** Debug files (`.pdb` on Windows, `.dbg` on Linux). They do not need to go to the server.
+- **Total.** Cure reports the whole folder, not just the executable, so the number does not mislead.
+- **Warnings** are honest about the limits. On Windows, Cure cannot list the native libraries the
+  executable needs. On Linux it names two libraries the target machine must have; more on that in
+  [tutorial 4](/tutorial/04-clean-machine#what-the-linux-target-machine-needs).
 
-```powershell
+## Look at the result
+
+::: code-group
+
+```powershell [PowerShell]
 Get-ChildItem artifacts\publish\win-x64\native-aot
 ```
 
-```text
+```bash [bash]
+ls -l artifacts/publish/linux-x64/native-aot
+```
+
+:::
+
+::: code-group
+
+```text [Windows]
          119  appsettings.json
-       2.871  cure-publish.json
+       2,888  cure-publish.json
          110  cure.json
-  12.674.560  Halo.exe
-  54.644.736  Halo.pdb
-          53  Halo.staticwebassets.endpoints.json
+  12,674,560  Hello.exe
+  54,644,736  Hello.pdb
+          53  Hello.staticwebassets.endpoints.json
 ```
 
-Tidak ada satu pun `.dll`. Jalankan langsung:
-
-```powershell
-.\artifacts\publish\win-x64\native-aot\Halo.exe --smoke
+```text [Linux]
+-rwxr-xr-x 1 dev dev 12862568 Dec 20 17:24 Hello
+-rwxr-xr-x 1 dev dev 25856864 Dec 20 17:24 Hello.dbg
+-rw-r--r-- 1 dev dev       53 Dec 20 17:24 Hello.staticwebassets.endpoints.json
+-rw-r--r-- 1 dev dev      119 Dec 20 17:23 appsettings.json
+-rw-r--r-- 1 dev dev     3359 Dec 20 17:24 cure-publish.json
+-rw-r--r-- 1 dev dev      110 Dec 20 17:23 cure.json
 ```
+
+:::
+
+Not a single `.dll`. Run it directly:
+
+::: code-group
+
+```powershell [PowerShell]
+.\artifacts\publish\win-x64\native-aot\Hello.exe --smoke
+```
+
+```bash [bash]
+./artifacts/publish/linux-x64/native-aot/Hello --smoke
+```
+
+:::
 
 ```text
 info: Microsoft.Hosting.Lifetime[14]
-      Now listening on: http://127.0.0.1:65403
+      Now listening on: http://127.0.0.1:37031
 info: Microsoft.Hosting.Lifetime[0]
       Application started. Press Ctrl+C to shut down.
 info: Microsoft.Hosting.Lifetime[0]
@@ -93,42 +189,67 @@ info: Microsoft.Hosting.Lifetime[0]
 smoke: ok
 ```
 
-Nomor port acak, jadi angkamu akan berbeda.
+The port is random, so your number will differ.
 
-## Uji asap
+## Smoke test
 
-```powershell
+::: code-group
+
+```powershell [PowerShell]
 cure smoke --publish-dir artifacts\publish\win-x64\native-aot
 ```
 
-```text
-warning: Aplikasi jalan, tetapi lingkungan uji TIDAK terbukti bersih: host (variabel .NET dihapus). host ini memasang .NET SDK; ini bukan mesin bersih, hanya proses tanpa variabel .NET.
+```bash [bash]
+cure smoke --publish-dir artifacts/publish/linux-x64/native-aot
 ```
 
-Kode keluarnya 0 dan statusnya `passed-unclean`. Aplikasinya jalan, tetapi Cure menolak menyebut
-lingkungannya bersih, karena mesin ini punya .NET SDK. Status `passed-clean` hanya diberikan bila
-lingkungan terbukti tanpa .NET. Itu yang kamu kerjakan di [tutorial 4](/tutorial/04-linux).
+:::
 
-## Manifest
+```text
+warning: The application ran, but the test environment is NOT proven clean: host (.NET variables removed). this host has the .NET SDK installed; it is not a clean machine, only a process without .NET variables.
+```
 
-Setiap publish menulis `cure-publish.json` di samping executable. Isinya kontrak deploy: target, mode,
-apa yang dibutuhkan di mesin tujuan, daftar berkas dengan ukuran dan SHA-256, dan hasil uji asap.
+The exit code is 0 and the status is `passed-unclean`. The application runs, but Cure refuses to call
+the environment clean, because this machine has the .NET SDK. `passed-clean` is given only when the
+environment is proven to have no .NET. That is what [tutorial 4](/tutorial/04-clean-machine) is about.
 
-```powershell
+## The manifest
+
+Every publish writes `cure-publish.json` next to the executable. It is the deployment contract: the
+target, the mode, what the destination machine needs, the list of files with size and SHA-256, and the
+smoke-test result.
+
+::: code-group
+
+```powershell [PowerShell]
 Get-Content artifacts\publish\win-x64\native-aot\cure-publish.json | Select-Object -First 24
 ```
 
-Di VS Code: klik kanan `cure-publish.json` → **Tampilkan laporan publish**.
+```bash [bash]
+head -n 24 artifacts/publish/linux-x64/native-aot/cure-publish.json
+```
 
-Penjelasan tiap kunci ada di [Manifest publish](/rujukan/manifest).
+:::
 
-## Simpan pembanding ukuran
+In VS Code: right-click `cure-publish.json` → **Show publish report**.
 
-```powershell
+Each key is explained in [Publish manifest](/reference/manifest).
+
+## Save a size baseline
+
+::: code-group
+
+```powershell [PowerShell]
 cure publish --target win-x64 --save-baseline
 ```
 
-Publish berikutnya menampilkan selisih terhadap angka ini, sehingga kenaikan ukuran terlihat saat
-terjadi.
+```bash [bash]
+cure publish --target linux-x64 --save-baseline
+```
 
-Lanjut: [4. Uji mesin bersih di Linux](/tutorial/04-linux).
+:::
+
+The next publish shows the difference against this number, so a size increase is visible when it
+happens.
+
+Next: [4. Clean-machine test](/tutorial/04-clean-machine).

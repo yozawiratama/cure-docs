@@ -27,6 +27,24 @@ Nama ".NET Cure" masih sementara, dan versi ini 0.1 eksperimental.
 - **AutoImport**: impor anggota statis dari dependensi tanpa `using`, diselesaikan saat build.
 - **Extension VS Code**.
 
+## Sistem yang didukung
+
+| Sistem | Keadaan di 0.1 |
+|---|---|
+| Windows x64 | Dibangun dan diuji |
+| Linux x64 (glibc) | Dibangun dan diuji, di WSL Ubuntu 24.04 |
+| Linux arm64 | Terbangun; baru sebagian dijalankan, di emulator |
+| macOS | **Belum didukung dan belum diuji.** Tidak ada target `osx-*` di 0.1 |
+
+Setiap perintah di situs ini ditulis untuk PowerShell dan untuk bash. Pilih shell-mu sekali di blok
+perintah mana pun; situs ini mengingatnya.
+
+## Bahasa
+
+`cure` dan extension-nya berbahasa Inggris secara bawaan. Untuk pesan berbahasa Indonesia, setel
+`CURE_LANG=id`. Teks yang disimpan atau dikompilasi (manifest publish, pesan analyzer, berkas yang
+dihasilkan) hanya berbahasa Inggris, supaya artefak tidak bergantung pada siapa yang membangunnya.
+
 ## Yang tidak dijanjikan
 
 - Lebih kecil atau lebih cepat dari Rust atau Go. Hasil ukur 0.1: Rust tetap unggul di ukuran,
@@ -35,7 +53,7 @@ Nama ".NET Cure" masih sementara, dan versi ini 0.1 eksperimental.
 - Satu executable untuk semua distro Linux dan semua CPU.
 - Analyzer membuktikan ketiadaan cacat.
 
-Rinciannya di [Batas dan yang belum terbukti](/batas).
+Rinciannya di [Batas dan yang belum terbukti](/id/limits).
 
 ## Proyek hasil `cure new` tetap proyek .NET biasa
 

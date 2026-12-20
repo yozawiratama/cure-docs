@@ -1,14 +1,22 @@
 # cure-docs
 
-Situs dokumentasi dan tutorial .NET Cure 0.1 (eksperimental). VitePress, bahasa Indonesia.
+Documentation and tutorial site for .NET Cure 0.1 (experimental). VitePress. English is the default and
+lives at the root of `docs/`; Indonesian mirrors every page under `docs/id/` with the same path, so the
+language switcher lands on the same page.
 
 ```
 pnpm install
-pnpm dev        # http://localhost:5177   (dari folder ini)
-pnpm --dir cure-docs dev   
-pnpm build      # gagal bila ada tautan mati
+pnpm dev        # http://localhost:5177
+pnpm build      # fails on a dead link
 ```
 
-Isi ada di `docs/`. Keluaran perintah di halaman tutorial direkam dari jalankan sungguhan pada
-2026-12-20; kalau perilaku `cure` berubah, jalankan ulang lalu perbarui halamannya, jangan disunting
-dari ingatan. Status: `STATUS.md`.
+Rules for editing:
+
+- Every command is shown for two shells in a `::: code-group`: PowerShell first, bash second. Outputs
+  that contain paths get a Windows and a Linux tab. The theme (`docs/.vitepress/theme/index.ts`) keeps
+  the reader's choice across blocks and pages.
+- Outputs on the pages were recorded from real runs on 2026-12-20. When `cure` changes, run
+  `tools/record/` again on both systems and update the pages; do not edit outputs from memory.
+- A change to an English page needs the same change in its `docs/id/` twin.
+
+Status: `STATUS.md` (Indonesian).
