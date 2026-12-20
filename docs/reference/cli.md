@@ -102,7 +102,7 @@ the .NET variables removed.
 
 Your application has to handle `--smoke`: start, prove it is ready, print something, exit 0. The
 templates already do: in an API project `CureApp.Build` handles it (it calls `/health/live` and exits
-1 when that fails), and the worker template has the branch in `Program.cs`.
+1 when that fails). In a worker project it passes once every hosted service has started.
 
 ## Exit codes
 

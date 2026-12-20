@@ -41,7 +41,18 @@ cd Ticker
 
 :::
 
-Isi proyeknya: `Ticker.csproj`, `Program.cs`, `TickWorker.cs`, dan `cure.json`.
+Isi proyeknya: `Ticker.csproj`, `Program.cs`, `TickWorker.cs`, dan `cure.json`. `Program.cs` hanya
+menyebut layanan mana yang jalan:
+
+```csharp
+var app = CureApp.Build(args, builder => builder.Services.AddHostedService<TickWorker>());
+
+await app.RunAsync();
+```
+
+Default host (layanan latar yang gagal menghentikan proses, batas shutdown 15 detik) dan mode `--smoke`
+ada di `cure/CureApp.Worker.cs`. Worker tidak punya context JSON yang dihasilkan, jadi `dotnet build`
+biasa jalan tanpa CLI `cure`.
 
 ## Tambahkan Cure.Async
 
@@ -212,12 +223,12 @@ cure publish --target linux-x64
 
 ```text [Windows]
 Mode:        native-aot
-Main executable:       4.77 MB (4,997,120 B)
+Main executable:       4.77 MB (4,999,168 B)
 ```
 
 ```text [Linux]
 Mode:        native-aot
-Main executable:       4.59 MB (4,812,784 B)
+Main executable:       4.59 MB (4,812,912 B)
 ```
 
 :::

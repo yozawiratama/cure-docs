@@ -63,8 +63,8 @@ bukan mesin terpisah. Mesin yang sungguh terpisah baru ada lewat CI.
   `JsonTypeInfo`. Tambahkan sendiri lewat `CureJsonContext` parsial, atau setel `<CureJson>false</CureJson>`.
 - **Proyek API membutuhkan CLI `cure` saat build**, karena context JSON ditulis sebelum kompilasi.
   Itu termasuk build di CI dan Docker.
-- **Baru templat API yang ringkas.** Templat worker masih memuat builder dan cabang `--smoke` di
-  `Program.cs`.
+- **Smoke worker membuktikan start, bukan kerja.** Ia lulus begitu semua hosted service menyala.
+  Layanan latar yang melempar galat sesaat kemudian tidak tertangkap olehnya.
 - **AutoImport** hanya untuk anggota statis, hanya mode `strict`, dan belum terintegrasi dengan editor.
 - **Extension VS Code** tidak memberi IntelliSense atau debug.
 - **Bahasa.** Pesan terminal berbahasa Inggris atau Indonesia (`CURE_LANG=id`). Manifest, diagnostik

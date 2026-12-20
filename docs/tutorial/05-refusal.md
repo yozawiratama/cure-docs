@@ -182,7 +182,7 @@ cure publish --target linux-x64
 
 ```text [Windows]
 Mode:        native-aot
-Main executable:       12.19 MB (12,785,664 B)
+Main executable:       12.19 MB (12,785,152 B)
 ```
 
 ```text [Linux]

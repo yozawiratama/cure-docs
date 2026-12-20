@@ -65,8 +65,8 @@ a separate machine. A truly separate machine only exists through CI.
   a `JsonTypeInfo` error. Add it yourself in a partial `CureJsonContext`, or set `<CureJson>false</CureJson>`.
 - **An API project needs the `cure` CLI at build time**, because the JSON context is written before
   compilation. That includes CI and Docker builds.
-- **Only the API template is short.** The worker template still carries its builder and `--smoke`
-  branch in `Program.cs`.
+- **The worker smoke proves start, not work.** It passes once every hosted service has started. A
+  background service that throws a moment later is not caught by it.
 - **AutoImport** covers static members only, has only the `strict` mode, and is not integrated with
   editors.
 - **The VS Code extension** gives no IntelliSense or debugging.

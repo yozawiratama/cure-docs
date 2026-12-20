@@ -103,7 +103,7 @@ variabel .NET dihapus.
 
 Aplikasimu harus menangani `--smoke`: nyalakan, buktikan siap, cetak sesuatu, keluar 0. Templat sudah
 menyediakannya: di proyek API `CureApp.Build` yang menanganinya (memanggil `/health/live` dan keluar 1
-bila gagal), dan templat worker punya cabangnya di `Program.cs`.
+bila gagal). Di proyek worker ia lulus begitu semua hosted service menyala.
 
 ## Kode keluar
 

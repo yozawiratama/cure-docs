@@ -41,7 +41,18 @@ cd Ticker
 
 :::
 
-The project holds `Ticker.csproj`, `Program.cs`, `TickWorker.cs`, and `cure.json`.
+The project holds `Ticker.csproj`, `Program.cs`, `TickWorker.cs`, and `cure.json`. `Program.cs` only says
+which services run:
+
+```csharp
+var app = CureApp.Build(args, builder => builder.Services.AddHostedService<TickWorker>());
+
+await app.RunAsync();
+```
+
+The host defaults (a failing background service stops the process, a 15-second shutdown) and the
+`--smoke` mode live in `cure/CureApp.Worker.cs`. A worker has no generated JSON context, so a plain
+`dotnet build` works without the `cure` CLI.
 
 ## Add Cure.Async
 
@@ -212,12 +223,12 @@ cure publish --target linux-x64
 
 ```text [Windows]
 Mode:        native-aot
-Main executable:       4.77 MB (4,997,120 B)
+Main executable:       4.77 MB (4,999,168 B)
 ```
 
 ```text [Linux]
 Mode:        native-aot
-Main executable:       4.59 MB (4,812,784 B)
+Main executable:       4.59 MB (4,812,912 B)
 ```
 
 :::
