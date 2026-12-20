@@ -117,8 +117,43 @@ hasilnya ikatan statis biasa, proyek ini tetap lolos NativeAOT.
 
 ## Kalau namanya ambigu
 
-Kalau dua dependensi sama-sama punya `AmbilDaftar()`, build gagal dengan `LAI0002` dan menyebut kedua
-kandidatnya. Cure tidak memilihkan. Kamu yang memutuskan lewat `qualifiers` di `cure.json`:
+Buat pustaka kedua yang punya fungsi bernama sama. Masih di folder `Otomatis`:
+
+```powershell
+New-Item -ItemType Directory ..\Arsip
+```
+
+Buat `..\Arsip\Arsip.csproj` dengan isi yang sama seperti `Hitung.csproj`, lalu `..\Arsip\Daftar.cs`:
+
+```csharp
+namespace Toko.Arsip;
+
+public static class OperasiDaftar
+{
+    public static int[] AmbilDaftar() => [9, 8];
+}
+```
+
+Tambahkan referensinya di `Otomatis.csproj`, di bawah referensi `Hitung`:
+
+```xml
+    <ProjectReference Include="..\Arsip\Arsip.csproj" />
+```
+
+```powershell
+cure build
+```
+
+```text
+C:\kerja\cure-coba\Otomatis\Program.cs(1,32): error LAI0002: 'AmbilDaftar' ambigu: 2 kandidat sah (global::Toko.Arsip.OperasiDaftar.AmbilDaftar; global::Toko.Hitung.OperasiDaftar.AmbilDaftar). Tulis qualifier eksplisit, misalnya 'global::Toko.Arsip.OperasiDaftar.AmbilDaftar', atau petakan qualifier di cure.json.
+C:\kerja\cure-coba\Otomatis\cure\Cure.AutoImport.targets(40,5): error LAI9002: Cure.AutoImport gagal (kode 1). Lihat diagnostik LAI di atas.
+```
+
+Build gagal dan menyebut kedua kandidatnya. Cure tidak memilihkan.
+
+## Putuskan lewat qualifiers
+
+Ganti isi `cure.json`:
 
 ```json
 {
@@ -134,13 +169,31 @@ kandidatnya. Cure tidak memilihkan. Kamu yang memutuskan lewat `qualifiers` di `
 }
 ```
 
-Lalu di kode: `Stok.AmbilDaftar()` dan `Arsip.AmbilDaftar()`.
+Ganti isi `Program.cs`:
 
-::: info Yang diuji
-Kasus satu kandidat di atas direkam dari jalankan sungguhan. Kasus ambigu dan `qualifiers` diuji oleh
-suite e2e Cure dengan nama lain (`Company.Dep1`, `Company.Dep2`), bukan dengan contoh `Toko.Arsip` di
-halaman ini.
-:::
+```csharp
+Console.WriteLine("stok: " + Stok.AmbilDaftar().Length + ", arsip: " + Arsip.AmbilDaftar().Length);
+return 0;
+```
+
+```powershell
+cure build
+```
+
+```powershell
+dotnet bin\Debug\net10.0\Otomatis.dll
+```
+
+```text
+stok: 3, arsip: 2
+```
+
+Berkas yang dihasilkan sekarang berisi alias, bukan `using static`:
+
+```csharp
+global using Arsip = global::Toko.Arsip.OperasiDaftar;
+global using Stok = global::Toko.Hitung.OperasiDaftar;
+```
 
 ## `dotnet build` polos
 

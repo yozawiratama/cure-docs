@@ -18,7 +18,7 @@ membutuhkannya.
 
 | Di mana | Apa |
 |---|---|
-| Command Palette (`Ctrl+Shift+P`), ketik `Cure:` | Proyek baru, Build, Test, Dev, Diagnostics, Publish, Smoke, Doctor |
+| Command Palette (`Ctrl+Shift+P`), ketik `Cure:` | Proyek baru, Build, Test, Dev, Diagnostics, Publish, Smoke, Doctor. **Proyek baru** membuat folder di samping proyek yang terbuka lalu menawarkan membukanya |
 | Status bar kiri bawah | Proyek, target, dan mode: `Cure: Halo · win-x64 · native`. Klik untuk mengganti target |
 | Panel Problems (`Ctrl+Shift+M`) | Temuan `CURE*`, `LAI*`, `IL*`, `CS*`, `CA*`. Klik untuk lompat ke barisnya |
 | Explorer, klik kanan `cure-publish.json` | **Tampilkan laporan publish** |
@@ -67,10 +67,17 @@ Lakukan ini setelah menyelesaikan [tutorial 1](/tutorial/01-api-pertama), supaya
 
 ## Yang sudah diuji
 
-Extension dijalankan di VS Code 1.151 dengan profil terisolasi: 12 perintah terdaftar, **Cure: Build**
-selesai dengan kode 0, `CURE1001` dan `CURE1002` muncul di Problems pada baris 5 `Bad.cs` sebagai
-peringatan, **Cure: Doctor** berjalan, dan laporan publish terbuka. Alur **Publish** dan **Proyek baru**
-lewat menu belum diuji otomatis karena menunggu klik pada dialog.
+Extension dijalankan di VS Code 1.151 dengan profil terisolasi, 18 pemeriksaan:
+
+- 12 perintah terdaftar; **Build** selesai dengan kode 0; `CURE1001` dan `CURE1002` muncul di Problems
+  pada baris 5 `Bad.cs` sebagai peringatan; **Doctor** berjalan; laporan publish terbuka.
+- **Publish** dengan kode yang salah gagal dengan kode 6 dan pesan error; setelah diperbaiki, berhasil,
+  menulis manifest baru, dan pilihan **Laporan** membuka panelnya.
+- **Proyek baru** membuat proyek di samping proyek yang sedang terbuka, bukan di dalamnya, dan menolak
+  nama yang tidak sah sebelum perintah dijalankan.
+
+Pada uji itu jawaban dialog (pilihan target, nama proyek, tombol notifikasi) disuntikkan oleh skrip.
+Perintah `cure`-nya dijalankan sungguhan, tetapi klik oleh tangan manusia belum pernah terjadi.
 
 ## Melepas
 

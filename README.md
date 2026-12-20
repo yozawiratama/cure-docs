@@ -4,7 +4,8 @@ Situs dokumentasi dan tutorial .NET Cure 0.1 (eksperimental). VitePress, bahasa 
 
 ```
 pnpm install
-pnpm dev        # http://localhost:5177
+pnpm dev        # http://localhost:5177   (dari folder ini)
+pnpm --dir cure-docs dev   
 pnpm build      # gagal bila ada tautan mati
 ```
 

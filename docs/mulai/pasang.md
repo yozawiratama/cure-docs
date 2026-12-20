@@ -1,5 +1,11 @@
 # Pasang
 
+::: tip Sudah terpasang
+Pada 20 Desember 2026 sore, `cure` dipasang sebagai tool global dan extension dipasang ke VS Code di
+mesin ini. Buka PowerShell baru, jalankan `cure --version`, lalu lompat ke
+[langkah 3](#_3-periksa-mesin). Langkah 1 dan 2 tetap ditulis untuk mesin lain dan untuk memasang ulang.
+:::
+
 ## Prasyarat
 
 | Yang dibutuhkan | Untuk apa | Cara memeriksa |

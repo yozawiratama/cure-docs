@@ -14,7 +14,7 @@ Sumber kebenarannya `STATUS.md` di repo Cure. Kalau halaman ini dan STATUS berbe
 | NativeAOT `linux-x64` di lingkungan tanpa .NET | API 12,60 MB dan worker 4,64 MB: `passed-clean` |
 | Fallback eksplisit di lingkungan tanpa .NET | `passed-clean` |
 | `cure` terpasang sebagai tool, dipakai di luar repo | seluruh tutorial di situs ini dijalankan begitu |
-| Extension VS Code | 10 pemeriksaan di VS Code 1.151 dengan profil terisolasi |
+| Extension VS Code | 18 pemeriksaan di VS Code 1.151 dengan profil terisolasi; jawaban dialog disuntikkan skrip |
 
 ## Belum terbukti
 
