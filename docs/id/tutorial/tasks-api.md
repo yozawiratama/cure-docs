@@ -22,7 +22,7 @@ menambahkan alat baris perintah yang berbicara dengannya.
 Set-Location C:\work\cure-try
 cure new api Tasks
 Set-Location Tasks
-dotnet add package Microsoft.Data.Sqlite
+cure add Sqlite
 Remove-Item Greeting.cs, tests\Tasks.Tests\GreetingTests.cs
 ```
 
@@ -30,14 +30,16 @@ Remove-Item Greeting.cs, tests\Tasks.Tests\GreetingTests.cs
 cd ~/work/cure-try
 cure new api Tasks
 cd Tasks
-dotnet add package Microsoft.Data.Sqlite
+cure add Sqlite
 rm Greeting.cs tests/Tasks.Tests/GreetingTests.cs
 ```
 
 :::
 
-Datanya disimpan di SQLite, database yang tinggal di satu berkas. `Microsoft.Data.Sqlite` adalah paket
-Microsoft untuk itu (versi 11.0.1 saat halaman ini direkam). Baris terakhir menghapus tipe contoh dan
+Datanya disimpan di SQLite, database yang tinggal di satu berkas. `Sqlite` adalah nama pendek yang
+dikenal `cure` versi ini: ia mencetak `Sqlite -> Microsoft.Data.Sqlite` lalu menjalankan
+`dotnet add package Microsoft.Data.Sqlite` (paket Microsoft, versi 11.0.1 saat halaman ini direkam).
+`cure add --list` menampilkan semua nama pendek; nama bertitik dipakai apa adanya. Baris terakhir menghapus tipe contoh dan
 tesnya; kamu akan menulis punyamu sendiri.
 
 ## Datanya

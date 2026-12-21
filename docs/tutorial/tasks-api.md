@@ -22,7 +22,7 @@ command-line tool that talks to it.
 Set-Location C:\work\cure-try
 cure new api Tasks
 Set-Location Tasks
-dotnet add package Microsoft.Data.Sqlite
+cure add Sqlite
 Remove-Item Greeting.cs, tests\Tasks.Tests\GreetingTests.cs
 ```
 
@@ -30,14 +30,16 @@ Remove-Item Greeting.cs, tests\Tasks.Tests\GreetingTests.cs
 cd ~/work/cure-try
 cure new api Tasks
 cd Tasks
-dotnet add package Microsoft.Data.Sqlite
+cure add Sqlite
 rm Greeting.cs tests/Tasks.Tests/GreetingTests.cs
 ```
 
 :::
 
-The data is kept in SQLite, a database that lives in one file. `Microsoft.Data.Sqlite` is Microsoft's
-package for it (version 11.0.1 when this page was recorded). The last line removes the sample type and
+The data is kept in SQLite, a database that lives in one file. `Sqlite` is a short name that this
+`cure` version knows: it prints `Sqlite -> Microsoft.Data.Sqlite` and runs
+`dotnet add package Microsoft.Data.Sqlite` (Microsoft's package, version 11.0.1 when this page was
+recorded). `cure add --list` shows every short name; a name with a dot is used as written. The last line removes the sample type and
 its test; you will write your own.
 
 ## The data

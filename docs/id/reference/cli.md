@@ -7,6 +7,7 @@ cure <command> [options]
 | Perintah | Kerjanya |
 |---|---|
 | `cure new <api\|worker\|console> <nama>` | Buat proyek baru yang langsung bisa dibangun. `--no-autoimport` membuatnya dengan AutoImport mati |
+| `cure add <nama\|id-paket>[@versi]` | Tambah paket NuGet. Nama pendek (`Sqlite`) diambil dari daftar yang terbawa bersama `cure` versi ini dan dicetak bersama id paketnya; nama bertitik dipakai apa adanya; nama pendek yang tidak ada di daftar ditolak, tidak dikirim ke NuGet. `--list` menampilkan nama pendek, `--id` memakai nama persis sebagai id paket |
 | `cure dev` | Jalankan aplikasi (`dotnet run`) |
 | `cure build` | Bangun proyek (`dotnet build`) |
 | `cure test` | Jalankan tes (`dotnet test`) |

@@ -7,6 +7,7 @@ cure <command> [options]
 | Command | What it does |
 |---|---|
 | `cure new <api\|worker\|console> <name>` | Create a new project that builds straight away. `--no-autoimport` creates it with AutoImport off |
+| `cure add <name\|package-id>[@version]` | Add a NuGet package. A short name (`Sqlite`) comes from the list that ships with this `cure` version and is printed with its package id; a name with a dot is used as written; a short name not on the list is refused, not sent to NuGet. `--list` shows the short names, `--id` takes a name as an exact package id |
 | `cure dev` | Run the application (`dotnet run`) |
 | `cure build` | Build the project (`dotnet build`) |
 | `cure test` | Run the tests (`dotnet test`) |

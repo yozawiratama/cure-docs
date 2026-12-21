@@ -18,18 +18,18 @@ You need the Tasks API running in another terminal (`cure dev` in the `Tasks` fo
 Set-Location C:\work\cure-try
 cure new console TasksDesk
 Set-Location TasksDesk
-dotnet add package Avalonia
-dotnet add package Avalonia.Desktop
-dotnet add package Avalonia.Themes.Fluent
+cure add Avalonia
+cure add Avalonia.Desktop
+cure add Avalonia.Themes.Fluent
 ```
 
 ```bash [bash]
 cd ~/work/cure-try
 cure new console TasksDesk
 cd TasksDesk
-dotnet add package Avalonia
-dotnet add package Avalonia.Desktop
-dotnet add package Avalonia.Themes.Fluent
+cure add Avalonia
+cure add Avalonia.Desktop
+cure add Avalonia.Themes.Fluent
 ```
 
 :::
