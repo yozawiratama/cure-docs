@@ -9,9 +9,9 @@ application stands, so nobody has to guess.
 | --- | --- | --- |
 | Web API | **Supported.** Template `api`; recorded on Windows and Linux | [First API](/tutorial/01-first-api), [A larger API](/tutorial/tasks-api) |
 | Command-line tool | **Supported.** Template `console` | [A command-line tool](/tutorial/tasks-cli) |
-| Background service | **Supported.** Template `worker` | [Worker with TaskScope](/tutorial/07-worker) |
-| Web pages | **In development.** Static files and server-built HTML work; Razor does not | [Web pages](/tutorial/web-page) |
-| Desktop | **In development.** One trial with Avalonia on Windows | [Desktop](/tutorial/desktop) |
+| Background service | **Supported.** Template `worker` | [A background service](/tutorial/tasks-worker) |
+| Web page | **Supported, in one form:** static HTML, CSS, and JavaScript beside an API. No template of its own. Razor was refused | [A web page](/tutorial/web-page) |
+| Desktop | **Experimental.** Avalonia on the `console` template; the window is proven on Windows only | [A desktop window](/tutorial/desktop) |
 | Mobile, games, WebAssembly | **Not started.** Nothing has been tried | |
 
 "Supported" means: there is a template, the tutorial was recorded from a real run, and the publish is

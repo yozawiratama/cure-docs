@@ -258,6 +258,5 @@ export TODO_SERVER=http://192.168.1.20:5000
 
 ## What you have
 
-Two programs that work together, both native, neither needing .NET where it runs. The same pattern
-serves a [background service](/tutorial/07-worker). Pages and windows are
-[still in development](/platforms).
+Two programs that work together, both native, neither needing .NET where it runs. Next:
+[a web page](/tutorial/web-page) for the same API.

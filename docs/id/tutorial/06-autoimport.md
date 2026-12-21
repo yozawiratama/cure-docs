@@ -317,4 +317,4 @@ AutoImport menyembunyikan asal sebuah nama. Itu nyaman di skrip dan proyek kecil
 basis kode besar yang dibaca banyak orang. Editor juga belum mengenalnya: lihat
 [Batas](/id/limits).
 
-Itu halaman terakhir. Sebelum menilai, baca [Batas dan yang belum terbukti](/id/limits).
+Lanjut: [Worker dengan TaskScope](/id/tutorial/07-worker).

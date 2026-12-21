@@ -9,9 +9,9 @@ jenis aplikasi, supaya tidak ada yang perlu menebak.
 | --- | --- | --- |
 | Web API | **Didukung.** Templat `api`; direkam di Windows dan Linux | [API pertama](/id/tutorial/01-first-api), [API yang lebih besar](/id/tutorial/tasks-api) |
 | Alat baris perintah | **Didukung.** Templat `console` | [Alat baris perintah](/id/tutorial/tasks-cli) |
-| Layanan latar | **Didukung.** Templat `worker` | [Worker dengan TaskScope](/id/tutorial/07-worker) |
-| Halaman web | **Dalam pengembangan.** Berkas statis dan HTML dari server bisa; Razor tidak | [Halaman web](/id/tutorial/web-page) |
-| Desktop | **Dalam pengembangan.** Satu percobaan dengan Avalonia di Windows | [Desktop](/id/tutorial/desktop) |
+| Layanan latar | **Didukung.** Templat `worker` | [Layanan latar](/id/tutorial/tasks-worker) |
+| Halaman web | **Didukung, dalam satu bentuk:** HTML, CSS, dan JavaScript statis di samping API. Belum punya templat sendiri. Razor ditolak | [Halaman web](/id/tutorial/web-page) |
+| Desktop | **Eksperimental.** Avalonia di atas templat `console`; jendelanya baru terbukti di Windows | [Jendela desktop](/id/tutorial/desktop) |
 | Mobile, game, WebAssembly | **Belum dimulai.** Belum ada yang dicoba | |
 
 "Didukung" berarti: ada templatnya, tutorialnya direkam dari jalankan sungguhan, dan hasil publish-nya

@@ -255,7 +255,6 @@ The worker is under 5 MB and the API about 12.5 MB. The difference is ASP.NET Co
 `Task.WhenAll`. Use it to organise work where each piece takes a millisecond or more, not on a hot path
 called millions of times.
 
-## Next
+## Done
 
-You have built three kinds of program. The next part shows what Cure adds to plain .NET, starting
-with [Analyzers catch mistakes](/tutorial/02-analyzers).
+That was the last page. Before you judge Cure, read [Limits and what is unproven](/limits).

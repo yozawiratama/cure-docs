@@ -7,7 +7,7 @@ type Labels = {
   whatIs: string; install: string; vscode: string
   t: [string, string, string, string, string, string, string]
   basics: string; build: string; adds: string; platforms: string
-  tasksApi: string; tasksCli: string; webPage: string; desktop: string; soon: string
+  tasksApi: string; tasksCli: string; webPage: string; tasksWorker: string; desktop: string; soon: string
   cli: string; diagnostics: string; manifest: string
 }
 
@@ -38,12 +38,12 @@ function sidebar(p: string, l: Labels): DefaultTheme.SidebarItem[] {
       items: [
         t('tasks-api', l.tasksApi),
         t('tasks-cli', l.tasksCli),
-        t('07-worker', l.t[6]),
-        t('web-page', `${l.webPage} (${l.soon})`),
+        t('web-page', l.webPage),
+        t('tasks-worker', l.tasksWorker),
         t('desktop', `${l.desktop} (${l.soon})`),
       ],
     },
-    { text: l.adds, items: [t('02-analyzers', l.t[1]), t('04-clean-machine', l.t[3]), t('05-refusal', l.t[4]), t('06-autoimport', l.t[5])] },
+    { text: l.adds, items: [t('02-analyzers', l.t[1]), t('04-clean-machine', l.t[3]), t('05-refusal', l.t[4]), t('06-autoimport', l.t[5]), t('07-worker', l.t[6])] },
     {
       text: l.reference,
       items: [
@@ -63,7 +63,7 @@ const en: Labels = {
   t: ['First API', 'Analyzers catch mistakes', 'Publish NativeAOT', 'Clean-machine test', 'When NativeAOT refuses', 'AutoImport', 'Worker with TaskScope'],
   basics: 'Tutorial · Basics', build: 'Tutorial · Build an application', adds: 'Tutorial · What Cure adds to .NET',
   platforms: 'What you can build', tasksApi: 'A larger API', tasksCli: 'A command-line tool',
-  webPage: 'Web pages', desktop: 'Desktop', soon: 'in development',
+  webPage: 'A web page', tasksWorker: 'A background service', desktop: 'A desktop window', soon: 'experimental',
   cli: 'CLI commands', diagnostics: 'Diagnostics', manifest: 'Publish manifest',
 }
 
@@ -74,7 +74,7 @@ const id: Labels = {
   t: ['API pertama', 'Analyzer menangkap kesalahan', 'Publish NativeAOT', 'Uji mesin bersih', 'Saat NativeAOT menolak', 'AutoImport', 'Worker dengan TaskScope'],
   basics: 'Tutorial · Dasar', build: 'Tutorial · Membangun aplikasi', adds: 'Tutorial · Yang ditambahkan Cure pada .NET',
   platforms: 'Apa yang bisa dibangun', tasksApi: 'API yang lebih besar', tasksCli: 'Alat baris perintah',
-  webPage: 'Halaman web', desktop: 'Desktop', soon: 'dalam pengembangan',
+  webPage: 'Halaman web', tasksWorker: 'Layanan latar', desktop: 'Jendela desktop', soon: 'eksperimental',
   cli: 'Perintah CLI', diagnostics: 'Diagnostik', manifest: 'Manifest publish',
 }
 

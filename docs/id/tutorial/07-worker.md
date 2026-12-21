@@ -255,7 +255,6 @@ Worker di bawah 5 MB, API sekitar 12,5 MB. Selisihnya adalah ASP.NET Core.
 lebih banyak daripada `Task.WhenAll`. Pakai untuk mengatur pekerjaan yang masing-masing memakan
 milidetik atau lebih, bukan di lintasan panas yang dipanggil jutaan kali.
 
-## Berikutnya
+## Selesai
 
-Kamu sudah membangun tiga jenis program. Bagian berikutnya menunjukkan apa yang ditambahkan Cure pada
-.NET biasa, mulai dari [Analyzer menangkap kesalahan](/id/tutorial/02-analyzers).
+Itu halaman terakhir. Sebelum menilai Cure, baca [Batas dan yang belum terbukti](/id/limits).

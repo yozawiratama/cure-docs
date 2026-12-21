@@ -317,4 +317,4 @@ AutoImport hides where a name comes from. That is comfortable in scripts and sma
 hurts in a large code base read by many people. Editors do not know about it yet either: see
 [Limits](/limits).
 
-That was the last page. Before you judge it, read [Limits and what is unproven](/limits).
+Next: [Worker with TaskScope](/tutorial/07-worker).

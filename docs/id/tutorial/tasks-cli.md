@@ -260,5 +260,4 @@ export TODO_SERVER=http://192.168.1.20:5000
 ## Yang sudah kamu punya
 
 Dua program yang bekerja sama, keduanya native, dan keduanya tidak butuh .NET di tempat ia berjalan.
-Pola yang sama berlaku untuk [layanan latar](/id/tutorial/07-worker). Halaman web dan jendela desktop
-[masih dalam pengembangan](/id/platforms).
+Berikutnya: [halaman web](/id/tutorial/web-page) untuk API yang sama.
