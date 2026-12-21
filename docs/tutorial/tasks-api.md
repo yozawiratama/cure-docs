@@ -39,7 +39,7 @@ rm Greeting.cs tests/Tasks.Tests/GreetingTests.cs
 The data is kept in SQLite, a database that lives in one file. `Sqlite` is a short name that this
 `cure` version knows: it prints `Sqlite -> Microsoft.Data.Sqlite` and runs
 `dotnet add package Microsoft.Data.Sqlite` (Microsoft's package, version 11.0.1 when this page was
-recorded). `cure add --list` shows every short name; a name with a dot is used as written. The last line removes the sample type and
+recorded). `cure list --all` shows every short name; a name with a dot is used as written. The last line removes the sample type and
 its test; you will write your own.
 
 ## The data

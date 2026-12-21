@@ -6,9 +6,10 @@ cure <command> [options]
 
 | Command | What it does |
 |---|---|
-| `cure new <api\|worker\|console> <name>` | Create a new project that builds straight away. `--no-autoimport` creates it with AutoImport off |
-| `cure add <name\|package-id>[@version]` | Add a NuGet package. A short name (`Sqlite`) comes from the list that ships with this `cure` version and is printed with its package id; a name with a dot is used as written; a short name not on the list is refused, not sent to NuGet. `--list` shows the short names, `--id` takes a name as an exact package id |
-| `cure dev` | Run the application (`dotnet run`) |
+| `cure new [api\|worker\|console] [name]` | Create a new project that builds straight away. At a terminal, a kind or name you leave out is asked for. `--no-autoimport` creates it with AutoImport off |
+| `cure add [name\|package-id][@version]` | Add a NuGet package. A short name (`Sqlite`) comes from the list that ships with this `cure` version and is printed with its package id; a name with a dot is used as written; a short name not on the list is refused, not sent to NuGet. `--id` takes a name as an exact package id. At a terminal, `cure add` without a name shows the short names to pick from |
+| `cure list` | Show the packages in this project, read from the project file. `--all` shows every short name this `cure` version knows, marked `[x]` when the project already has the package |
+| `cure dev` | Run the application (`dotnet run`). See [`cure dev`](#cure-dev) for the keys |
 | `cure build` | Build the project (`dotnet build`) |
 | `cure test` | Run the tests (`dotnet test`) |
 | `cure publish --target <rid>` | Native-first publish with a manifest and a size report |
@@ -16,8 +17,14 @@ cure <command> [options]
 | `cure doctor` | Check the SDK, the native toolchain, and the environment |
 | `cure diagnostics` | Build with the strict profile and summarise the findings |
 | `cure benchmark` | Run the benchmark project |
-| `cure autoimport resolve --rsp <file>` | AutoImport resolution. Called by the build, not by you |
-| `cure json resolve --rsp <file>` | Writes the JSON context for the records of an API project. Called by the build, not by you |
+| `cure help [command]` | The list of commands, or the help of one command. The same as `--help` |
+
+Two more commands exist for the build to call, not for you: `cure autoimport resolve` and
+`cure json resolve`. They are left out of `cure help`; each still answers `--help`.
+
+A command that does not exist is never guessed. When it is close to a real one, or is the word another
+tool uses, the message names the real one: `cure biuld` and `cure run` point at `cure build` and
+`cure dev`.
 
 ## Global options
 
@@ -26,6 +33,36 @@ cure <command> [options]
 | `--help`, `-h` | Help. Also per command: `cure publish --help` |
 | `--verbose`, `-v` | Show the SDK commands being run |
 | `--version` | Version |
+| `--no-input` | Never ask a question. This is already the case when input or output is not a terminal, or when `CI` is set |
+
+## Questions
+
+`cure` asks a question only when a person is at a terminal, and only for something a command needs and
+did not get: the kind and name in `cure new`, the package in `cure add`. You answer with a number or
+the name, then Enter. Every question has an argument that answers it, so a script never needs one. In a
+script, a pipe, or CI, `cure` does not ask: it stops with exit code 2 and says what is missing.
+
+## `cure dev`
+
+```text
+cure dev [--project <csproj>] [--plain] [dotnet run options] [-- application arguments]
+```
+
+At a terminal, for an API project, `cure dev` repeats the address the application listens on and reads
+three keys while it runs:
+
+| Key | What it does |
+|---|---|
+| `r` | Stop the application and run it again. It is rebuilt, so this is how you pick up a code change |
+| `o` | Open the address in the browser |
+| `q` | Quit |
+
+When the application stops with an error, for example a compile error, `cure dev` stays: fix the code
+and press `r`, or press `q` to leave with the application's exit code. Nothing restarts by itself when a
+file changes.
+
+`--plain` runs without the keys. That is also what happens without a terminal and for worker and
+console projects, which may read the keyboard themselves.
 
 Options that `cure` does not know on `build`, `test`, and `dev` are passed on to `dotnet`, for example
 `cure build --no-incremental` or `cure build -p:CureQualityProfile=strict`.

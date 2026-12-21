@@ -6,9 +6,10 @@ cure <command> [options]
 
 | Perintah | Kerjanya |
 |---|---|
-| `cure new <api\|worker\|console> <nama>` | Buat proyek baru yang langsung bisa dibangun. `--no-autoimport` membuatnya dengan AutoImport mati |
-| `cure add <nama\|id-paket>[@versi]` | Tambah paket NuGet. Nama pendek (`Sqlite`) diambil dari daftar yang terbawa bersama `cure` versi ini dan dicetak bersama id paketnya; nama bertitik dipakai apa adanya; nama pendek yang tidak ada di daftar ditolak, tidak dikirim ke NuGet. `--list` menampilkan nama pendek, `--id` memakai nama persis sebagai id paket |
-| `cure dev` | Jalankan aplikasi (`dotnet run`) |
+| `cure new [api\|worker\|console] [nama]` | Buat proyek baru yang langsung bisa dibangun. Di terminal, jenis atau nama yang tidak kamu berikan akan ditanyakan. `--no-autoimport` membuatnya dengan AutoImport mati |
+| `cure add [nama\|id-paket][@versi]` | Tambah paket NuGet. Nama pendek (`Sqlite`) diambil dari daftar yang terbawa bersama `cure` versi ini dan dicetak bersama id paketnya; nama bertitik dipakai apa adanya; nama pendek yang tidak ada di daftar ditolak, tidak dikirim ke NuGet. `--id` memakai nama persis sebagai id paket. Di terminal, `cure add` tanpa nama menampilkan nama pendek untuk dipilih |
+| `cure list` | Tampilkan paket di proyek ini, dibaca dari berkas proyek. `--all` menampilkan semua nama pendek yang dikenal `cure` versi ini, bertanda `[x]` bila proyek sudah punya paketnya |
+| `cure dev` | Jalankan aplikasi (`dotnet run`). Tombolnya ada di [`cure dev`](#cure-dev) |
 | `cure build` | Bangun proyek (`dotnet build`) |
 | `cure test` | Jalankan tes (`dotnet test`) |
 | `cure publish --target <rid>` | Publish native-first dengan manifest dan laporan ukuran |
@@ -16,8 +17,14 @@ cure <command> [options]
 | `cure doctor` | Periksa SDK, toolchain native, dan lingkungan |
 | `cure diagnostics` | Bangun dengan profil strict dan ringkas temuan |
 | `cure benchmark` | Jalankan proyek benchmark |
-| `cure autoimport resolve --rsp <file>` | Resolusi AutoImport. Dipanggil oleh build, bukan oleh kamu |
-| `cure json resolve --rsp <file>` | Menulis context JSON untuk record proyek API. Dipanggil oleh build, bukan oleh kamu |
+| `cure help [perintah]` | Daftar perintah, atau bantuan satu perintah. Sama dengan `--help` |
+
+Ada dua perintah lagi yang dipanggil oleh build, bukan oleh kamu: `cure autoimport resolve` dan
+`cure json resolve`. Keduanya tidak ditampilkan di `cure help`; masing-masing tetap menjawab `--help`.
+
+Perintah yang tidak ada tidak pernah ditebak. Kalau mirip dengan perintah yang ada, atau itu kata yang
+dipakai alat lain, pesannya menyebut perintah yang benar: `cure biuld` dan `cure run` menunjuk ke
+`cure build` dan `cure dev`.
 
 ## Opsi global
 
@@ -26,6 +33,37 @@ cure <command> [options]
 | `--help`, `-h` | Bantuan. Juga per perintah: `cure publish --help` |
 | `--verbose`, `-v` | Tampilkan perintah SDK yang dijalankan |
 | `--version` | Versi |
+| `--no-input` | Jangan pernah bertanya. Ini sudah berlaku bila masukan atau keluaran bukan terminal, atau bila `CI` diset |
+
+## Pertanyaan
+
+`cure` bertanya hanya bila ada orang di terminal, dan hanya untuk hal yang dibutuhkan perintah tetapi
+tidak diberikan: jenis dan nama di `cure new`, paket di `cure add`. Kamu menjawab dengan nomor atau
+namanya, lalu Enter. Setiap pertanyaan punya argumen yang menjawabnya, jadi skrip tidak pernah
+membutuhkan pertanyaan. Di skrip, pipe, atau CI, `cure` tidak bertanya: ia berhenti dengan kode keluar 2
+dan menyebut apa yang kurang.
+
+## `cure dev`
+
+```text
+cure dev [--project <csproj>] [--plain] [opsi dotnet run] [-- argumen aplikasi]
+```
+
+Di terminal, untuk proyek API, `cure dev` mengulang alamat tempat aplikasi mendengarkan dan membaca tiga
+tombol selama aplikasi berjalan:
+
+| Tombol | Kerjanya |
+|---|---|
+| `r` | Hentikan aplikasi lalu jalankan lagi. Aplikasi dibangun ulang, jadi inilah cara mengambil perubahan kode |
+| `o` | Buka alamatnya di browser |
+| `q` | Keluar |
+
+Bila aplikasi berhenti karena error, misalnya error kompilasi, `cure dev` tetap menunggu: perbaiki
+kodenya lalu tekan `r`, atau tekan `q` untuk keluar dengan kode keluar aplikasi. Tidak ada yang mulai
+ulang sendiri saat berkas berubah.
+
+`--plain` menjalankan tanpa tombol. Itu juga yang terjadi tanpa terminal dan untuk proyek worker dan
+console, yang mungkin membaca keyboard sendiri.
 
 Opsi yang tidak dikenal `cure` pada `build`, `test`, dan `dev` diteruskan ke `dotnet`, misalnya
 `cure build --no-incremental` atau `cure build -p:CureQualityProfile=strict`.

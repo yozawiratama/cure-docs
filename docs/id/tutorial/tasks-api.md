@@ -39,7 +39,7 @@ rm Greeting.cs tests/Tasks.Tests/GreetingTests.cs
 Datanya disimpan di SQLite, database yang tinggal di satu berkas. `Sqlite` adalah nama pendek yang
 dikenal `cure` versi ini: ia mencetak `Sqlite -> Microsoft.Data.Sqlite` lalu menjalankan
 `dotnet add package Microsoft.Data.Sqlite` (paket Microsoft, versi 11.0.1 saat halaman ini direkam).
-`cure add --list` menampilkan semua nama pendek; nama bertitik dipakai apa adanya. Baris terakhir menghapus tipe contoh dan
+`cure list --all` menampilkan semua nama pendek; nama bertitik dipakai apa adanya. Baris terakhir menghapus tipe contoh dan
 tesnya; kamu akan menulis punyamu sendiri.
 
 ## Datanya
