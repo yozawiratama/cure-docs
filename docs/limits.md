@@ -74,7 +74,8 @@ a separate machine. A truly separate machine only exists through CI.
 - **AutoImport** has only the `strict` mode and is not integrated with editors: a name typed since the
   last `cure build` stays underlined until the next one. It does not see code written by source
   generators, does not cover nested types by their short name, and does not use static members of .NET
-  itself. It adds a step to every build.
+  itself. It adds about 1.5 to 2 seconds to a build after a source change (measured on the API template);
+  a build with nothing changed skips it.
 - **The VS Code extension** gives no IntelliSense or debugging.
 - **Language.** Terminal messages are English or Indonesian (`CURE_LANG=id`). Manifests, analyzer and
   AutoImport diagnostics, and library exception messages are English only.

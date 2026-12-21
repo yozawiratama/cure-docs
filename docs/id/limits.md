@@ -72,7 +72,8 @@ bukan mesin terpisah. Mesin yang sungguh terpisah baru ada lewat CI.
 - **AutoImport** hanya punya mode `strict` dan belum terintegrasi dengan editor: nama yang diketik sejak
   `cure build` terakhir tetap bergaris bawah sampai build berikutnya. Ia tidak melihat kode yang ditulis
   source generator, tidak menjangkau tipe bersarang lewat nama pendeknya, dan tidak memakai anggota
-  statis milik .NET sendiri. Ia menambah satu langkah pada setiap build.
+  statis milik .NET sendiri. Ia menambah sekitar 1,5–2 detik pada build setelah sumber berubah (diukur pada
+  templat API); build tanpa perubahan melewatinya.
 - **Extension VS Code** tidak memberi IntelliSense atau debug.
 - **Bahasa.** Pesan terminal berbahasa Inggris atau Indonesia (`CURE_LANG=id`). Manifest, diagnostik
   analyzer dan AutoImport, serta pesan exception pustaka hanya berbahasa Inggris.
