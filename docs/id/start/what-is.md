@@ -24,7 +24,7 @@ Nama ".NET Cure" masih sementara, dan versi ini 0.1 eksperimental.
 - **Manifest** `cure-publish.json` dan laporan ukuran untuk setiap publish.
 - **Pustaka**: `Cure.Async` (`TaskScope`, `CureChannel`), `Cure.Memory` (`MemoryBuffer`),
   `Cure.Hosting`, `Cure.AspNetCore`, `Cure.Diagnostics`.
-- **AutoImport**: impor anggota statis dari dependensi tanpa `using`, diselesaikan saat build.
+- **AutoImport**: pakai tipe dan fungsi milik proyek dan dependensinya tanpa menulis `using`. Diselesaikan saat build; dua kandidat menghentikan build, tidak ditebak. Menyala secara bawaan.
 - **Extension VS Code**.
 
 ## Sistem yang didukung

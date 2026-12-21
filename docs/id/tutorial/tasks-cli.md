@@ -29,9 +29,6 @@ cd Todo
 Buat `Todo.cs`:
 
 ```csharp
-using System.Text.Json;
-using System.Text.Json.Serialization;
-
 namespace Todo;
 
 public sealed record TodoItem(long Id, string Title, bool Done);
@@ -60,9 +57,6 @@ menjaga programnya tetap kecil.
 Ganti isi `Program.cs`:
 
 ```csharp
-using System.Net.Http.Json;
-using Todo;
-
 if (args.Contains("--smoke"))
 {
     // Smoke mode for `cure smoke`: proof that the executable runs on the target machine.

@@ -49,9 +49,6 @@ Without it, Windows opens a black console window behind your window.
 Create `Todo.cs`, the same idea as in [A command-line tool](/tutorial/tasks-cli):
 
 ```csharp
-using System.Text.Json;
-using System.Text.Json.Serialization;
-
 namespace TasksDesk;
 
 public sealed record TodoItem(long Id, string Title, bool Done);
@@ -73,10 +70,6 @@ internal sealed partial class TodoJson : JsonSerializerContext;
 Create `MainWindow.cs`:
 
 ```csharp
-using System.Net.Http.Json;
-using Avalonia.Controls;
-using Avalonia.Layout;
-
 namespace TasksDesk;
 
 internal sealed class MainWindow : Window
@@ -156,10 +149,6 @@ request is on its way.
 Replace `Program.cs`:
 
 ```csharp
-using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Themes.Fluent;
-
 namespace TasksDesk;
 
 internal static class Program

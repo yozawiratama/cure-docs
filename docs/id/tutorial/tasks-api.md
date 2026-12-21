@@ -86,8 +86,6 @@ Aturannya fungsi biasa, terpisah dari HTTP dan dari database. Itu yang membuatny
 Buat `TodoStore.cs`:
 
 ```csharp
-using Microsoft.Data.Sqlite;
-
 namespace Tasks;
 
 public sealed class TodoStore(string databasePath)
@@ -153,13 +151,18 @@ async akan menahan satu thread selama disk bekerja; Cure melaporkannya sebagai
 [`CURE1005`](/id/reference/diagnostics). Nilai masuk lewat parameter (`$title`, `$id`), tidak pernah
 dengan menempelkan teks ke dalam SQL.
 
+::: tip Tanpa baris `using`
+Tidak ada `using Microsoft.Data.Sqlite;` di bagian atas, dan tidak akan ada di halaman-halaman ini.
+Kalau sebuah nama seperti `SqliteConnection` punya tepat satu asal di antara dependensi proyek, Cure
+menuliskan impornya saat build. [AutoImport](/id/tutorial/06-autoimport) menunjukkan apa yang terjadi
+kalau asalnya ada dua.
+:::
+
 ## Endpoint-nya
 
 Ganti isi `Program.cs`:
 
 ```csharp
-using Microsoft.AspNetCore.Http.HttpResults;
-
 var app = CureApp.Build(args);
 
 var store = new TodoStore(app.Configuration["Tasks:Database"] ?? "tasks.db");
@@ -211,7 +214,7 @@ atau setel variabel lingkungan `Tasks__Database` (dua garis bawah) tanpa menyent
 
 ## Tes
 
-Buat `tests/Tasks.Tests/TodoRulesTests.cs`:
+Buat `tests/Tasks.Tests/TodoRulesTests.cs`: Proyek tes adalah proyek .NET biasa tanpa AutoImport, jadi di sini `using` ditulis.
 
 ```csharp
 using Tasks;

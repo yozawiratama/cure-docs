@@ -50,9 +50,6 @@ Tanpa itu, Windows membuka jendela console hitam di belakang jendelamu.
 Buat `Todo.cs`, idenya sama seperti di [Alat baris perintah](/id/tutorial/tasks-cli):
 
 ```csharp
-using System.Text.Json;
-using System.Text.Json.Serialization;
-
 namespace TasksDesk;
 
 public sealed record TodoItem(long Id, string Title, bool Done);
@@ -74,10 +71,6 @@ internal sealed partial class TodoJson : JsonSerializerContext;
 Buat `MainWindow.cs`:
 
 ```csharp
-using System.Net.Http.Json;
-using Avalonia.Controls;
-using Avalonia.Layout;
-
 namespace TasksDesk;
 
 internal sealed class MainWindow : Window
@@ -157,10 +150,6 @@ selama permintaan sedang berjalan.
 Ganti isi `Program.cs`:
 
 ```csharp
-using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Themes.Fluent;
-
 namespace TasksDesk;
 
 internal static class Program

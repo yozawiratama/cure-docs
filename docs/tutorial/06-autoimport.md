@@ -3,8 +3,9 @@
 **Goal:** call a function from another project without writing `using`, and see how Cure resolves it.
 About 8 minutes.
 
-AutoImport is off by default. It applies only to static members of the project's dependencies, and it is
-resolved at build time into ordinary `global using static`. Nothing is looked up at run time.
+AutoImport is on in every project made by `cure new`. When a name is not bound and exactly one
+candidate fits, Cure writes an ordinary `global using` for it during the build. When two fit, the build
+stops and names them; Cure never picks. Nothing is looked up at run time.
 
 ## Prepare a small library
 
@@ -60,11 +61,11 @@ public static class ListOperations
 ::: code-group
 
 ```powershell [PowerShell]
-cure new console Auto --autoimport
+cure new console Auto
 ```
 
 ```bash [bash]
-cure new console Auto --autoimport
+cure new console Auto
 ```
 
 :::
@@ -305,16 +306,112 @@ global using Archive = global::Shop.Archive.ListOperations;
 global using Stock = global::Shop.Counting.ListOperations;
 ```
 
+## Types, and two things with the same name
+
+AutoImport is not only for functions. A type, an extension method, or an attribute whose namespace is
+not imported is resolved the same way: one candidate, or the build stops.
+
+Make a project with two namespaces that both have an `Item` and a `Catalog.GetList()`:
+
+::: code-group
+
+```powershell [PowerShell]
+Set-Location C:\work\cure-try
+cure new console Names
+Set-Location Names
+```
+
+```bash [bash]
+cd ~/work/cure-try
+cure new console Names
+cd Names
+```
+
+:::
+
+Create `Shop.cs`:
+
+```csharp
+namespace Shop.A
+{
+    public sealed record Item(string Name);
+
+    public static class Catalog
+    {
+        public static List<Item> GetList() => [new("from A")];
+    }
+}
+
+namespace Shop.B
+{
+    public sealed record Item(int Code);
+
+    public static class Catalog
+    {
+        public static List<Item> GetList() => [new(7)];
+    }
+}
+```
+
+Replace `Program.cs` with one line that cannot be decided:
+
+```csharp
+var first = new Item("x");
+Console.WriteLine(first);
+return 0;
+```
+
+`cure build` refuses and names both:
+
+```text
+Program.cs(1,17): error LAI0002: 'Item' is ambiguous: 2 valid candidates (global::Shop.A.Item; global::Shop.B.Item). Write an explicit qualifier, for example 'global::Shop.A.Item', or map a qualifier in cure.json.
+```
+
+Now say which one you mean, by the last part of the namespace:
+
+```csharp
+var a = new A.Item("x");
+var b = new B.Item(7);
+List<A.Item> itemsA = A.Catalog.GetList();
+List<B.Item> itemsB = B.Catalog.GetList();
+Console.WriteLine($"{a} {b} {itemsA[0]} {itemsB[0]}");
+return 0;
+```
+
+The build succeeds, with no `using` in the source and nothing added to `cure.json`. Cure wrote:
+
+```csharp
+global using A = global::Shop.A;
+global using B = global::Shop.B;
+```
+
+`A` was accepted because exactly one namespace in the project and its packages ends in `A`. If two
+did, that would be an `LAI0002` as well, and the mapping in `cure.json` shown above is how you settle it.
+
+What AutoImport looks at:
+
+| Name | Candidates come from |
+| --- | --- |
+| Types, extension methods, attributes | the project, its packages, and .NET itself |
+| Functions and other static members | the project and its packages only |
+
+Static members of .NET itself are left out on purpose: a bare `WriteLine(...)` would otherwise fit
+`Console`, `Debug`, and `Trace`.
+
 ## Plain `dotnet build`
 
 AutoImport resolution is done by `cure`. As long as `cure` is on PATH, a plain `dotnet build` works too.
 If `cure` is not found, the build fails with `LAI9001` and a message that explains why, instead of a
 confusing compiler error.
 
-## When not to use it
+## Turning it off
 
-AutoImport hides where a name comes from. That is comfortable in scripts and small projects, and it
-hurts in a large code base read by many people. Editors do not know about it yet either: see
-[Limits](/limits).
+AutoImport hides where a name comes from. If your team would rather see every `using`, create the
+project with `cure new ... --no-autoimport`, or set `"enabled": false` in `cure.json` and
+`<CureAutoImport>false</CureAutoImport>` in the project file. A `using` you write yourself always wins:
+AutoImport only acts on names that are not bound.
+
+Editors do not run the resolver. They show the imports of your last `cure build`, so a name you have
+just typed stays underlined until you build. See [Limits](/limits).
 
 Next: [Worker with TaskScope](/tutorial/07-worker).

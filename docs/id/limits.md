@@ -69,7 +69,10 @@ bukan mesin terpisah. Mesin yang sungguh terpisah baru ada lewat CI.
   Itu termasuk build di CI dan Docker.
 - **Smoke worker membuktikan start, bukan kerja.** Ia lulus begitu semua hosted service menyala.
   Layanan latar yang melempar galat sesaat kemudian tidak tertangkap olehnya.
-- **AutoImport** hanya untuk anggota statis, hanya mode `strict`, dan belum terintegrasi dengan editor.
+- **AutoImport** hanya punya mode `strict` dan belum terintegrasi dengan editor: nama yang diketik sejak
+  `cure build` terakhir tetap bergaris bawah sampai build berikutnya. Ia tidak melihat kode yang ditulis
+  source generator, tidak menjangkau tipe bersarang lewat nama pendeknya, dan tidak memakai anggota
+  statis milik .NET sendiri. Ia menambah satu langkah pada setiap build.
 - **Extension VS Code** tidak memberi IntelliSense atau debug.
 - **Bahasa.** Pesan terminal berbahasa Inggris atau Indonesia (`CURE_LANG=id`). Manifest, diagnostik
   analyzer dan AutoImport, serta pesan exception pustaka hanya berbahasa Inggris.

@@ -85,8 +85,6 @@ The rule is a plain function, apart from HTTP and from the database. That is wha
 Create `TodoStore.cs`:
 
 ```csharp
-using Microsoft.Data.Sqlite;
-
 namespace Tasks;
 
 public sealed class TodoStore(string databasePath)
@@ -152,13 +150,18 @@ would hold a thread while the disk works; Cure reports that as
 [`CURE1005`](/reference/diagnostics). Values go in through parameters (`$title`, `$id`), never by
 gluing text into the SQL.
 
+::: tip No `using` lines
+There is no `using Microsoft.Data.Sqlite;` at the top, and there will be none on these pages. When a
+name such as `SqliteConnection` has exactly one possible origin among the project's dependencies, Cure
+writes the import during the build. [AutoImport](/tutorial/06-autoimport) shows what happens when there
+are two.
+:::
+
 ## The endpoints
 
 Replace `Program.cs`:
 
 ```csharp
-using Microsoft.AspNetCore.Http.HttpResults;
-
 var app = CureApp.Build(args);
 
 var store = new TodoStore(app.Configuration["Tasks:Database"] ?? "tasks.db");
@@ -209,7 +212,7 @@ or set the environment variable `Tasks__Database` (two underscores) without touc
 
 ## A test
 
-Create `tests/Tasks.Tests/TodoRulesTests.cs`:
+Create `tests/Tasks.Tests/TodoRulesTests.cs`: The test project is a plain .NET project without AutoImport, so here the `using` lines are written.
 
 ```csharp
 using Tasks;

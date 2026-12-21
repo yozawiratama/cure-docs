@@ -71,8 +71,10 @@ a separate machine. A truly separate machine only exists through CI.
   compilation. That includes CI and Docker builds.
 - **The worker smoke proves start, not work.** It passes once every hosted service has started. A
   background service that throws a moment later is not caught by it.
-- **AutoImport** covers static members only, has only the `strict` mode, and is not integrated with
-  editors.
+- **AutoImport** has only the `strict` mode and is not integrated with editors: a name typed since the
+  last `cure build` stays underlined until the next one. It does not see code written by source
+  generators, does not cover nested types by their short name, and does not use static members of .NET
+  itself. It adds a step to every build.
 - **The VS Code extension** gives no IntelliSense or debugging.
 - **Language.** Terminal messages are English or Indonesian (`CURE_LANG=id`). Manifests, analyzer and
   AutoImport diagnostics, and library exception messages are English only.

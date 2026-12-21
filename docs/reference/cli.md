@@ -6,7 +6,7 @@ cure <command> [options]
 
 | Command | What it does |
 |---|---|
-| `cure new <api\|worker\|console> <name>` | Create a new project that builds straight away. `--autoimport` turns AutoImport on |
+| `cure new <api\|worker\|console> <name>` | Create a new project that builds straight away. `--no-autoimport` creates it with AutoImport off |
 | `cure dev` | Run the application (`dotnet run`) |
 | `cure build` | Build the project (`dotnet build`) |
 | `cure test` | Run the tests (`dotnet test`) |

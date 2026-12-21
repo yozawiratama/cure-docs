@@ -3,8 +3,9 @@
 **Tujuan:** memanggil fungsi dari proyek lain tanpa menulis `using`, dan melihat bagaimana Cure
 menyelesaikannya. Sekitar 8 menit.
 
-AutoImport mati secara bawaan. Ia hanya berlaku untuk anggota statis dari dependensi proyek, dan
-diselesaikan saat build menjadi `global using static` biasa. Tidak ada pencarian saat jalan.
+AutoImport menyala di setiap proyek buatan `cure new`. Kalau sebuah nama belum terikat dan tepat satu
+kandidat cocok, Cure menuliskan `global using` biasa untuknya saat build. Kalau dua cocok, build
+berhenti dan menyebut keduanya; Cure tidak pernah memilih. Tidak ada pencarian saat jalan.
 
 ## Siapkan pustaka kecil
 
@@ -60,11 +61,11 @@ public static class ListOperations
 ::: code-group
 
 ```powershell [PowerShell]
-cure new console Auto --autoimport
+cure new console Auto
 ```
 
 ```bash [bash]
-cure new console Auto --autoimport
+cure new console Auto
 ```
 
 :::
@@ -305,16 +306,112 @@ global using Archive = global::Shop.Archive.ListOperations;
 global using Stock = global::Shop.Counting.ListOperations;
 ```
 
+## Tipe, dan dua hal dengan nama yang sama
+
+AutoImport bukan hanya untuk fungsi. Tipe, extension method, atau atribut yang namespace-nya belum
+diimpor diselesaikan dengan cara yang sama: satu kandidat, atau build berhenti.
+
+Buat proyek dengan dua namespace yang sama-sama punya `Item` dan `Catalog.GetList()`:
+
+::: code-group
+
+```powershell [PowerShell]
+Set-Location C:\work\cure-try
+cure new console Names
+Set-Location Names
+```
+
+```bash [bash]
+cd ~/work/cure-try
+cure new console Names
+cd Names
+```
+
+:::
+
+Buat `Shop.cs`:
+
+```csharp
+namespace Shop.A
+{
+    public sealed record Item(string Name);
+
+    public static class Catalog
+    {
+        public static List<Item> GetList() => [new("from A")];
+    }
+}
+
+namespace Shop.B
+{
+    public sealed record Item(int Code);
+
+    public static class Catalog
+    {
+        public static List<Item> GetList() => [new(7)];
+    }
+}
+```
+
+Ganti isi `Program.cs` dengan satu baris yang tidak bisa diputuskan:
+
+```csharp
+var first = new Item("x");
+Console.WriteLine(first);
+return 0;
+```
+
+`cure build` menolak dan menyebut keduanya:
+
+```text
+Program.cs(1,17): error LAI0002: 'Item' is ambiguous: 2 valid candidates (global::Shop.A.Item; global::Shop.B.Item). Write an explicit qualifier, for example 'global::Shop.A.Item', or map a qualifier in cure.json.
+```
+
+Sekarang katakan yang mana yang kamu maksud, dengan bagian terakhir namespace-nya:
+
+```csharp
+var a = new A.Item("x");
+var b = new B.Item(7);
+List<A.Item> itemsA = A.Catalog.GetList();
+List<B.Item> itemsB = B.Catalog.GetList();
+Console.WriteLine($"{a} {b} {itemsA[0]} {itemsB[0]}");
+return 0;
+```
+
+Build berhasil, tanpa `using` di sumber dan tanpa menambah apa pun ke `cure.json`. Cure menulis:
+
+```csharp
+global using A = global::Shop.A;
+global using B = global::Shop.B;
+```
+
+`A` diterima karena tepat satu namespace di proyek dan paketnya berakhiran `A`. Kalau ada dua, itu
+juga `LAI0002`, dan pemetaan di `cure.json` yang ditunjukkan di atas adalah cara menyelesaikannya.
+
+Yang dilihat AutoImport:
+
+| Nama | Kandidat diambil dari |
+| --- | --- |
+| Tipe, extension method, atribut | proyek, paketnya, dan .NET sendiri |
+| Fungsi dan anggota statis lain | proyek dan paketnya saja |
+
+Anggota statis milik .NET sengaja tidak diikutkan: `WriteLine(...)` polos akan cocok dengan
+`Console`, `Debug`, dan `Trace` sekaligus.
+
 ## `dotnet build` polos
 
 Resolusi AutoImport dikerjakan oleh `cure`. Selama `cure` ada di PATH, `dotnet build` biasa ikut
 bekerja. Kalau `cure` tidak ditemukan, build gagal dengan `LAI9001` dan pesan yang menjelaskan sebabnya,
 alih-alih error kompiler yang membingungkan.
 
-## Kapan sebaiknya tidak dipakai
+## Mematikannya
 
-AutoImport menyembunyikan asal sebuah nama. Itu nyaman di skrip dan proyek kecil, dan merugikan di
-basis kode besar yang dibaca banyak orang. Editor juga belum mengenalnya: lihat
-[Batas](/id/limits).
+AutoImport menyembunyikan asal sebuah nama. Kalau timmu lebih suka melihat setiap `using`, buat
+proyek dengan `cure new ... --no-autoimport`, atau setel `"enabled": false` di `cure.json` dan
+`<CureAutoImport>false</CureAutoImport>` di berkas proyek. `using` yang kamu tulis sendiri selalu
+menang: AutoImport hanya bekerja pada nama yang belum terikat.
+
+Editor tidak menjalankan resolver. Editor menampilkan impor dari `cure build` terakhirmu, jadi nama
+yang baru kamu ketik tetap bergaris bawah sampai kamu build. Lihat [Batas](/id/limits).
 
 Lanjut: [Worker dengan TaskScope](/id/tutorial/07-worker).

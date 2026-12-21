@@ -6,7 +6,7 @@ cure <command> [options]
 
 | Perintah | Kerjanya |
 |---|---|
-| `cure new <api\|worker\|console> <nama>` | Buat proyek baru yang langsung bisa dibangun. `--autoimport` mengaktifkan AutoImport |
+| `cure new <api\|worker\|console> <nama>` | Buat proyek baru yang langsung bisa dibangun. `--no-autoimport` membuatnya dengan AutoImport mati |
 | `cure dev` | Jalankan aplikasi (`dotnet run`) |
 | `cure build` | Bangun proyek (`dotnet build`) |
 | `cure test` | Jalankan tes (`dotnet test`) |

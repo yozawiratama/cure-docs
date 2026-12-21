@@ -30,9 +30,6 @@ rm TickWorker.cs
 Create `Todo.cs`:
 
 ```csharp
-using System.Text.Json;
-using System.Text.Json.Serialization;
-
 namespace Sweeper;
 
 public sealed record TodoItem(long Id, string Title, bool Done);
@@ -49,8 +46,6 @@ The service only reads the list, so one type is enough.
 Create `SweepWorker.cs`:
 
 ```csharp
-using System.Net.Http.Json;
-
 namespace Sweeper;
 
 /// <summary>Removes finished tasks from the Tasks API, once every few seconds.</summary>

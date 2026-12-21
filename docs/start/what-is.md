@@ -24,7 +24,7 @@ The name ".NET Cure" is temporary, and this version is 0.1, experimental.
 - **A manifest**, `cure-publish.json`, and a size report for every publish.
 - **Libraries**: `Cure.Async` (`TaskScope`, `CureChannel`), `Cure.Memory` (`MemoryBuffer`),
   `Cure.Hosting`, `Cure.AspNetCore`, `Cure.Diagnostics`.
-- **AutoImport**: import static members of dependencies without `using`, resolved at build time.
+- **AutoImport**: use types and functions of the project and its dependencies without writing `using`. Resolved at build time; two candidates stop the build instead of being guessed. On by default.
 - **A VS Code extension**.
 
 ## Supported systems
