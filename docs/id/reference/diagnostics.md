@@ -202,8 +202,35 @@ Contoh dan perbaikannya ada di [Saat NativeAOT menolak](/id/tutorial/05-refusal)
 | `LAI0007` | dicadangkan. 0.1 belum memancarkannya; kasusnya jatuh ke `CS0103`/`CS0246` | tulis `using` biasa |
 | `LAI9001` | `cure` tidak ditemukan oleh `dotnet build` | pakai `cure build` atau pasang `cure` di PATH |
 | `LAI9002` | resolusi gagal; lihat `LAI` di atasnya | perbaiki temuan di atasnya |
-| `LJS9001` | proyek API menyerahkan context JSON ke Cure, dan `cure` tidak ditemukan oleh `dotnet build` | pakai `cure build`, pasang `cure` di PATH, atau setel `<CureJson>false</CureJson>` dan tulis context sendiri |
+| `LJS9001` | proyek menyerahkan context JSON ke Cure, dan `cure` tidak ditemukan oleh `dotnet build` | pakai `cure build`, pasang `cure` di PATH, atau setel `<CureJson>false</CureJson>` dan tulis context sendiri |
 | `LJS9002` | `cure json resolve` gagal; lihat pesan di atasnya | perbaiki yang disebut pesan itu |
+
+## Pendaftaran service (`CWI`)
+
+Di proyek `api` dan `worker`, build mendaftarkan yang bertanda dan memeriksa apakah setiap service bisa
+dibuat. Pendaftaran yang ditulis tangan ikut dibaca.
+
+| Tanda | Pada | Akibatnya |
+|---|---|---|
+| `[Service(ServiceLifetime.Scoped)]` | class | terdaftar sebagai dirinya sendiri |
+| `[Service<IStore>(ServiceLifetime.Singleton)]` | class yang mengimplementasikan `IStore` | terdaftar sebagai `IStore` |
+| `[Worker]` | `BackgroundService` | berjalan bersama program |
+| `[Endpoints]` | class dengan `public static void Map(IEndpointRouteBuilder app)` | endpoint-nya terpasang |
+
+| ID | Arti | Tindakan |
+|---|---|---|
+| `CWI0001` | service atau endpoint butuh tipe proyek ini yang tidak disediakan siapa pun | tandai class yang disebut pesannya, atau daftarkan di `Program.cs` |
+| `CWI0002` | singleton atau worker akan menahan service scoped sepanjang umur program | ubah salah satu umurnya; di worker, buat scope dengan `IServiceScopeFactory` |
+| `CWI0003` | service saling membutuhkan secara melingkar | pindahkan bagian yang dipakai bersama ke class ketiga |
+| `CWI0004` | dua class bertanda untuk tipe yang sama dan ada yang butuh tepat satu | sisakan satu tanda, atau minta `IEnumerable<T>` |
+| `CWI0005` | tandanya tidak bisa bekerja: abstract, generic, private, tanpa method `Map`, interface salah | perbaiki yang disebut pesannya |
+| `CWI0006` | (peringatan) ada yang tampak kurang, tetapi satu pendaftaran tidak bisa dibaca, jadi Cure tidak tahu | periksa dengan menjalankan program |
+| `CWI9001` | `cure` tidak ditemukan oleh `dotnet build` | pakai `cure build`, atau pasang `cure` di PATH |
+| `CWI9002` | pemeriksaan gagal; lihat `CWI` di atasnya | perbaiki temuan di atasnya |
+
+Hanya tipe yang dideklarasikan di proyek yang dinilai. Tipe dari paket dianggap beres. Pendaftaran di
+dalam `if` dianggap ada. `<CureWire>false</CureWire>` mematikan semuanya; tandanya lalu tidak lagi
+terkompilasi, jadi tidak ada yang diabaikan diam-diam.
 
 ## Bahasa pesan
 

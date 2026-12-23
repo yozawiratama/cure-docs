@@ -51,8 +51,9 @@ await app.RunAsync();
 ```
 
 The host defaults (a failing background service stops the process, a 15-second shutdown) and the
-`--smoke` mode live in `cure/CureApp.Worker.cs`. A worker has no generated JSON context, so a plain
-`dotnet build` works without the `cure` CLI.
+`--smoke` mode live in `cure/CureApp.Worker.cs`. As in an API, the build calls `cure` to write the
+JSON context and to register what is marked `[Service]` or `[Worker]`, so a plain `dotnet build` also
+needs the `cure` CLI on PATH.
 
 ## Add Cure.Async
 

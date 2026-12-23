@@ -180,6 +180,22 @@ server here is the simplest loop over the `ws` clients, and its result is far be
 for, which points at this script or at Windows loopback rather than at Node.js. One machine and one
 load shape are not a ranking.
 
+## `cure generate` and registration
+
+Proven on Windows, in `api` (with a Svelte front end), `worker` and `console`: the generated feature builds
+under the strict profile without warnings, passes the NativeAOT gate, and works in the native program.
+
+| Not proven, or missing | What that means |
+|---|---|
+| **Linux** | The generated projects were not built or run there |
+| **Services in a separate library project** | Not registered automatically; register them in `Program.cs` |
+| **Desktop** | `model` and `service` only; there is no window to generate |
+| **Registrations made by a package that scans** | Cannot be read; a missing dependency is then only a warning |
+| **Mapping and validation rules** | Not part of this version |
+
+Cost: about 0.15 s on a build without changes and about 1.1 s after an edit (three runs, small project).
+JSON code for a console or worker project adds 0.07 and 0.01 MB in the tutorials.
+
 ## Waiting for a decision
 
 - The product name and the `Cure.*` namespace.

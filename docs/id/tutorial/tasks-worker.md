@@ -33,13 +33,9 @@ Buat `Todo.cs`:
 namespace Sweeper;
 
 public sealed record TodoItem(long Id, string Title, bool Done);
-
-[JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]
-[JsonSerializable(typeof(List<TodoItem>))]
-internal sealed partial class TodoJson : JsonSerializerContext;
 ```
 
-Layanan ini hanya membaca daftar, jadi satu tipe cukup.
+Layanan ini hanya membaca daftar, jadi satu tipe cukup. Kode JSON-nya ditulis Cure saat build.
 
 ## Worker-nya
 
@@ -76,7 +72,7 @@ public sealed partial class SweepWorker(ILogger<SweepWorker> logger, IConfigurat
     {
         try
         {
-            var items = await http.GetFromJsonAsync("/tasks", TodoJson.Default.ListTodoItem, stoppingToken) ?? [];
+            var items = await http.GetFromJsonAsync("/tasks", CureJsonContext.Default.ListTodoItem, stoppingToken) ?? [];
             int removed = 0;
             foreach (var item in items.Where(item => item.Done))
             {
@@ -139,7 +135,7 @@ Sweeper__Seconds=2 ./artifacts/publish/linux-x64/native-aot/Sweeper
 ::: code-group
 
 ```text [Windows]
-Main executable:       7.30 MB (7,656,448 B)
+Main executable:       7.31 MB (7,669,760 B)
 ```
 
 ```text [Linux]
@@ -147,6 +143,8 @@ Main executable:       7.81 MB (8,188,336 B)
 ```
 
 :::
+
+Ukuran Linux direkam saat context JSON masih ditulis tangan; yang dibangkitkan menambah sedikit (di Windows 0,01 MB).
 
 `Sweeper:Seconds` adalah seberapa sering ia berjalan (bawaannya 10; di sini 2 supaya kamu tidak
 menunggu), dan `Sweeper:Server` adalah alamat API-nya. Di variabel lingkungan, titik dua ditulis

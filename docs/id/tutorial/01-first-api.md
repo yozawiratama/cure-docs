@@ -205,4 +205,4 @@ Kembali ke terminal pertama dan tekan `Ctrl+C` untuk menghentikan.
   Tambahkan `--verbose` untuk melihat perintah SDK persisnya.
 - Perintah `dotnet` biasa tetap bekerja pada proyek ini.
 
-Lanjut: [Publish NativeAOT](/id/tutorial/03-publish).
+Lanjut: [Membuat fitur](/id/tutorial/generate), atau langsung ke [Publish NativeAOT](/id/tutorial/03-publish).

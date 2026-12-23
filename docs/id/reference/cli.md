@@ -7,6 +7,7 @@ cure <command> [options]
 | Perintah | Kerjanya |
 |---|---|
 | `cure new [api\|worker\|console] [nama]` | Buat proyek baru yang langsung bisa dibangun. Di terminal, jenis atau nama yang tidak kamu berikan akan ditanyakan. `--no-autoimport` membuatnya dengan AutoImport mati. `--web svelte` atau `--web react` menambah [front end](/id/reference/web) pada api |
+| `cure generate <jenis> <nama>` | Buat berkas sebuah fitur di tempatnya: `model`, `service`, `endpoint`, `worker`, `command`, atau `feature` untuk semua yang cocok. Singkat: `cure g`. Tidak pernah mengubah berkas yang sudah ada. Lihat [Membuat fitur](/id/tutorial/generate). `--dry-run` tidak menulis apa pun |
 | `cure add [nama\|id-paket][@versi]` | Tambah paket NuGet. Nama pendek (`Sqlite`) diambil dari daftar yang terbawa bersama `cure` versi ini dan dicetak bersama id paketnya; nama bertitik dipakai apa adanya; nama pendek yang tidak ada di daftar ditolak, tidak dikirim ke NuGet. `--id` memakai nama persis sebagai id paket. Di terminal, `cure add` tanpa nama menampilkan nama pendek untuk dipilih |
 | `cure list` | Tampilkan paket di proyek ini, dibaca dari berkas proyek. `--all` menampilkan semua nama pendek yang dikenal `cure` versi ini, bertanda `[x]` bila proyek sudah punya paketnya |
 | `cure dev` | Jalankan aplikasi (`dotnet run`). Tombolnya ada di [`cure dev`](#cure-dev) |
@@ -19,9 +20,9 @@ cure <command> [options]
 | `cure benchmark` | Jalankan proyek benchmark |
 | `cure help [perintah]` | Daftar perintah, atau bantuan satu perintah. Sama dengan `--help` |
 
-Ada tiga perintah lagi yang dipanggil oleh build, bukan oleh kamu: `cure autoimport resolve`,
-`cure json resolve`, dan `cure api resolve`. Ketiganya tidak ditampilkan di `cure help`; masing-masing
-tetap menjawab `--help`.
+Ada empat perintah lagi yang dipanggil oleh build, bukan oleh kamu: `cure autoimport resolve`,
+`cure json resolve`, `cure api resolve`, dan `cure wire resolve`. Keempatnya tidak ditampilkan di
+`cure help`; masing-masing tetap menjawab `--help`.
 
 Perintah yang tidak ada tidak pernah ditebak. Kalau mirip dengan perintah yang ada, atau itu kata yang
 dipakai alat lain, pesannya menyebut perintah yang benar: `cure biuld` dan `cure run` menunjuk ke

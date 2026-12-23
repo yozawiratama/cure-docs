@@ -202,8 +202,35 @@ An example and its fix are in [When NativeAOT refuses](/tutorial/05-refusal).
 | `LAI0007` | reserved. 0.1 does not emit it; the case falls to `CS0103`/`CS0246` | write a normal `using` |
 | `LAI9001` | `dotnet build` could not find `cure` | use `cure build` or put `cure` on PATH |
 | `LAI9002` | resolution failed; see the `LAI` lines above it | fix the findings above it |
-| `LJS9001` | an API project lets Cure write its JSON context, and `dotnet build` could not find `cure` | use `cure build`, put `cure` on PATH, or set `<CureJson>false</CureJson>` and write the context by hand |
+| `LJS9001` | the project lets Cure write its JSON context, and `dotnet build` could not find `cure` | use `cure build`, put `cure` on PATH, or set `<CureJson>false</CureJson>` and write the context by hand |
 | `LJS9002` | `cure json resolve` failed; see the message above it | fix what the message names |
+
+## Service registration (`CWI`)
+
+In `api` and `worker` projects the build registers what is marked and checks that each service can be
+created. Registrations written by hand are read too.
+
+| Mark | On | Effect |
+|---|---|---|
+| `[Service(ServiceLifetime.Scoped)]` | a class | registered as itself |
+| `[Service<IStore>(ServiceLifetime.Singleton)]` | a class that implements `IStore` | registered as `IStore` |
+| `[Worker]` | a `BackgroundService` | runs with the program |
+| `[Endpoints]` | a class with `public static void Map(IEndpointRouteBuilder app)` | its endpoints are mapped |
+
+| ID | Meaning | What to do |
+|---|---|---|
+| `CWI0001` | a service or endpoint needs a type of this project that nothing provides | mark the class the message names, or register it in `Program.cs` |
+| `CWI0002` | a singleton or worker would hold a scoped service for the whole life of the program | change one of the two lifetimes; in a worker, create a scope with `IServiceScopeFactory` |
+| `CWI0003` | services need each other in a circle | move what they share into a third class |
+| `CWI0004` | two classes are marked for the same type and somebody needs exactly one | keep one mark, or ask for `IEnumerable<T>` |
+| `CWI0005` | the mark cannot work: abstract, generic, private, no `Map` method, wrong interface | fix what the message names |
+| `CWI0006` | (warning) a dependency looks missing, but a registration cannot be read, so Cure does not know | check it by running the program |
+| `CWI9001` | `cure` was not found by `dotnet build` | use `cure build`, or put `cure` on PATH |
+| `CWI9002` | the check failed; see the `CWI` above it | fix the finding above it |
+
+Only types declared in the project are judged. A type from a package is assumed to be fine. A
+registration inside an `if` counts as present. `<CureWire>false</CureWire>` turns all of this off; the
+marks then no longer compile, so none is ignored silently.
 
 ## Language of the messages
 

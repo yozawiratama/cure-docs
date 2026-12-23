@@ -179,6 +179,22 @@ Node.js secara umum. Server Node.js di sini adalah loop paling sederhana atas kl
 jauh di bawah yang dikenal dari `ws`; itu menunjuk ke skrip ini atau ke loopback Windows, bukan ke
 Node.js. Satu mesin dan satu bentuk beban bukan peringkat.
 
+## `cure generate` dan pendaftaran
+
+Terbukti di Windows, pada `api` (dengan front end Svelte), `worker`, dan `console`: fitur yang dibuat
+terbangun di profil strict tanpa peringatan, lolos gerbang NativeAOT, dan bekerja di program native.
+
+| Belum terbukti, atau belum ada | Artinya |
+|---|---|
+| **Linux** | Proyek hasilnya belum dibangun atau dijalankan di sana |
+| **Service di proyek library terpisah** | Tidak terdaftar otomatis; daftarkan di `Program.cs` |
+| **Desktop** | Hanya `model` dan `service`; belum ada jendela yang bisa dibuat |
+| **Pendaftaran oleh paket yang memindai** | Tidak bisa dibaca; yang kurang hanya menjadi peringatan |
+| **Mapper dan aturan validasi** | Bukan bagian versi ini |
+
+Biaya: sekitar 0,15 detik pada build tanpa perubahan dan sekitar 1,1 detik setelah menyunting (tiga kali
+jalan, proyek kecil). Kode JSON untuk proyek console dan worker menambah 0,07 dan 0,01 MB di tutorial.
+
 ## Menunggu keputusan
 
 - Nama produk dan namespace `Cure.*`.

@@ -33,13 +33,9 @@ Create `Todo.cs`:
 namespace Sweeper;
 
 public sealed record TodoItem(long Id, string Title, bool Done);
-
-[JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]
-[JsonSerializable(typeof(List<TodoItem>))]
-internal sealed partial class TodoJson : JsonSerializerContext;
 ```
 
-The service only reads the list, so one type is enough.
+The service only reads the list, so one type is enough. Cure writes its JSON code at build time.
 
 ## The worker
 
@@ -76,7 +72,7 @@ public sealed partial class SweepWorker(ILogger<SweepWorker> logger, IConfigurat
     {
         try
         {
-            var items = await http.GetFromJsonAsync("/tasks", TodoJson.Default.ListTodoItem, stoppingToken) ?? [];
+            var items = await http.GetFromJsonAsync("/tasks", CureJsonContext.Default.ListTodoItem, stoppingToken) ?? [];
             int removed = 0;
             foreach (var item in items.Where(item => item.Done))
             {
@@ -138,7 +134,7 @@ Sweeper__Seconds=2 ./artifacts/publish/linux-x64/native-aot/Sweeper
 ::: code-group
 
 ```text [Windows]
-Main executable:       7.30 MB (7,656,448 B)
+Main executable:       7.31 MB (7,669,760 B)
 ```
 
 ```text [Linux]
@@ -146,6 +142,8 @@ Main executable:       7.81 MB (8,188,336 B)
 ```
 
 :::
+
+The Linux size was recorded with the JSON context written by hand; the generated one adds a little (on Windows 0.01 MB).
 
 `Sweeper:Seconds` is how often it runs (10 by default; 2 here so you do not wait), and
 `Sweeper:Server` is where the API is. In an environment variable the colon is written as two

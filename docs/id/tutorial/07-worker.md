@@ -51,8 +51,9 @@ await app.RunAsync();
 ```
 
 Default host (layanan latar yang gagal menghentikan proses, batas shutdown 15 detik) dan mode `--smoke`
-ada di `cure/CureApp.Worker.cs`. Worker tidak punya context JSON yang dihasilkan, jadi `dotnet build`
-biasa jalan tanpa CLI `cure`.
+ada di `cure/CureApp.Worker.cs`. Seperti di API, build memanggil `cure` untuk menulis context
+JSON dan mendaftarkan yang bertanda `[Service]` atau `[Worker]`, jadi `dotnet build` biasa juga butuh
+CLI `cure` di PATH.
 
 ## Tambahkan Cure.Async
 

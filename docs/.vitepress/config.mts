@@ -7,7 +7,7 @@ type Labels = {
   whatIs: string; install: string; vscode: string
   t: [string, string, string, string, string, string, string]
   basics: string; build: string; adds: string; platforms: string
-  tasksApi: string; tasksCli: string; webPage: string; fullStack: string; webRef: string; tasksWorker: string; desktop: string; soon: string
+  generate: string; tasksApi: string; tasksCli: string; webPage: string; fullStack: string; webRef: string; tasksWorker: string; desktop: string; soon: string
   cli: string; diagnostics: string; manifest: string
 }
 
@@ -32,7 +32,7 @@ function sidebar(p: string, l: Labels): DefaultTheme.SidebarItem[] {
         { text: l.platforms, link: `${p}/platforms` },
       ],
     },
-    { text: l.basics, items: [t('01-first-api', l.t[0]), t('03-publish', l.t[2])] },
+    { text: l.basics, items: [t('01-first-api', l.t[0]), t('generate', l.generate), t('03-publish', l.t[2])] },
     {
       text: l.build,
       items: [
@@ -64,7 +64,7 @@ const en: Labels = {
   whatIs: 'What is .NET Cure', install: 'Install', vscode: 'VS Code extension',
   t: ['First API', 'Analyzers catch mistakes', 'Publish NativeAOT', 'Clean-machine test', 'When NativeAOT refuses', 'AutoImport', 'Worker with TaskScope'],
   basics: 'Tutorial · Basics', build: 'Tutorial · Build an application', adds: 'Tutorial · What Cure adds to .NET',
-  platforms: 'What you can build', tasksApi: 'A larger API', tasksCli: 'A command-line tool',
+  platforms: 'What you can build', generate: 'Creating a feature', tasksApi: 'A larger API', tasksCli: 'A command-line tool',
   webPage: 'A web page', fullStack: 'A front end: Svelte or React', webRef: 'Front end and live data', tasksWorker: 'A background service', desktop: 'A desktop window', soon: 'experimental',
   cli: 'CLI commands', diagnostics: 'Diagnostics', manifest: 'Publish manifest',
 }
@@ -75,7 +75,7 @@ const id: Labels = {
   whatIs: 'Apa itu .NET Cure', install: 'Pasang', vscode: 'Extension VS Code',
   t: ['API pertama', 'Analyzer menangkap kesalahan', 'Publish NativeAOT', 'Uji mesin bersih', 'Saat NativeAOT menolak', 'AutoImport', 'Worker dengan TaskScope'],
   basics: 'Tutorial · Dasar', build: 'Tutorial · Membangun aplikasi', adds: 'Tutorial · Yang ditambahkan Cure pada .NET',
-  platforms: 'Apa yang bisa dibangun', tasksApi: 'API yang lebih besar', tasksCli: 'Alat baris perintah',
+  platforms: 'Apa yang bisa dibangun', generate: 'Membuat fitur', tasksApi: 'API yang lebih besar', tasksCli: 'Alat baris perintah',
   webPage: 'Halaman web', fullStack: 'Front end: Svelte atau React', webRef: 'Front end dan data langsung', tasksWorker: 'Layanan latar', desktop: 'Jendela desktop', soon: 'eksperimental',
   cli: 'Perintah CLI', diagnostics: 'Diagnostik', manifest: 'Manifest publish',
 }

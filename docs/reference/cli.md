@@ -7,6 +7,7 @@ cure <command> [options]
 | Command | What it does |
 |---|---|
 | `cure new [api\|worker\|console] [name]` | Create a new project that builds straight away. At a terminal, a kind or name you leave out is asked for. `--no-autoimport` creates it with AutoImport off. `--web svelte` or `--web react` adds a [front end](/reference/web) to an api |
+| `cure generate <kind> <name>` | Create the files of a feature in their place: `model`, `service`, `endpoint`, `worker`, `command`, or `feature` for all that fits. Short: `cure g`. Never changes an existing file. See [Creating a feature](/tutorial/generate). `--dry-run` writes nothing |
 | `cure add [name\|package-id][@version]` | Add a NuGet package. A short name (`Sqlite`) comes from the list that ships with this `cure` version and is printed with its package id; a name with a dot is used as written; a short name not on the list is refused, not sent to NuGet. `--id` takes a name as an exact package id. At a terminal, `cure add` without a name shows the short names to pick from |
 | `cure list` | Show the packages in this project, read from the project file. `--all` shows every short name this `cure` version knows, marked `[x]` when the project already has the package |
 | `cure dev` | Run the application (`dotnet run`). See [`cure dev`](#cure-dev) for the keys |
@@ -19,8 +20,9 @@ cure <command> [options]
 | `cure benchmark` | Run the benchmark project |
 | `cure help [command]` | The list of commands, or the help of one command. The same as `--help` |
 
-Three more commands exist for the build to call, not for you: `cure autoimport resolve`,
-`cure json resolve`, and `cure api resolve`. They are left out of `cure help`; each still answers `--help`.
+Four more commands exist for the build to call, not for you: `cure autoimport resolve`,
+`cure json resolve`, `cure api resolve`, and `cure wire resolve`. They are left out of `cure help`; each
+still answers `--help`.
 
 A command that does not exist is never guessed. When it is close to a real one, or is the word another
 tool uses, the message names the real one: `cure biuld` and `cure run` point at `cure build` and

@@ -36,21 +36,12 @@ public sealed record TodoItem(long Id, string Title, bool Done);
 public sealed record NewTodo(string Title);
 
 public sealed record Problem(string Error);
-
-// A console project has no CureApp, so the JSON context is written by hand: one line per type.
-[JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]
-[JsonSerializable(typeof(List<TodoItem>))]
-[JsonSerializable(typeof(TodoItem))]
-[JsonSerializable(typeof(NewTodo))]
-[JsonSerializable(typeof(Problem))]
-internal sealed partial class TodoJson : JsonSerializerContext;
 ```
 
-Record-nya tiga yang sama seperti di API. Class di bagian bawah itu yang baru. Di proyek API, Cure
-menuliskannya untukmu; proyek console tidak punya `CureApp`, jadi kamu yang menulis: satu baris
-`[JsonSerializable]` untuk setiap tipe yang dikirim atau diterima. Compiler lalu membangkitkan kode
-baca dan tulisnya, dan tidak ada yang dicari saat program berjalan. Itu yang membuat NativeAOT bisa
-menjaga programnya tetap kecil.
+Record-nya tiga yang sama seperti di API. Cure menulis `CureJsonContext` untuk semuanya saat build, sama
+seperti di API: kode baca dan tulisnya dibangkitkan, dan tidak ada yang dicari saat program berjalan. Itu
+yang membuat NativeAOT bisa menjaga programnya tetap kecil. Di program di bawah,
+`CureJsonContext.Default.TodoItem` menyebut satu record dan `ListTodoItem` menyebut daftarnya.
 
 ## Programnya
 
@@ -72,21 +63,21 @@ try
     switch (args)
     {
         case ["list"]:
-            var items = await http.GetFromJsonAsync("/tasks", TodoJson.Default.ListTodoItem) ?? [];
+            var items = await http.GetFromJsonAsync("/tasks", CureJsonContext.Default.ListTodoItem) ?? [];
             foreach (var item in items)
                 Console.WriteLine($"{item.Id,3} [{(item.Done ? 'x' : ' ')}] {item.Title}");
             return 0;
 
         case ["add", var title]:
-            using (var response = await http.PostAsJsonAsync("/tasks", new NewTodo(title), TodoJson.Default.NewTodo))
+            using (var response = await http.PostAsJsonAsync("/tasks", new NewTodo(title), CureJsonContext.Default.NewTodo))
             {
                 if (!response.IsSuccessStatusCode)
                 {
-                    var problem = await response.Content.ReadFromJsonAsync(TodoJson.Default.Problem);
+                    var problem = await response.Content.ReadFromJsonAsync(CureJsonContext.Default.Problem);
                     Console.Error.WriteLine($"error: {problem?.Error}");
                     return 1;
                 }
-                var created = await response.Content.ReadFromJsonAsync(TodoJson.Default.TodoItem);
+                var created = await response.Content.ReadFromJsonAsync(CureJsonContext.Default.TodoItem);
                 Console.WriteLine($"added {created?.Id}");
                 return 0;
             }
@@ -143,7 +134,7 @@ cure publish --target linux-x64 --output out
 ::: code-group
 
 ```text [Windows]
-Main executable:       5.25 MB (5,505,536 B)
+Main executable:       5.32 MB (5,574,144 B)
 ```
 
 ```text [Linux]
@@ -151,6 +142,8 @@ Main executable:       6.32 MB (6,626,752 B)
 ```
 
 :::
+
+Ukuran Linux direkam saat context JSON masih ditulis tangan; yang dibangkitkan menambah sedikit (di Windows 0,07 MB).
 
 Satu berkas, dan mesin yang menjalankannya tidak butuh .NET. `--output out` menaruhnya di folder `out`
 supaya jalurnya pendek.

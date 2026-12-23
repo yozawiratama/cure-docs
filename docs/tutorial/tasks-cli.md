@@ -36,20 +36,12 @@ public sealed record TodoItem(long Id, string Title, bool Done);
 public sealed record NewTodo(string Title);
 
 public sealed record Problem(string Error);
-
-// A console project has no CureApp, so the JSON context is written by hand: one line per type.
-[JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]
-[JsonSerializable(typeof(List<TodoItem>))]
-[JsonSerializable(typeof(TodoItem))]
-[JsonSerializable(typeof(NewTodo))]
-[JsonSerializable(typeof(Problem))]
-internal sealed partial class TodoJson : JsonSerializerContext;
 ```
 
-The records are the same three as in the API. The class at the bottom is new. In an API project Cure
-writes it for you; a console project has no `CureApp`, so you write it: one `[JsonSerializable]` line
-per type that crosses the wire. The compiler then generates the reading and writing code, and nothing
-is looked up at run time. That is what lets NativeAOT keep the program small.
+The records are the same three as in the API. Cure writes a `CureJsonContext` for them at build time, as it
+does in the API: the reading and writing code is generated, and nothing is looked up at run time. That is
+what lets NativeAOT keep the program small. In the program below, `CureJsonContext.Default.TodoItem` is how
+you name one record and `ListTodoItem` is a list of them.
 
 ## The program
 
@@ -71,21 +63,21 @@ try
     switch (args)
     {
         case ["list"]:
-            var items = await http.GetFromJsonAsync("/tasks", TodoJson.Default.ListTodoItem) ?? [];
+            var items = await http.GetFromJsonAsync("/tasks", CureJsonContext.Default.ListTodoItem) ?? [];
             foreach (var item in items)
                 Console.WriteLine($"{item.Id,3} [{(item.Done ? 'x' : ' ')}] {item.Title}");
             return 0;
 
         case ["add", var title]:
-            using (var response = await http.PostAsJsonAsync("/tasks", new NewTodo(title), TodoJson.Default.NewTodo))
+            using (var response = await http.PostAsJsonAsync("/tasks", new NewTodo(title), CureJsonContext.Default.NewTodo))
             {
                 if (!response.IsSuccessStatusCode)
                 {
-                    var problem = await response.Content.ReadFromJsonAsync(TodoJson.Default.Problem);
+                    var problem = await response.Content.ReadFromJsonAsync(CureJsonContext.Default.Problem);
                     Console.Error.WriteLine($"error: {problem?.Error}");
                     return 1;
                 }
-                var created = await response.Content.ReadFromJsonAsync(TodoJson.Default.TodoItem);
+                var created = await response.Content.ReadFromJsonAsync(CureJsonContext.Default.TodoItem);
                 Console.WriteLine($"added {created?.Id}");
                 return 0;
             }
@@ -142,7 +134,7 @@ cure publish --target linux-x64 --output out
 ::: code-group
 
 ```text [Windows]
-Main executable:       5.25 MB (5,505,536 B)
+Main executable:       5.32 MB (5,574,144 B)
 ```
 
 ```text [Linux]
@@ -150,6 +142,8 @@ Main executable:       6.32 MB (6,626,752 B)
 ```
 
 :::
+
+The Linux size was recorded with the JSON context written by hand; the generated one adds a little (on Windows 0.07 MB).
 
 One file, no .NET needed on the machine that runs it. `--output out` puts it in the `out` folder so
 the path stays short.

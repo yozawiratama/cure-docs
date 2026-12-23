@@ -56,13 +56,6 @@ public sealed record TodoItem(long Id, string Title, bool Done);
 public sealed record NewTodo(string Title);
 
 public sealed record Problem(string Error);
-
-[JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]
-[JsonSerializable(typeof(List<TodoItem>))]
-[JsonSerializable(typeof(TodoItem))]
-[JsonSerializable(typeof(NewTodo))]
-[JsonSerializable(typeof(Problem))]
-internal sealed partial class TodoJson : JsonSerializerContext;
 ```
 
 ## The window
@@ -108,7 +101,7 @@ internal sealed class MainWindow : Window
     {
         try
         {
-            var items = await _http.GetFromJsonAsync("/tasks", TodoJson.Default.ListTodoItem) ?? [];
+            var items = await _http.GetFromJsonAsync("/tasks", CureJsonContext.Default.ListTodoItem) ?? [];
             _list.ItemsSource = items.Select(item => $"{(item.Done ? "[x]" : "[ ]")} {item.Title}").ToList();
             _status.Text = $"{items.Count} task(s)";
         }
@@ -122,10 +115,10 @@ internal sealed class MainWindow : Window
     {
         try
         {
-            using var response = await _http.PostAsJsonAsync("/tasks", new NewTodo(_title.Text ?? ""), TodoJson.Default.NewTodo);
+            using var response = await _http.PostAsJsonAsync("/tasks", new NewTodo(_title.Text ?? ""), CureJsonContext.Default.NewTodo);
             if (!response.IsSuccessStatusCode)
             {
-                var problem = await response.Content.ReadFromJsonAsync(TodoJson.Default.Problem);
+                var problem = await response.Content.ReadFromJsonAsync(CureJsonContext.Default.Problem);
                 _status.Text = $"refused: {problem?.Error}";
                 return;
             }
@@ -206,7 +199,7 @@ cure publish --target linux-x64 --output out
 ::: code-group
 
 ```text [Windows]
-Main executable:       20.38 MB (21,368,832 B)
+Main executable:       20.45 MB (21,443,584 B)
 Native dependencies:   17.97 MB (18,839,080 B)
 ```
 
@@ -216,6 +209,8 @@ Native dependencies:   13.33 MB (13,978,336 B)
 ```
 
 :::
+
+The Linux size was recorded with the JSON context written by hand; the generated one adds a little (on Windows 0.07 MB).
 
 A window titled **Tasks** opens and shows the tasks from the API, with `3 task(s)` (or your own count)
 at the bottom. Type a title and press **Add**: the list grows. Press **Add** with the box empty: the

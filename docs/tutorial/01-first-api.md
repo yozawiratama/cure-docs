@@ -205,4 +205,4 @@ Go back to the first terminal and press `Ctrl+C` to stop.
   `--verbose` to see the exact SDK command.
 - Plain `dotnet` commands keep working on this project.
 
-Next: [Publish NativeAOT](/tutorial/03-publish).
+Next: [Creating a feature](/tutorial/generate), or go straight to [Publish NativeAOT](/tutorial/03-publish).
