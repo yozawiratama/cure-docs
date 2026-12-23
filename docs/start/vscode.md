@@ -10,16 +10,21 @@ not been run on Linux or macOS yet.
 
 ## Install
 
-Make sure `cure --version` works ([Install](/start/install)), then install the `.vsix` from the Cure
-source folder. `CureSrc` is the variable set on the install page.
+Make sure `cure --version` works ([Install](/start/install)), then build the
+extension from the Cure source and install it. This needs [Node.js](https://nodejs.org). `CureSrc` is the
+variable set on the install page.
 
 ::: code-group
 
 ```powershell [PowerShell]
+Push-Location "$CureSrc\editors\vscode"
+npx @vscode/vsce package
+Pop-Location
 code --install-extension "$CureSrc\editors\vscode\dotnet-cure-0.1.0.vsix"
 ```
 
 ```bash [bash]
+(cd "$CURE_SRC/editors/vscode" && npx @vscode/vsce package)
 code --install-extension "$CURE_SRC/editors/vscode/dotnet-cure-0.1.0.vsix"
 ```
 

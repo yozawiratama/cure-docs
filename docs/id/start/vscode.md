@@ -10,16 +10,21 @@ Windows, tetapi ia belum pernah dijalankan di Linux atau macOS.
 
 ## Pasang
 
-Pastikan `cure --version` sudah bekerja ([Pasang](/id/start/install)), lalu pasang `.vsix` dari folder
-kode sumber Cure. `CureSrc` adalah variabel yang disetel di halaman pasang.
+Pastikan `cure --version` sudah bekerja ([Pasang](/id/start/install)), lalu buat extension-nya
+dari kode sumber Cure dan pasang. Langkah ini perlu [Node.js](https://nodejs.org). `CureSrc` adalah
+variabel yang disetel di halaman pasang.
 
 ::: code-group
 
 ```powershell [PowerShell]
+Push-Location "$CureSrc\editors\vscode"
+npx @vscode/vsce package
+Pop-Location
 code --install-extension "$CureSrc\editors\vscode\dotnet-cure-0.1.0.vsix"
 ```
 
 ```bash [bash]
+(cd "$CURE_SRC/editors/vscode" && npx @vscode/vsce package)
 code --install-extension "$CURE_SRC/editors/vscode/dotnet-cure-0.1.0.vsix"
 ```
 

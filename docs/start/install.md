@@ -13,6 +13,7 @@ such as `Remove-Item` and `Get-ChildItem` do not. If your prompt starts with `PS
 ::: code-group
 
 ```text [Windows]
+Git                               the Cure source             check: git --version
 .NET SDK 10                       everything                  check: dotnet --version
 Visual Studio Build Tools with    NativeAOT for win-* targets check: cure doctor (later)
   "Desktop development with C++"
@@ -20,6 +21,7 @@ WSL (optional)                    testing linux-* publishes   check: wsl -l -v
 ```
 
 ```text [Linux]
+Git                               the Cure source             check: git --version
 .NET SDK 10                       everything                  check: dotnet --version
 clang and zlib1g-dev              NativeAOT for linux-* targets
 Docker (optional)                 a clean test environment    check: docker info
@@ -48,17 +50,19 @@ This happened while this page was recorded.
 
 ## 1. Build the local feed
 
-Point a variable at the folder that holds the Cure source (the folder with `Cure.slnx` in it). The rest
-of the site uses this variable.
+In the folder where you keep your projects, get the Cure source and point a variable at it. The rest of
+the site uses this variable.
 
 ::: code-group
 
 ```powershell [PowerShell]
-$CureSrc = "C:\path\to\dotnet-cure\src"
+git clone https://github.com/yozawiratama/dotnet-cure
+$CureSrc = "$PWD\dotnet-cure"
 ```
 
 ```bash [bash]
-export CURE_SRC="$HOME/path/to/dotnet-cure/src"
+git clone https://github.com/yozawiratama/dotnet-cure
+export CURE_SRC="$PWD/dotnet-cure"
 ```
 
 :::
@@ -66,7 +70,7 @@ export CURE_SRC="$HOME/path/to/dotnet-cure/src"
 ::: code-group
 
 ```powershell [PowerShell]
-pwsh "$CureSrc\eng\pack.ps1"
+powershell -ExecutionPolicy Bypass -File "$CureSrc\eng\pack.ps1"
 ```
 
 ```bash [bash]
@@ -84,7 +88,7 @@ Cure.Diagnostics.0.1.0.nupkg                 0.01 MB
 Cure.Hosting.0.1.0.nupkg                     0.01 MB
 Cure.Memory.0.1.0.nupkg                      0.00 MB
 dotnet-cure.0.1.0.nupkg                      5.43 MB
-Feed: C:\path\to\dotnet-cure\src\artifacts\feed
+Feed: C:\path\to\dotnet-cure\artifacts\feed
 ```
 
 ```text [Linux]
@@ -94,7 +98,7 @@ Cure.Diagnostics.0.1.0.nupkg     0.01 MB
 Cure.Hosting.0.1.0.nupkg     0.01 MB
 Cure.Memory.0.1.0.nupkg     0.00 MB
 dotnet-cure.0.1.0.nupkg     5.43 MB
-Feed: /home/dev/path/to/dotnet-cure/src/artifacts/feed
+Feed: /home/dev/path/to/dotnet-cure/artifacts/feed
 ```
 
 :::
@@ -106,11 +110,11 @@ The variable lives only in the current terminal. Set it again when you open a ne
 ::: code-group
 
 ```powershell [PowerShell]
-dotnet tool install --global dotnet-cure --add-source "$CureSrc\artifacts\feed"
+dotnet tool install --global dotnet-cure --source "$CureSrc\artifacts\feed"
 ```
 
 ```bash [bash]
-dotnet tool install --global dotnet-cure --add-source "$CURE_SRC/artifacts/feed"
+dotnet tool install --global dotnet-cure --source "$CURE_SRC/artifacts/feed"
 ```
 
 :::

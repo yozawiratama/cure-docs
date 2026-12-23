@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "description": "Documentation and tutorial for .NET Cure (experimental), English and Indonesian",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vitepress dev docs --port 5177",

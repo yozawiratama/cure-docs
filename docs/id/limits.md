@@ -1,8 +1,6 @@
 # Batas dan yang belum terbukti
 
-Halaman ini memisahkan yang sudah dibuktikan dari yang belum. Keadaan per 20 Desember 2026.
-
-Sumber kebenarannya `STATUS.md` di repo Cure. Kalau halaman ini dan STATUS berbeda, STATUS yang benar.
+Halaman ini memisahkan yang sudah dibuktikan dari yang belum. Keadaan per 23 Desember 2026.
 
 ## Sudah terbukti
 
@@ -204,7 +202,6 @@ Di Linux (WSL) hal yang sama terbukti untuk proyek api dan worker. Belum terbukt
 ## Menunggu keputusan
 
 - Nama produk dan namespace `Cure.*`.
-- Apakah repo diberi remote supaya CI berjalan.
 - Alamat publik situs ini, yang nanti ditautkan oleh diagnostik.
 
 ## Belum diperiksa pihak kedua

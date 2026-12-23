@@ -1,9 +1,6 @@
 # Limits and what is unproven
 
-This page separates what has been proven from what has not. State as of 20 December 2026.
-
-The source of truth is `STATUS.md` in the Cure repository. If this page and STATUS disagree, STATUS is
-right.
+This page separates what has been proven from what has not. State as of 23 December 2026.
 
 ## Proven
 
@@ -204,7 +201,6 @@ On Linux (WSL) the same was shown for api and worker projects. Not proven: proje
 ## Waiting for a decision
 
 - The product name and the `Cure.*` namespace.
-- Whether the repository gets a remote so CI can run.
 - The public address of this site, which the diagnostics will link to.
 
 ## Not checked by a second party
