@@ -240,5 +240,4 @@ not change them.
 
 ## Help links in the messages
 
-Diagnostic messages in 0.1 carry `https://example.invalid/...` links. Those are placeholders, not real
-addresses. This page is the reference for now.
+Diagnostic messages in 0.1 carry no link, because this site has no public address yet. This page is the reference for now.

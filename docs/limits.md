@@ -9,9 +9,10 @@ right.
 
 | What | Evidence |
 |---|---|
-| Build and tests on Windows and Linux | 0 warnings; 114 of 114 tests pass on both |
-| End-to-end CLI flow on Windows | 40 of 40 checks |
+| Build and tests on Windows and Linux | 0 warnings; 396 of 396 tests pass on both |
+| End-to-end CLI flow on Windows | 64 of 64 checks, plus 20 for `cure generate` and 57 for `cure upgrade` |
 | Publish flow on Linux (WSL) | 26 of 26 checks |
+| New projects, front end, `cure dev`, `cure generate` and `cure upgrade` on Linux (WSL) | 52 of 52 checks, with the tool installed from its package |
 | NativeAOT `linux-x64` in an environment without .NET | API 12.60 MB and worker 4.64 MB: `passed-clean` |
 | Explicit fallback in an environment without .NET | `passed-clean` |
 | `cure` installed as a tool, used outside the repository | every tutorial on this site was run that way, on Windows and on Linux |
@@ -42,10 +43,8 @@ a separate machine. A truly separate machine only exists through CI.
 
 ## Open findings
 
-- **The `NU1903` security warning.** NuGet reports a high-severity vulnerability in
-  `Microsoft.DotNet.ILCompiler` 10.0.3, which SDK 10.0.103 brings. It appears on every NativeAOT publish.
-  Closing it means updating the SDK.
-- **Diagnostic help links** are still `https://example.invalid/...`.
+- **Diagnostics carry no help link.** This site has no public address yet, so there is nothing to link to.
+  The explanations are in [Diagnostics](/reference/diagnostics).
 - **`cure diagnostics`** files `CA1050` under "correctness"; it should be style.
 - **A refused publish leaves the earlier valid output in the publish folder.** The old artifact is not
   overwritten, but it is not marked stale either. Whether that is the wanted behaviour is undecided.
@@ -144,7 +143,7 @@ Not proven:
 
 | What | State |
 |---|---|
-| **Linux, and `cure publish --cross`** | Not run. The Linux builder has no Node.js, and packages installed on Windows contain Windows binaries |
+| **`cure publish --cross`** | Not run with a front end. A build on Linux itself was run on 23 December 2026, in WSL |
 | **A machine without .NET** | The program ran on the build machine only |
 | **Angular, Vue, other frameworks** | Not tried. Only the Svelte and React templates were built |
 | **A publication behind a reverse proxy, or with more than one server process** | Not tried. Each process reaches only its own subscribers |
@@ -182,12 +181,11 @@ load shape are not a ranking.
 
 ## `cure generate` and registration
 
-Proven on Windows, in `api` (with a Svelte front end), `worker` and `console`: the generated feature builds
+Proven on Windows and on Linux (WSL), in `api` (with a Svelte front end), `worker` and `console`: the generated feature builds
 under the strict profile without warnings, passes the NativeAOT gate, and works in the native program.
 
 | Not proven, or missing | What that means |
 |---|---|
-| **Linux** | The generated projects were not built or run there |
 | **Services in a separate library project** | Not registered automatically; register them in `Program.cs` |
 | **Desktop** | `model` and `service` only; there is no window to generate |
 | **Registrations made by a package that scans** | Cannot be read; a missing dependency is then only a warning |
@@ -201,13 +199,13 @@ JSON code for a console or worker project adds 0.07 and 0.01 MB in the tutorials
 Proven on Windows with projects rebuilt from three older versions of Cure (api, worker, console, and an api
 with a Svelte front end): each still builds after the upgrade, and a feature from `cure generate` runs in it.
 
-Not proven: Linux, and projects whose `cure/` folder or project file was changed heavily by hand.
+On Linux (WSL) the same was shown for api and worker projects. Not proven: projects whose `cure/` folder or project file was changed heavily by hand.
 
 ## Waiting for a decision
 
 - The product name and the `Cure.*` namespace.
 - Whether the repository gets a remote so CI can run.
-- Whether the SDK is updated to close `NU1903`.
+- The public address of this site, which the diagnostics will link to.
 
 ## Not checked by a second party
 

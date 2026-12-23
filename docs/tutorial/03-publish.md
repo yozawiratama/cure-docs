@@ -114,9 +114,9 @@ Warnings:
 :::
 
 ::: warning The NU1903 warning
-Every NativeAOT publish with SDK 10.0.103 prints `warning NU1903` about
+With an older SDK such as 10.0.103, every NativeAOT publish prints `warning NU1903` about
 `Microsoft.DotNet.ILCompiler` 10.0.3. It is a NuGet security advisory for a package the SDK brings, not
-for your code. Closing it means updating the SDK. See [Limits](/limits).
+for your code. Update the .NET SDK: with 10.0.405 the warning is gone.
 :::
 
 ## Read the report

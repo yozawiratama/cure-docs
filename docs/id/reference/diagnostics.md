@@ -240,5 +240,4 @@ mengubahnya.
 
 ## Tautan bantuan di pesan
 
-Pesan diagnostik 0.1 memuat tautan `https://example.invalid/...`. Itu penanda tempat, bukan alamat
-sungguhan. Halaman inilah rujukannya untuk sekarang.
+Pesan diagnostik 0.1 tidak memuat tautan, karena situs ini belum punya alamat publik. Halaman inilah rujukannya untuk sekarang.

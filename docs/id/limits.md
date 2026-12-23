@@ -8,9 +8,10 @@ Sumber kebenarannya `STATUS.md` di repo Cure. Kalau halaman ini dan STATUS berbe
 
 | Apa | Bukti |
 |---|---|
-| Build dan tes di Windows dan Linux | 0 peringatan; 114 dari 114 tes lulus di keduanya |
-| Alur CLI ujung-ke-ujung di Windows | 40 dari 40 pemeriksaan |
+| Build dan tes di Windows dan Linux | 0 peringatan; 396 dari 396 tes lulus di keduanya |
+| Alur CLI ujung-ke-ujung di Windows | 64 dari 64 pemeriksaan, ditambah 20 untuk `cure generate` dan 57 untuk `cure upgrade` |
 | Alur publish di Linux (WSL) | 26 dari 26 pemeriksaan |
+| Proyek baru, front end, `cure dev`, `cure generate`, dan `cure upgrade` di Linux (WSL) | 52 dari 52 pemeriksaan, dengan tool yang dipasang dari paketnya |
 | NativeAOT `linux-x64` di lingkungan tanpa .NET | API 12,60 MB dan worker 4,64 MB: `passed-clean` |
 | Fallback eksplisit di lingkungan tanpa .NET | `passed-clean` |
 | `cure` terpasang sebagai tool, dipakai di luar repo | seluruh tutorial di situs ini dijalankan begitu, di Windows dan di Linux |
@@ -41,10 +42,8 @@ bukan mesin terpisah. Mesin yang sungguh terpisah baru ada lewat CI.
 
 ## Temuan terbuka
 
-- **Peringatan keamanan `NU1903`.** NuGet melaporkan kerentanan tingkat tinggi pada
-  `Microsoft.DotNet.ILCompiler` 10.0.3 yang dibawa SDK 10.0.103. Muncul di setiap publish NativeAOT.
-  Menutupnya berarti memperbarui SDK.
-- **Tautan bantuan diagnostik** masih `https://example.invalid/...`.
+- **Diagnostik tidak membawa tautan bantuan.** Situs ini belum punya alamat publik, jadi belum ada yang bisa
+  ditautkan. Penjelasannya ada di [Diagnostik](/id/reference/diagnostics).
 - **`cure diagnostics`** menggolongkan `CA1050` sebagai "correctness"; seharusnya gaya.
 - **Publish yang ditolak membiarkan hasil sah sebelumnya di folder publish.** Artefak lama tidak
   ditimpa, tetapi juga tidak ditandai basi. Belum diputuskan apakah ini perilaku yang diinginkan.
@@ -142,7 +141,7 @@ Belum terbukti:
 
 | Apa | Keadaan |
 |---|---|
-| **Linux, dan `cure publish --cross`** | Belum dijalankan. Pembangun Linux tidak punya Node.js, dan paket yang dipasang di Windows berisi biner Windows |
+| **`cure publish --cross`** | Belum dijalankan dengan front end. Build di Linux sendiri sudah dijalankan pada 23 Desember 2026, di WSL |
 | **Mesin tanpa .NET** | Program hanya dijalankan di mesin pembangun |
 | **Angular, Vue, framework lain** | Belum dicoba. Hanya templat Svelte dan React yang dibangun |
 | **Publikasi di balik reverse proxy, atau dengan lebih dari satu proses server** | Belum dicoba. Tiap proses hanya menjangkau pelanggannya sendiri |
@@ -181,12 +180,11 @@ Node.js. Satu mesin dan satu bentuk beban bukan peringkat.
 
 ## `cure generate` dan pendaftaran
 
-Terbukti di Windows, pada `api` (dengan front end Svelte), `worker`, dan `console`: fitur yang dibuat
+Terbukti di Windows dan di Linux (WSL), pada `api` (dengan front end Svelte), `worker`, dan `console`: fitur yang dibuat
 terbangun di profil strict tanpa peringatan, lolos gerbang NativeAOT, dan bekerja di program native.
 
 | Belum terbukti, atau belum ada | Artinya |
 |---|---|
-| **Linux** | Proyek hasilnya belum dibangun atau dijalankan di sana |
 | **Service di proyek library terpisah** | Tidak terdaftar otomatis; daftarkan di `Program.cs` |
 | **Desktop** | Hanya `model` dan `service`; belum ada jendela yang bisa dibuat |
 | **Pendaftaran oleh paket yang memindai** | Tidak bisa dibaca; yang kurang hanya menjadi peringatan |
@@ -201,13 +199,13 @@ Terbukti di Windows dengan proyek yang disusun ulang dari tiga versi Cure lama (
 dengan front end Svelte): semuanya tetap terbangun sesudah upgrade, dan fitur dari `cure generate` berjalan di
 sana.
 
-Belum terbukti: Linux, dan proyek yang folder `cure/` atau berkas proyeknya banyak diubah dengan tangan.
+Di Linux (WSL) hal yang sama terbukti untuk proyek api dan worker. Belum terbukti: proyek yang folder `cure/` atau berkas proyeknya banyak diubah dengan tangan.
 
 ## Menunggu keputusan
 
 - Nama produk dan namespace `Cure.*`.
 - Apakah repo diberi remote supaya CI berjalan.
-- Apakah SDK diperbarui untuk menutup `NU1903`.
+- Alamat publik situs ini, yang nanti ditautkan oleh diagnostik.
 
 ## Belum diperiksa pihak kedua
 
