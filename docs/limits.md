@@ -196,6 +196,13 @@ under the strict profile without warnings, passes the NativeAOT gate, and works 
 Cost: about 0.15 s on a build without changes and about 1.1 s after an edit (three runs, small project).
 JSON code for a console or worker project adds 0.07 and 0.01 MB in the tutorials.
 
+## `cure upgrade`
+
+Proven on Windows with projects rebuilt from three older versions of Cure (api, worker, console, and an api
+with a Svelte front end): each still builds after the upgrade, and a feature from `cure generate` runs in it.
+
+Not proven: Linux, and projects whose `cure/` folder or project file was changed heavily by hand.
+
 ## Waiting for a decision
 
 - The product name and the `Cure.*` namespace.

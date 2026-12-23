@@ -225,6 +225,7 @@ dibuat. Pendaftaran yang ditulis tangan ikut dibaca.
 | `CWI0004` | dua class bertanda untuk tipe yang sama dan ada yang butuh tepat satu | sisakan satu tanda, atau minta `IEnumerable<T>` |
 | `CWI0005` | tandanya tidak bisa bekerja: abstract, generic, private, tanpa method `Map`, interface salah | perbaiki yang disebut pesannya |
 | `CWI0006` | (peringatan) ada yang tampak kurang, tetapi satu pendaftaran tidak bisa dibaca, jadi Cure tidak tahu | periksa dengan menjalankan program |
+| `CWI0007` | ada yang bertanda, tetapi tidak ada yang memanggil `CureApp.Build`, jadi tandanya tidak berpengaruh | mulai program dengan `CureApp.Build(args)`, atau hapus tandanya dan daftarkan dengan tangan |
 | `CWI9001` | `cure` tidak ditemukan oleh `dotnet build` | pakai `cure build`, atau pasang `cure` di PATH |
 | `CWI9002` | pemeriksaan gagal; lihat `CWI` di atasnya | perbaiki temuan di atasnya |
 

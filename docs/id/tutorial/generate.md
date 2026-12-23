@@ -173,8 +173,7 @@ fungsinya langsung ada di `web/src/cure.gen.ts` setelah build.
 - Tambahkan `--dry-run` untuk melihat dulu tanpa menulis.
 - Berkas yang sudah ada tidak pernah ditimpa.
 - Semua berkas memakai satu namespace, yaitu namespace proyek. Jadi satu nama tipe dipakai sekali.
-- Proyek yang dibuat sebelum versi ini perlu folder `cure/` yang baru: buat proyek baru dengan
-  `cure new`, lalu salin folder `cure/`-nya.
+- Proyek yang dibuat sebelum versi ini perlu [`cure upgrade`](/id/reference/cli#cure-upgrade) dulu.
 
 Aturan lengkap pemeriksaannya ada di [Diagnostik](/id/reference/diagnostics#pendaftaran-service-cwi).
 Yang belum terbukti ada di [Batas](/id/limits#cure-generate-dan-pendaftaran).

@@ -225,6 +225,7 @@ created. Registrations written by hand are read too.
 | `CWI0004` | two classes are marked for the same type and somebody needs exactly one | keep one mark, or ask for `IEnumerable<T>` |
 | `CWI0005` | the mark cannot work: abstract, generic, private, no `Map` method, wrong interface | fix what the message names |
 | `CWI0006` | (warning) a dependency looks missing, but a registration cannot be read, so Cure does not know | check it by running the program |
+| `CWI0007` | something is marked, but nothing calls `CureApp.Build`, so no mark has any effect | start the program with `CureApp.Build(args)`, or remove the marks and register by hand |
 | `CWI9001` | `cure` was not found by `dotnet build` | use `cure build`, or put `cure` on PATH |
 | `CWI9002` | the check failed; see the `CWI` above it | fix the finding above it |
 

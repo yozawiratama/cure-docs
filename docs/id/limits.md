@@ -195,6 +195,14 @@ terbangun di profil strict tanpa peringatan, lolos gerbang NativeAOT, dan bekerj
 Biaya: sekitar 0,15 detik pada build tanpa perubahan dan sekitar 1,1 detik setelah menyunting (tiga kali
 jalan, proyek kecil). Kode JSON untuk proyek console dan worker menambah 0,07 dan 0,01 MB di tutorial.
 
+## `cure upgrade`
+
+Terbukti di Windows dengan proyek yang disusun ulang dari tiga versi Cure lama (api, worker, console, dan api
+dengan front end Svelte): semuanya tetap terbangun sesudah upgrade, dan fitur dari `cure generate` berjalan di
+sana.
+
+Belum terbukti: Linux, dan proyek yang folder `cure/` atau berkas proyeknya banyak diubah dengan tangan.
+
 ## Menunggu keputusan
 
 - Nama produk dan namespace `Cure.*`.

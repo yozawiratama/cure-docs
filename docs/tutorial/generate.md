@@ -172,8 +172,7 @@ In a project with a [front end](/tutorial/full-stack), the address of a new endp
 - Add `--dry-run` to look first without writing.
 - An existing file is never overwritten.
 - All files use one namespace, the project's own. So a type name is used once.
-- A project created before this version needs the new `cure/` folder: create a new project with
-  `cure new` and copy its `cure/` folder.
+- A project created before this version needs [`cure upgrade`](/reference/cli#cure-upgrade) first.
 
 The full rules of the check are in [Diagnostics](/reference/diagnostics#service-registration-cwi).
 What is not proven is in [Limits](/limits#cure-generate-and-registration).

@@ -8,6 +8,7 @@ cure <command> [options]
 |---|---|
 | `cure new [api\|worker\|console] [nama]` | Buat proyek baru yang langsung bisa dibangun. Di terminal, jenis atau nama yang tidak kamu berikan akan ditanyakan. `--no-autoimport` membuatnya dengan AutoImport mati. `--web svelte` atau `--web react` menambah [front end](/id/reference/web) pada api |
 | `cure generate <jenis> <nama>` | Buat berkas sebuah fitur di tempatnya: `model`, `service`, `endpoint`, `worker`, `command`, atau `feature` untuk semua yang cocok. Singkat: `cure g`. Tidak pernah mengubah berkas yang sudah ada. Lihat [Membuat fitur](/id/tutorial/generate). `--dry-run` tidak menulis apa pun |
+| `cure upgrade` | Beri proyek lama folder `cure/` versi ini; yang lama disimpan. Lihat [`cure upgrade`](#cure-upgrade) |
 | `cure add [nama\|id-paket][@versi]` | Tambah paket NuGet. Nama pendek (`Sqlite`) diambil dari daftar yang terbawa bersama `cure` versi ini dan dicetak bersama id paketnya; nama bertitik dipakai apa adanya; nama pendek yang tidak ada di daftar ditolak, tidak dikirim ke NuGet. `--id` memakai nama persis sebagai id paket. Di terminal, `cure add` tanpa nama menampilkan nama pendek untuk dipilih |
 | `cure list` | Tampilkan paket di proyek ini, dibaca dari berkas proyek. `--all` menampilkan semua nama pendek yang dikenal `cure` versi ini, bertanda `[x]` bila proyek sudah punya paketnya |
 | `cure dev` | Jalankan aplikasi (`dotnet run`). Tombolnya ada di [`cure dev`](#cure-dev) |
@@ -152,6 +153,43 @@ variabel .NET dihapus.
 Aplikasimu harus menangani `--smoke`: nyalakan, buktikan siap, cetak sesuatu, keluar 0. Templat sudah
 menyediakannya: di proyek API `CureApp.Build` yang menanganinya (memanggil `/health/live` dan keluar 1
 bila gagal). Di proyek worker ia lulus begitu semua hosted service menyala.
+
+## `cure upgrade`
+
+Setiap proyek membawa salinan berkas Cure di `cure/`. Setelah memasang `cure` yang lebih baru, perintah ini
+memperbarui folder itu:
+
+```powershell
+cure upgrade
+```
+
+Dengan `CURE_LANG=id`:
+
+```text
+diganti   cure/Cure.App.targets
+diganti   cure/CureApp.cs
+ditambah  cure/CureWire.cs
+...
+Proyek ini tidak punya catatan isi yang ditulis Cure, jadi suntinganmu di cure/ tidak bisa dikenali. Cadangannya menyimpannya.
+Folder lamanya ada di artifacts/cure-backup-20261223-114420. Untuk kembali, taruh folder itu di tempat cure/.
+Selesai. Sekarang jalankan 'cure build': pemeriksaan baru bisa menemukan yang dulu terlewat.
+```
+
+- **Kodemu tetap.** `Program.cs`, `cure.json`, `web/`, dan berkasmu sendiri tidak pernah diubah.
+- **Folder lama disimpan** di `artifacts/cure-backup-<waktu>/`. Hapus bila sudah tidak diperlukan.
+- **Berkas proyek** hanya ditambah baris impor yang belum ada. Barisnya ditampilkan dulu, lalu ditambahkan
+  setelah kamu menjawab `y`. Tanpa terminal, `--yes` yang menambahkannya; kalau tidak, berkasnya dibiarkan dan
+  kamu diberi tahu.
+- **Suntinganmu di `cure/`** dikenali dan disebut namanya mulai versi ini, karena `cure/cure.lock.json` mencatat
+  isi yang ditulis Cure. Di proyek tanpa berkas itu, suntingan tidak bisa dikenali, hanya dicadangkan.
+- `--dry-run` menampilkan yang akan berubah tanpa menulis. Dijalankan lagi di proyek yang sudah terbaru, tidak
+  ada yang ditulis.
+- Folder yang ditulis `cure` lebih baru, atau `cure/` yang berupa tautan ke tempat lain, ditolak.
+
+Program yang membangun host-nya sendiri, tanpa `CureApp.Build(args)`, tetap bekerja. Tanda `[Service]`,
+`[Worker]`, dan `[Endpoints]` butuh `CureApp.Build`, dan perintah ini mengatakannya.
+
+`cure upgrade` tidak memperbarui paket NuGet atau npm, atau alat `cure` itu sendiri.
 
 ## Kode keluar
 
