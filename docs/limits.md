@@ -23,7 +23,7 @@ This page separates what has been proven from what has not. State as of 23 Decem
 | **macOS** | Not supported in 0.1: no `osx-*` targets. Nothing has been run on macOS |
 | **Full `linux-arm64`** | NativeAOT builds. Only the worker with `--invariant-globalization` ran in an emulator. The API has never run on arm64 |
 | **Other Linux distributions, musl** | Only Ubuntu 24.04 (glibc 2.39) in WSL was used |
-| **CI** | The workflow file is written and has never run. The repository has no remote |
+| **CI** | The workflow file is written and has not run yet |
 | **`win-x64` on a machine without .NET** | Only `passed-unclean` |
 | **The Docker path of `cure smoke`** | Docker was not available on the test machine |
 | **Container image** | The Dockerfile is generated; the image has never been built |

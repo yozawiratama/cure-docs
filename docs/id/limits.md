@@ -23,7 +23,7 @@ Halaman ini memisahkan yang sudah dibuktikan dari yang belum. Keadaan per 23 Des
 | **macOS** | Belum didukung di 0.1: tidak ada target `osx-*`. Belum ada yang dijalankan di macOS |
 | **`linux-arm64` penuh** | NativeAOT terbangun. Hanya worker dengan `--invariant-globalization` yang jalan di emulator. API belum pernah jalan di arm64 |
 | **Distro Linux lain, musl** | Yang dipakai hanya Ubuntu 24.04 (glibc 2.39) di WSL |
-| **CI** | Berkas alur kerja tertulis, belum pernah dijalankan. Repo belum punya remote |
+| **CI** | Berkas alur kerja sudah ditulis, belum pernah berjalan |
 | **`win-x64` di mesin tanpa .NET** | Hanya `passed-unclean` |
 | **Jalur Docker pada `cure smoke`** | Docker tidak tersedia di mesin uji |
 | **Image container** | Dockerfile dihasilkan; image belum pernah dibangun |
