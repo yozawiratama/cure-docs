@@ -6,7 +6,7 @@ cure <command> [options]
 
 | Command | What it does |
 |---|---|
-| `cure new [api\|worker\|console] [name]` | Create a new project that builds straight away. At a terminal, a kind or name you leave out is asked for. `--no-autoimport` creates it with AutoImport off |
+| `cure new [api\|worker\|console] [name]` | Create a new project that builds straight away. At a terminal, a kind or name you leave out is asked for. `--no-autoimport` creates it with AutoImport off. `--web svelte` or `--web react` adds a [front end](/reference/web) to an api |
 | `cure add [name\|package-id][@version]` | Add a NuGet package. A short name (`Sqlite`) comes from the list that ships with this `cure` version and is printed with its package id; a name with a dot is used as written; a short name not on the list is refused, not sent to NuGet. `--id` takes a name as an exact package id. At a terminal, `cure add` without a name shows the short names to pick from |
 | `cure list` | Show the packages in this project, read from the project file. `--all` shows every short name this `cure` version knows, marked `[x]` when the project already has the package |
 | `cure dev` | Run the application (`dotnet run`). See [`cure dev`](#cure-dev) for the keys |
@@ -19,8 +19,8 @@ cure <command> [options]
 | `cure benchmark` | Run the benchmark project |
 | `cure help [command]` | The list of commands, or the help of one command. The same as `--help` |
 
-Two more commands exist for the build to call, not for you: `cure autoimport resolve` and
-`cure json resolve`. They are left out of `cure help`; each still answers `--help`.
+Three more commands exist for the build to call, not for you: `cure autoimport resolve`,
+`cure json resolve`, and `cure api resolve`. They are left out of `cure help`; each still answers `--help`.
 
 A command that does not exist is never guessed. When it is close to a real one, or is the word another
 tool uses, the message names the real one: `cure biuld` and `cure run` point at `cure build` and
@@ -60,6 +60,11 @@ three keys while it runs:
 When the application stops with an error, for example a compile error, `cure dev` stays: fix the code
 and press `r`, or press `q` to leave with the application's exit code. Nothing restarts by itself when a
 file changes.
+
+When the project has a [front end](/reference/web) in `web/`, `cure dev` also runs its dev server
+(`npm run dev`), after installing the packages on the first run. Its lines are marked `[web]`, its
+address is shown as the one to open, and `o` opens that address. `r` restarts both and `q` stops both.
+Without Node.js the application still runs and the message says that only the front end is missing.
 
 `--plain` runs without the keys. That is also what happens without a terminal and for worker and
 console projects, which may read the keyboard themselves.

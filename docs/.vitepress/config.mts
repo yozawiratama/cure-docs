@@ -7,7 +7,7 @@ type Labels = {
   whatIs: string; install: string; vscode: string
   t: [string, string, string, string, string, string, string]
   basics: string; build: string; adds: string; platforms: string
-  tasksApi: string; tasksCli: string; webPage: string; tasksWorker: string; desktop: string; soon: string
+  tasksApi: string; tasksCli: string; webPage: string; fullStack: string; webRef: string; tasksWorker: string; desktop: string; soon: string
   cli: string; diagnostics: string; manifest: string
 }
 
@@ -39,6 +39,7 @@ function sidebar(p: string, l: Labels): DefaultTheme.SidebarItem[] {
         t('tasks-api', l.tasksApi),
         t('tasks-cli', l.tasksCli),
         t('web-page', l.webPage),
+        t('full-stack', `${l.fullStack} (${l.soon})`),
         t('tasks-worker', l.tasksWorker),
         t('desktop', `${l.desktop} (${l.soon})`),
       ],
@@ -50,6 +51,7 @@ function sidebar(p: string, l: Labels): DefaultTheme.SidebarItem[] {
         { text: l.cli, link: `${p}/reference/cli` },
         { text: l.diagnostics, link: `${p}/reference/diagnostics` },
         { text: l.manifest, link: `${p}/reference/manifest` },
+        { text: l.webRef, link: `${p}/reference/web` },
       ],
     },
     { text: l.limitsLong, link: `${p}/limits` },
@@ -63,7 +65,7 @@ const en: Labels = {
   t: ['First API', 'Analyzers catch mistakes', 'Publish NativeAOT', 'Clean-machine test', 'When NativeAOT refuses', 'AutoImport', 'Worker with TaskScope'],
   basics: 'Tutorial · Basics', build: 'Tutorial · Build an application', adds: 'Tutorial · What Cure adds to .NET',
   platforms: 'What you can build', tasksApi: 'A larger API', tasksCli: 'A command-line tool',
-  webPage: 'A web page', tasksWorker: 'A background service', desktop: 'A desktop window', soon: 'experimental',
+  webPage: 'A web page', fullStack: 'A front end: Svelte or React', webRef: 'Front end and live data', tasksWorker: 'A background service', desktop: 'A desktop window', soon: 'experimental',
   cli: 'CLI commands', diagnostics: 'Diagnostics', manifest: 'Publish manifest',
 }
 
@@ -74,7 +76,7 @@ const id: Labels = {
   t: ['API pertama', 'Analyzer menangkap kesalahan', 'Publish NativeAOT', 'Uji mesin bersih', 'Saat NativeAOT menolak', 'AutoImport', 'Worker dengan TaskScope'],
   basics: 'Tutorial · Dasar', build: 'Tutorial · Membangun aplikasi', adds: 'Tutorial · Yang ditambahkan Cure pada .NET',
   platforms: 'Apa yang bisa dibangun', tasksApi: 'API yang lebih besar', tasksCli: 'Alat baris perintah',
-  webPage: 'Halaman web', tasksWorker: 'Layanan latar', desktop: 'Jendela desktop', soon: 'eksperimental',
+  webPage: 'Halaman web', fullStack: 'Front end: Svelte atau React', webRef: 'Front end dan data langsung', tasksWorker: 'Layanan latar', desktop: 'Jendela desktop', soon: 'eksperimental',
   cli: 'Perintah CLI', diagnostics: 'Diagnostik', manifest: 'Manifest publish',
 }
 

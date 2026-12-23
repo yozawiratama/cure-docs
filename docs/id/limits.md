@@ -123,6 +123,62 @@ per detik. Tidak terlihat penurunan; sebaran antar-pengukuran jauh lebih besar d
 kenaikan juga tidak diklaim. Waktu start dan memory saat diam tidak berubah (632 → 626 ms, 24,9 MB).
 Belum diukur: Tokio milik Rust, dan beban lain di Linux.
 
+## Front end dan data langsung
+
+Ditambahkan 23 Desember 2026. Satu mesin: Windows 11 x64, Node.js 24.14, npm 11.9.
+
+Sudah terbukti:
+
+| Apa | Bukti |
+|---|---|
+| Front end Svelte, klien bertipe, dan publikasi di dalam satu program NativeAOT `win-x64` | 13,60 MB; 15 probe terhadap biner yang berjalan: halaman, aset ber-hash, rute sisi klien, API, WebSocket ke dua pelanggan |
+| Biner menolak yang harus ditolak | halaman dari origin lain tidak bisa berlangganan; `/..%2f..%2fappsettings.json` dijawab 404; yang tidak ada di bawah `/api` dijawab 404, bukan halaman |
+| Record C# yang berubah menggagalkan build front end | `CWB9003` pada uji ujung-ke-ujung |
+| Tanpa npm, build Release berhenti | `CWB9001` pada uji ujung-ke-ujung |
+| Templat React terbangun dan lolos pemeriksaan tipenya | uji ujung-ke-ujung |
+| Proyek tanpa `web/` tidak terpengaruh | biner API biasa 13.178.880 byte sebelum dan sesudah, sama persis |
+
+Belum terbukti:
+
+| Apa | Keadaan |
+|---|---|
+| **Linux, dan `cure publish --cross`** | Belum dijalankan. Pembangun Linux tidak punya Node.js, dan paket yang dipasang di Windows berisi biner Windows |
+| **Mesin tanpa .NET** | Program hanya dijalankan di mesin pembangun |
+| **Angular, Vue, framework lain** | Belum dicoba. Hanya templat Svelte dan React yang dibangun |
+| **Publikasi di balik reverse proxy, atau dengan lebih dari satu proses server** | Belum dicoba. Tiap proses hanya menjangkau pelanggannya sendiri |
+| **Menyambung lagi setelah server mulai ulang, di browser sungguhan** | Kode kliennya melakukannya; belum diuji oleh tes |
+| **Masuk (sign-in) untuk publikasi** | `Endpoint.RequireAuthorization()` terkompilasi; belum dicoba dengan skema sungguhan |
+| **`web/node_modules` dan rantai pasok** | `npm install` membawa 44 paket untuk Svelte. Itu alat build dan tidak ada di dalam program, tetapi berjalan di mesin pembangun. Belum diaudit |
+
+Biaya yang terukur:
+
+| Apa | Angka |
+|---|---|
+| Ukuran program dengan front end dan publikasi | 12,57 MB → 13,60 MB (+1,03 MB; halamannya sendiri 46 KB) |
+| Build tanpa perubahan | 7,3 dtk → 8,2 dtk untuk solusi templat (terbaik dari tiga: 7,3 dan 7,9) |
+| Build setelah satu suntingan | 13,6 dtk → 16,5 dtk, masing-masing satu kali; mesinnya sedang sibuk, jadi anggap kasar |
+
+### Angka realtime
+
+1000 pelanggan di satu mesin, lalu 200 pesan dikirim ke semuanya: 200.000 pengiriman. Median dari 3
+kali jalan, masing-masing pada server yang baru. Klien Node.js yang sama menggerakkan ketiga server.
+Server .NET berjalan dengan JIT, bukan NativeAOT. Skripnya ada di repositori Cure di
+`benchmarks/realtime`.
+
+| Server | Pengiriman/detik | Waktu untuk semua | Memory, diam | Memory, sesudah |
+|---|---|---|---|---|
+| **Publikasi Cure** (WebSocket biasa) | 410.737 | 487 ms | 83 MB | 107 MB |
+| ASP.NET Core SignalR | 276.532 | 723 ms | 89 MB | 144 MB |
+| Node.js dengan `ws` | 24.053 | 8.315 ms | 125 MB | 129 MB |
+
+Hasil server Cure berkisar dari 372.275 sampai 472.271 per detik.
+
+Yang bisa dikatakan: pada beban ini publikasi Cure mengirim sekitar 1,5× lebih cepat dari SignalR dan
+menahan memory lebih sedikit sesudahnya. Yang tidak bisa dikatakan: bahwa keduanya lebih cepat dari
+Node.js secara umum. Server Node.js di sini adalah loop paling sederhana atas klien `ws`, dan hasilnya
+jauh di bawah yang dikenal dari `ws`; itu menunjuk ke skrip ini atau ke loopback Windows, bukan ke
+Node.js. Satu mesin dan satu bentuk beban bukan peringkat.
+
 ## Menunggu keputusan
 
 - Nama produk dan namespace `Cure.*`.

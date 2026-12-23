@@ -125,6 +125,61 @@ per second. No drop was seen; the spread between runs is far larger than the dif
 claimed either. Start time and idle memory did not change (632 → 626 ms, 24.9 MB). Not measured: Rust's
 Tokio, and the other workloads on Linux.
 
+## Front end and live data
+
+Added on 23 December 2026. One machine: Windows 11 x64, Node.js 24.14, npm 11.9.
+
+Proven:
+
+| What | Evidence |
+|---|---|
+| A Svelte front end, the typed client, and a publication inside one NativeAOT `win-x64` program | 13.60 MB; 15 probes against the running binary: page, hashed asset, client-side route, API, WebSocket to two subscribers |
+| The binary refuses what it should | a page on another origin cannot subscribe; `/..%2f..%2fappsettings.json` is 404; a miss under `/api` is 404, not the page |
+| A changed C# record fails the front-end build | `CWB9003` in the end-to-end run |
+| Without npm the Release build stops | `CWB9001` in the end-to-end run |
+| The React template builds and passes its type check | end-to-end run |
+| A project without `web/` is not affected | the plain API binary is 13,178,880 bytes before and after, to the byte |
+
+Not proven:
+
+| What | State |
+|---|---|
+| **Linux, and `cure publish --cross`** | Not run. The Linux builder has no Node.js, and packages installed on Windows contain Windows binaries |
+| **A machine without .NET** | The program ran on the build machine only |
+| **Angular, Vue, other frameworks** | Not tried. Only the Svelte and React templates were built |
+| **A publication behind a reverse proxy, or with more than one server process** | Not tried. Each process reaches only its own subscribers |
+| **Reconnecting after the server restarts, in a real browser** | The client code does it; it was not exercised by a test |
+| **Sign-in for a publication** | `Endpoint.RequireAuthorization()` compiles; it was not tried with a real scheme |
+| **`web/node_modules` and supply chain** | `npm install` brings 44 packages for Svelte. They are build tools and are not in the program, but they run on the build machine. Not audited |
+
+Costs that were measured:
+
+| What | Number |
+|---|---|
+| Program size with a front end and a publication | 12.57 MB → 13.60 MB (+1.03 MB; the page itself is 46 KB) |
+| Build with nothing changed | 7.3 s → 8.2 s for the template solution (best of three is 7.3 and 7.9) |
+| Build after an edit | 13.6 s → 16.5 s, one run each; the machine was busy, so treat it as rough |
+
+### Realtime numbers
+
+1000 subscribers on one machine, then 200 messages sent to all of them: 200,000 deliveries. Median of 3
+runs, each on a fresh server. The same Node.js client drives all three servers. The .NET servers ran
+with the JIT, not NativeAOT. The script is in the Cure repository under `benchmarks/realtime`.
+
+| Server | Deliveries/second | Time for all | Memory, idle | Memory, after |
+|---|---|---|---|---|
+| **Cure publication** (plain WebSocket) | 410,737 | 487 ms | 83 MB | 107 MB |
+| ASP.NET Core SignalR | 276,532 | 723 ms | 89 MB | 144 MB |
+| Node.js with `ws` | 24,053 | 8,315 ms | 125 MB | 129 MB |
+
+Runs of the Cure server ranged from 372,275 to 472,271 per second.
+
+What can be said: on this load a Cure publication delivered about 1.5× as fast as SignalR and held less
+memory afterwards. What cannot be said: that either is faster than Node.js in general. The Node.js
+server here is the simplest loop over the `ws` clients, and its result is far below what `ws` is known
+for, which points at this script or at Windows loopback rather than at Node.js. One machine and one
+load shape are not a ranking.
+
 ## Waiting for a decision
 
 - The product name and the `Cure.*` namespace.

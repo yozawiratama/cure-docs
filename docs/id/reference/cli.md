@@ -6,7 +6,7 @@ cure <command> [options]
 
 | Perintah | Kerjanya |
 |---|---|
-| `cure new [api\|worker\|console] [nama]` | Buat proyek baru yang langsung bisa dibangun. Di terminal, jenis atau nama yang tidak kamu berikan akan ditanyakan. `--no-autoimport` membuatnya dengan AutoImport mati |
+| `cure new [api\|worker\|console] [nama]` | Buat proyek baru yang langsung bisa dibangun. Di terminal, jenis atau nama yang tidak kamu berikan akan ditanyakan. `--no-autoimport` membuatnya dengan AutoImport mati. `--web svelte` atau `--web react` menambah [front end](/id/reference/web) pada api |
 | `cure add [nama\|id-paket][@versi]` | Tambah paket NuGet. Nama pendek (`Sqlite`) diambil dari daftar yang terbawa bersama `cure` versi ini dan dicetak bersama id paketnya; nama bertitik dipakai apa adanya; nama pendek yang tidak ada di daftar ditolak, tidak dikirim ke NuGet. `--id` memakai nama persis sebagai id paket. Di terminal, `cure add` tanpa nama menampilkan nama pendek untuk dipilih |
 | `cure list` | Tampilkan paket di proyek ini, dibaca dari berkas proyek. `--all` menampilkan semua nama pendek yang dikenal `cure` versi ini, bertanda `[x]` bila proyek sudah punya paketnya |
 | `cure dev` | Jalankan aplikasi (`dotnet run`). Tombolnya ada di [`cure dev`](#cure-dev) |
@@ -19,8 +19,9 @@ cure <command> [options]
 | `cure benchmark` | Jalankan proyek benchmark |
 | `cure help [perintah]` | Daftar perintah, atau bantuan satu perintah. Sama dengan `--help` |
 
-Ada dua perintah lagi yang dipanggil oleh build, bukan oleh kamu: `cure autoimport resolve` dan
-`cure json resolve`. Keduanya tidak ditampilkan di `cure help`; masing-masing tetap menjawab `--help`.
+Ada tiga perintah lagi yang dipanggil oleh build, bukan oleh kamu: `cure autoimport resolve`,
+`cure json resolve`, dan `cure api resolve`. Ketiganya tidak ditampilkan di `cure help`; masing-masing
+tetap menjawab `--help`.
 
 Perintah yang tidak ada tidak pernah ditebak. Kalau mirip dengan perintah yang ada, atau itu kata yang
 dipakai alat lain, pesannya menyebut perintah yang benar: `cure biuld` dan `cure run` menunjuk ke
@@ -61,6 +62,12 @@ tombol selama aplikasi berjalan:
 Bila aplikasi berhenti karena error, misalnya error kompilasi, `cure dev` tetap menunggu: perbaiki
 kodenya lalu tekan `r`, atau tekan `q` untuk keluar dengan kode keluar aplikasi. Tidak ada yang mulai
 ulang sendiri saat berkas berubah.
+
+Bila proyek punya [front end](/id/reference/web) di `web/`, `cure dev` juga menjalankan server dev-nya
+(`npm run dev`), setelah memasang paket pada jalan pertama. Barisnya ditandai `[web]`, alamatnya
+ditampilkan sebagai yang harus dibuka, dan `o` membuka alamat itu. `r` memulai ulang keduanya dan `q`
+menghentikan keduanya. Tanpa Node.js aplikasi tetap berjalan dan pesannya menyebut bahwa hanya front
+end yang belum ada.
 
 `--plain` menjalankan tanpa tombol. Itu juga yang terjadi tanpa terminal dan untuk proyek worker dan
 console, yang mungkin membaca keyboard sendiri.
