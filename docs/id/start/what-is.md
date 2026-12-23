@@ -59,4 +59,5 @@ Rinciannya di [Batas dan yang belum terbukti](/id/limits).
 
 `dotnet build`, `dotnet test`, dan `dotnet publish` tetap bekerja. Yang ditambahkan Cure ada di folder
 `cure/` dalam proyek (berkas props, konfigurasi analyzer, dan DLL analyzer) dan satu berkas `cure.json`.
-Menghapus keduanya mengembalikan proyek ke .NET polos.
+Untuk meninggalkan Cure, ganti dulu yang dipakai kodemu dari folder itu (`CureApp`, `[Service]`, `[Endpoints]`)
+dengan kode ASP.NET Core biasa, lalu hapus keduanya beserta impornya di berkas proyek.

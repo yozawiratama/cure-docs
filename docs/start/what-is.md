@@ -58,4 +58,5 @@ Details are in [Limits and what is unproven](/limits).
 
 `dotnet build`, `dotnet test`, and `dotnet publish` keep working. What Cure adds lives in the `cure/`
 folder of the project (props files, analyzer configuration, and the analyzer DLL) and one `cure.json`
-file. Deleting both returns the project to plain .NET.
+file. To leave Cure, replace what your code uses from that folder (`CureApp`, `[Service]`, `[Endpoints]`) with
+plain ASP.NET Core code first, then delete both and the imports in the project file.
