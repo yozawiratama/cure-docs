@@ -23,7 +23,7 @@ Halaman ini memisahkan yang sudah dibuktikan dari yang belum. Keadaan per 23 Des
 | **macOS** | Belum didukung di 0.1: tidak ada target `osx-*`. Belum ada yang dijalankan di macOS |
 | **`linux-arm64` penuh** | NativeAOT terbangun. Hanya worker dengan `--invariant-globalization` yang jalan di emulator. API belum pernah jalan di arm64 |
 | **Distro Linux lain, musl** | Yang dipakai hanya Ubuntu 24.04 (glibc 2.39) di WSL |
-| **CI** | Berkas alur kerja sudah ditulis, belum pernah berjalan |
+| **CI** | Tidak ada. Tesnya dijalankan dengan tangan |
 | **`win-x64` di mesin tanpa .NET** | Hanya `passed-unclean` |
 | **Jalur Docker pada `cure smoke`** | Docker tidak tersedia di mesin uji |
 | **Image container** | Dockerfile dihasilkan; image belum pernah dibangun |
@@ -36,7 +36,7 @@ Halaman ini memisahkan yang sudah dibuktikan dari yang belum. Keadaan per 23 Des
 
 Uji dijalankan sebagai pengguna WSL biasa, tanpa `dotnet` di PATH dan tanpa folder .NET sistem. SDK
 pembangun ada di distro yang sama, di folder yang hanya terbaca root. Ini pemisahan lewat izin berkas,
-bukan mesin terpisah. Mesin yang sungguh terpisah baru ada lewat CI.
+bukan mesin terpisah. Mesin yang sungguh terpisah belum pernah dipakai.
 
 ## Temuan terbuka
 
