@@ -134,16 +134,14 @@ Sweeper__Seconds=2 ./artifacts/publish/linux-x64/native-aot/Sweeper
 ::: code-group
 
 ```text [Windows]
-Main executable:       7.31 MB (7,669,760 B)
+Main executable:       6.30 MB (6,607,360 B)
 ```
 
 ```text [Linux]
-Main executable:       7.81 MB (8,188,336 B)
+Main executable:       7.59 MB (7,955,856 B)
 ```
 
 :::
-
-The Linux size was recorded with the JSON context written by hand; the generated one adds a little (on Windows 0.01 MB).
 
 `Sweeper:Seconds` is how often it runs (10 by default; 2 here so you do not wait), and
 `Sweeper:Server` is where the API is. In an environment variable the colon is written as two

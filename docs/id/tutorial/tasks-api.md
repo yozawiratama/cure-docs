@@ -343,12 +343,12 @@ cure publish --target linux-x64
 ::: code-group
 
 ```text [Windows]
-Main executable:       14.30 MB (14,991,360 B)
+Main executable:       11.95 MB (12,528,640 B)
 Native dependencies:   1.88 MB (1,972,224 B)
 ```
 
 ```text [Linux]
-Main executable:       14.10 MB (14,785,512 B)
+Main executable:       13.82 MB (14,495,160 B)
 ```
 
 :::

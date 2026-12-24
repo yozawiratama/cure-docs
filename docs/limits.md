@@ -6,10 +6,10 @@ This page separates what has been proven from what has not. State as of 23 Decem
 
 | What | Evidence |
 |---|---|
-| Build and tests on Windows and Linux | 0 warnings; 396 of 396 tests pass on both |
-| End-to-end CLI flow on Windows | 64 of 64 checks, plus 20 for `cure generate` and 57 for `cure upgrade` |
-| Publish flow on Linux (WSL) | 26 of 26 checks |
-| New projects, front end, `cure dev`, `cure generate` and `cure upgrade` on Linux (WSL) | 52 of 52 checks, with the tool installed from its package |
+| Build and tests on Windows and Linux | 0 warnings; 409 of 409 tests pass on both |
+| End-to-end CLI flow on Windows | 78 of 78 checks, plus 20 for `cure generate` and 57 for `cure upgrade` |
+| Publish flow on Linux (WSL) | 31 of 31 checks |
+| New projects, front end, `cure dev`, `cure generate` and `cure upgrade` on Linux (WSL) | 54 of 54 checks, with the tool installed from its package |
 | NativeAOT `linux-x64` in an environment without .NET | API 12.60 MB and worker 4.64 MB: `passed-clean` |
 | Explicit fallback in an environment without .NET | `passed-clean` |
 | `cure` installed as a tool, used outside the repository | every tutorial on this site was run that way, on Windows and on Linux |
@@ -53,7 +53,7 @@ a separate machine. No truly separate machine has been used.
 
 - **NativeAOT crosses operating systems in one direction only, and experimentally.** `cure publish --cross`
   builds `linux-x64` (glibc) on a Windows x64 host with the zig link toolchain. The binary was run on
-  Ubuntu 24.04. Its symbols cannot be stripped, so it is about 57 MB instead of about 12.5 MB. Every other
+  Ubuntu 24.04. Its symbols cannot be stripped, so it is about 57 MB instead of about 12.3 MB (measured before `size` became the default). Every other
   pair, including arm64, musl and macOS, is still refused: build on the target OS.
 - **A native binary still depends on the destination OS**: libc, and at run time libicu and OpenSSL.
 - **The analyzers are pattern-based.** `CURE1003` and `CURE2001` are heuristics and do not follow flow
@@ -88,6 +88,8 @@ differences mean nothing.
 | .NET, JIT | 25,939 | 4.55 ms | 57.2 MB | 105.5 MB |
 | .NET, plain NativeAOT | 23,919 | 6.68 ms | 29.1 MB | not measured |
 | Go | 19,362 | 13.34 ms | 20.7 MB | 5.81 MB |
+
+These runs used `--opt balanced`. With `size`, the default since, the same program is 10.7 MB.
 
 What can be said: Cure adds no load on top of plain .NET NativeAOT, and uses about half the memory of
 .NET JIT. What cannot be said: on par with Rust. Rust wins on all three measures.

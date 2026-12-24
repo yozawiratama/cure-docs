@@ -224,12 +224,12 @@ cure publish --target linux-x64
 
 ```text [Windows]
 Mode:        native-aot
-Main executable:       4.83 MB (5,064,704 B)
+Main executable:       4.14 MB (4,340,736 B)
 ```
 
 ```text [Linux]
 Mode:        native-aot
-Main executable:       4.59 MB (4,812,912 B)
+Main executable:       4.42 MB (4,636,768 B)
 ```
 
 :::
@@ -248,7 +248,7 @@ cure smoke --publish-dir artifacts/publish/linux-x64/native-aot
 
 Statusnya `passed-unclean`, dengan alasan yang sama seperti di "Publish NativeAOT".
 
-Worker di bawah 5 MB, API sekitar 12,5 MB. Selisihnya adalah ASP.NET Core.
+Worker di bawah 5 MB, API 11 sampai 12 MB. Selisihnya adalah ASP.NET Core.
 
 ## Harga TaskScope
 

@@ -211,6 +211,8 @@ Native dependencies:   13.33 MB (13,978,336 B)
 
 :::
 
+Ukuran ini direkam sebelum `--opt size` jadi bawaan; punyamu akan sedikit lebih kecil.
+
 Ukuran Linux direkam saat context JSON masih ditulis tangan; yang dibangkitkan menambah sedikit (di Windows 0,07 MB).
 
 Jendela berjudul **Tasks** terbuka dan menampilkan tugas dari API, dengan `3 task(s)` (atau jumlahmu

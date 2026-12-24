@@ -134,16 +134,14 @@ cure publish --target linux-x64 --output out
 ::: code-group
 
 ```text [Windows]
-Main executable:       5.32 MB (5,574,144 B)
+Main executable:       4.65 MB (4,878,336 B)
 ```
 
 ```text [Linux]
-Main executable:       6.32 MB (6,626,752 B)
+Main executable:       6.16 MB (6,456,240 B)
 ```
 
 :::
-
-Ukuran Linux direkam saat context JSON masih ditulis tangan; yang dibangkitkan menambah sedikit (di Windows 0,07 MB).
 
 Satu berkas, dan mesin yang menjalankannya tidak butuh .NET. `--output out` menaruhnya di folder `out`
 supaya jalurnya pendek.

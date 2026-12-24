@@ -27,6 +27,27 @@ yang lolos belum tentu benar.
 | `CURE3001` | kode dinamis | saran | peringatan | error | pasti |
 | `CURE3002` | tipe endpoint tidak ada di context JSON | error | error | error | pasti |
 
+## Kode tak terpakai
+
+Go menolak variabel atau impor yang tidak dipakai. Cure sama, dan sedikit lebih jauh: peringatan selagi kamu
+bekerja, error di `production` dan `strict`. `cure publish` memakai `production`, jadi ia berhenti dengan kode keluar 6.
+
+| Apa | ID |
+|---|---|
+| `using` yang tidak diperlukan | `IDE0005` |
+| variabel atau nilai yang tidak pernah dipakai | `IDE0059`, `CS0168`, `CS0219` |
+| metode, field, atau parameter konstruktor privat yang tidak dipakai | `IDE0051`, `IDE0052`, `CA1823`, `CS0169`, `CS0414`, `CS9113` |
+| fungsi lokal yang tidak dipanggil, kode yang tidak terjangkau | `CS8321`, `CS0162`, `CS0164` |
+| hasil yang dibuang, seperti `teks.Trim();` | `CA1806` |
+| parameter metode tak terpakai, kelas internal yang tidak pernah dibuat | `IDE0060`, `CA1812`: paling jauh peringatan, karena bisa salah |
+
+Untuk membuang hasil dengan sengaja, tulis `_ = Panggil();`. Untuk mengizinkan satu aturan, atur keparahannya di
+`.editorconfig`. Untuk mematikan penolakannya di satu proyek, tulis `<CureUnusedCode>false</CureUnusedCode>` di
+berkas proyek. Kelas atau metode publik yang tidak dipakai tidak dilaporkan, karena mungkin dipakai proyek lain;
+ia tetap tidak ikut ke program hasil publish.
+
+## Aturan Cure
+
 ### CURE1001: memblokir task
 
 ```csharp

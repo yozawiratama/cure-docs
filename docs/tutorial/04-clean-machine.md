@@ -70,7 +70,7 @@ info: PASSED in a clean environment: wsl
 ```
 
 The price: the symbols cannot be stripped by this toolchain, so the file is about 57 MB where a build
-made on Linux is about 12.5 MB. Other targets (arm64, musl, macOS) and other hosts are still refused.
+made on Linux is about 12.3 MB. Other targets (arm64, musl, macOS) and other hosts are still refused.
 
 ## The first way out: self-contained for the other OS
 
@@ -94,14 +94,14 @@ Target:      linux-x64
 Mode:        self-contained
 Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 
-Main executable:       76.42 KB (78,256 B)
-Application files:     66.00 KB (67,584 B)
-Runtime components:    104.42 MB (109,496,808 B)
+Main executable:       14.68 MB (15,395,975 B)
+Application files:     0 B (0 B)
+Runtime components:    0 B (0 B)
 Native dependencies:   0 B (0 B)
-Symbols/debug files:   78.00 KB (79,876 B)
-Other files:           50.86 KB (52,076 B)
+Symbols/debug files:   79.31 KB (81,216 B)
+Other files:           281 B (281 B)
 -----------------------------------------------
-Total publish output:  104.69 MB (109,774,600 B)  [336 files]
+Total publish output:  14.76 MB (15,477,472 B)  [5 files]
 ```
 
 ```text [Linux]
@@ -110,20 +110,29 @@ Target:      win-x64
 Mode:        self-contained
 Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 
-Main executable:       158.50 KB (162,304 B)
-Application files:     66.00 KB (67,584 B)
-Runtime components:    104.83 MB (109,918,264 B)
-Native dependencies:   383.76 KB (392,968 B)
-Symbols/debug files:   77.15 KB (79,004 B)
-Other files:           119.95 KB (122,832 B)
+Main executable:       12.75 MB (13,373,941 B)
+Application files:     0 B (0 B)
+Runtime components:    0 B (0 B)
+Native dependencies:   383.29 KB (392,488 B)
+Symbols/debug files:   77.60 KB (79,460 B)
+Other files:           743 B (743 B)
 -----------------------------------------------
-Total publish output:  105.61 MB (110,742,956 B)  [339 files]
+Total publish output:  13.21 MB (13,846,632 B)  [7 files]
 ```
 
 :::
 
-Compare with "Publish NativeAOT": about 12.5 MB in one file against about 105 MB in more than 330 files. Neither
-needs a .NET Runtime on the target. The difference is that this one carries its own runtime.
+Not much larger than "Publish NativeAOT", and it needs no .NET Runtime on the target either. The difference
+is that this one carries its own runtime inside: it uses about twice the memory while running.
+
+A self-contained program made with plain `dotnet publish` is about 105 MB in more than 330 files. Cure leaves out what nothing
+reaches (trimming), then packs the rest into one compressed file.
+
+::: warning Some libraries break when trimmed
+A library that looks up its own code by name at run time may lose that code. The build warns about it, and
+Cure turns that warning into a refusal with exit code 3. `--no-trim` keeps all of .NET: about 48 MB,
+still one file. `--no-trim --package dir` gives the full folder.
+:::
 
 ## Test it where there is no .NET
 

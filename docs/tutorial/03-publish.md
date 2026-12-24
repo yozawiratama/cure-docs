@@ -62,20 +62,20 @@ Target:      win-x64
 Mode:        native-aot
 Runtime:     no .NET Runtime/CoreCLR/JIT; native OS dependencies may remain
 
-Main executable:       12.57 MB (13,178,880 B)
+Main executable:       10.61 MB (11,120,640 B)
 Application files:     0 B (0 B)
 Runtime components:    0 B (0 B)
 Native dependencies:   0 B (0 B)
-Symbols/debug files:   54.07 MB (56,700,928 B)
-Other files:           298 B (298 B)
+Symbols/debug files:   54.31 MB (56,946,688 B)
+Other files:           281 B (281 B)
 -----------------------------------------------
-Total publish output:  66.64 MB (69,880,090 B)  [5 files]
+Total publish output:  64.91 MB (68,067,609 B)  [5 files]
 
 ReadyToRun:            disabled
 Self-contained:        not applicable (NativeAOT)
 NativeAOT:             enabled
 Trimming:              full (inherent to NativeAOT; guarded by the zero-warning gate)
-Optimization policy:   balanced
+Optimization policy:   size
 
 Warnings:
 - Native library dependencies could not be discovered automatically on this host.
@@ -91,20 +91,20 @@ Target:      linux-x64
 Mode:        native-aot
 Runtime:     no .NET Runtime/CoreCLR/JIT; native OS dependencies may remain
 
-Main executable:       12.57 MB (13,183,224 B)
+Main executable:       12.28 MB (12,874,248 B)
 Application files:     0 B (0 B)
 Runtime components:    0 B (0 B)
 Native dependencies:   0 B (0 B)
-Symbols/debug files:   25.62 MB (26,868,544 B)
-Other files:           298 B (298 B)
+Symbols/debug files:   25.83 MB (27,089,440 B)
+Other files:           281 B (281 B)
 -----------------------------------------------
-Total publish output:  38.20 MB (40,052,066 B)  [5 files]
+Total publish output:  38.11 MB (39,963,969 B)  [5 files]
 
 ReadyToRun:            disabled
 Self-contained:        not applicable (NativeAOT)
 NativeAOT:             enabled
 Trimming:              full (inherent to NativeAOT; guarded by the zero-warning gate)
-Optimization policy:   balanced
+Optimization policy:   size
 
 Warnings:
 - OS dependency: libicu MUST be present on the target: without it the application stops at startup. ...
@@ -122,7 +122,8 @@ for your code. Update the .NET SDK: with 10.0.405 the warning is gone.
 ## Read the report
 
 - **Mode: native-aot.** No CoreCLR, no JIT.
-- **Main executable, about 12.5 MB.** This is what you ship.
+- **Main executable, 10.6 MB on Windows and 12.3 MB on Linux.** This is what you ship. Code that nothing
+  reaches is left out, and `size` is the default; `--opt balanced` or `--opt speed` changes that.
 - **Symbols.** Debug files (`.pdb` on Windows, `.dbg` on Linux). They do not need to go to the server.
 - **Total.** Cure reports the whole folder, not just the executable, so the number does not mislead.
 - **Warnings** are honest about the limits. On Windows, Cure cannot list the native libraries the
@@ -147,20 +148,20 @@ ls -l artifacts/publish/linux-x64/native-aot
 
 ```text [Windows]
          119  appsettings.json
-       2,890  cure-publish.json
-         110  cure.json
-  13,178,880  Hello.exe
-  56,700,928  Hello.pdb
+       2,943  cure-publish.json
+         109  cure.json
+  11,120,640  Hello.exe
+  56,946,688  Hello.pdb
           53  Hello.staticwebassets.endpoints.json
 ```
 
 ```text [Linux]
--rwxr-xr-x 1 dev dev 13183224 Dec 20 20:28 Hello
--rwxr-xr-x 1 dev dev 26868544 Dec 20 20:28 Hello.dbg
--rw-r--r-- 1 dev dev       53 Dec 20 20:28 Hello.staticwebassets.endpoints.json
--rw-r--r-- 1 dev dev      127 Dec 20 20:27 appsettings.json
--rw-r--r-- 1 dev dev     3359 Dec 20 20:28 cure-publish.json
--rw-r--r-- 1 dev dev      118 Dec 20 20:27 cure.json
+-rwxr-xr-x 1 dev dev 12874248 Dec 24 13:25 Hello
+-rwxr-xr-x 1 dev dev 27089440 Dec 24 13:25 Hello.dbg
+-rw-r--r-- 1 dev dev       53 Dec 24 13:25 Hello.staticwebassets.endpoints.json
+-rw-r--r-- 1 dev dev      119 Dec 24 13:23 appsettings.json
+-rw-r--r-- 1 dev dev     3430 Dec 24 13:25 cure-publish.json
+-rw-r--r-- 1 dev dev      109 Dec 24 13:23 cure.json
 ```
 
 :::

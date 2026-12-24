@@ -231,7 +231,7 @@ cure publish --target linux-x64
 
 ```text
 artifacts\publish\win-x64\native-aot\
-  Shout.exe          13.60 MB
+  Shout.exe          11.41 MB
   Shout.pdb
   Shout.staticwebassets.endpoints.json
   appsettings.json

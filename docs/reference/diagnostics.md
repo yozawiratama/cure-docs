@@ -27,6 +27,27 @@ Code that passes is not necessarily correct.
 | `CURE3001` | dynamic code | suggestion | warning | error | exact |
 | `CURE3002` | endpoint type not in the JSON context | error | error | error | exact |
 
+## Unused code
+
+Go refuses an unused variable or import. Cure does the same, and goes a little further: a warning while you
+work, an error in `production` and `strict`. `cure publish` uses `production`, so it stops with exit code 6.
+
+| What | ID |
+|---|---|
+| a `using` nobody needs | `IDE0005` |
+| a variable or value that is never used | `IDE0059`, `CS0168`, `CS0219` |
+| a private method, field, or constructor parameter nobody uses | `IDE0051`, `IDE0052`, `CA1823`, `CS0169`, `CS0414`, `CS9113` |
+| a local function nobody calls, code that cannot be reached | `CS8321`, `CS0162`, `CS0164` |
+| a result thrown away, as in `text.Trim();` | `CA1806` |
+| an unused method parameter, an internal class nobody creates | `IDE0060`, `CA1812`: a warning at most, because these can be wrong |
+
+To throw a result away on purpose, write `_ = Call();`. To allow one rule, set its severity in
+`.editorconfig`. To switch the refusal off for a project, write `<CureUnusedCode>false</CureUnusedCode>` in the
+project file. A public class or method nobody uses is not reported, because another project may use it; it is
+still left out of the published program.
+
+## The Cure rules
+
 ### CURE1001: blocking on a task
 
 ```csharp

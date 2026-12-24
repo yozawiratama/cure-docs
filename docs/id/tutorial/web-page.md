@@ -160,6 +160,8 @@ Main executable:       14.31 MB (15,001,416 B)
 
 :::
 
+Ukuran ini direkam sebelum `--opt size` jadi bawaan; punyamu akan sedikit lebih kecil.
+
 Folder publish sekarang berisi folder `wwwroot` di samping executable, dengan tiap berkas dalam tiga
 bentuk (`site.js`, `site.js.br`, `site.js.gz`). Salin seluruh folder itu ke mesin tujuan.
 

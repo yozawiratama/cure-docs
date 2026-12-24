@@ -107,8 +107,8 @@ Four separate axes. An explicit option wins over `--profile`.
 |---|---|---|---|
 | Deployment mode | `--mode` | `native`, `self-contained`, `framework-dependent` | `native` |
 | Quality | `--quality` | `dev`, `production`, `strict` | `production` |
-| Optimization | `--opt` | `size`, `balanced`, `speed` | `balanced` |
-| Packaging | `--package` | `dir`, `single-file`, `container` | `dir` |
+| Optimization | `--opt` | `size`, `balanced`, `speed` | `size` |
+| Packaging | `--package` | `dir`, `single-file`, `container` | `dir`; `single-file` for self-contained |
 
 `--profile <name>` is a bundle: `lean-production`, `lean-native`, `lean-self-contained`,
 `lean-framework-dependent`, `lean-dev`, `lean-strict`.
@@ -119,7 +119,8 @@ Four separate axes. An explicit option wins over `--profile`.
 | `--allow-fallback self-contained` | Allow dropping to self-contained when NativeAOT is not possible. Without it the publish fails |
 | `--cross` | NativeAOT for another OS. Experimental: only `linux-x64` from a Windows x64 host. Downloads the zig link toolchain from NuGet; the project file is not changed |
 | `--ready-to-run` | Startup optimization for the CoreCLR modes. Not for NativeAOT |
-| `--trim` | Full trimming for self-contained. An explicit decision |
+| `--no-trim` | Self-contained: keep all of .NET, for libraries that trimming breaks. Trimming is on by default |
+| `--no-compress` | Self-contained: do not compress the single file |
 | `--invariant-globalization` | Drop the ICU data. Changes culture and sorting behaviour |
 | `--build-image` | Build the container image with Docker and measure its size |
 | `--save-baseline` | Save this build's size as the comparison point |
@@ -128,6 +129,18 @@ Four separate axes. An explicit option wins over `--profile`.
 
 NativeAOT cannot cross operating systems: a `linux-*` target has to be built on Linux and a `win-*`
 target on Windows. `self-contained` can be published for another OS.
+
+Small is the default. The sample API, without debug symbols:
+
+| | Windows x64 | Linux x64 |
+|---|---:|---:|
+| NativeAOT, the default | 10.7 MB | 12.3 MB |
+| NativeAOT, `--opt balanced` | 12.6 MB | 12.6 MB |
+| Self-contained, the default | 13.2 MB | 14.8 MB |
+
+Two API requests were timed with `size` and with `balanced` (`benchmarks/size-vs-balanced`): the medians differed by
+3% or less, in both directions. A program that computes a lot by itself was not measured; try `--opt speed` there.
+On Windows, `size` used about 3 MB more memory (30 instead of 27 MB): packed data is unpacked at start.
 
 ## `cure smoke`
 
@@ -176,6 +189,8 @@ Done. Now run 'cure build': newer checks may find something an older cure did no
   you answer `y`. Without a terminal, `--yes` adds them; otherwise the file is left alone and you are told.
 - **Your edits in `cure/`** are recognised and named from this version on, because `cure/cure.lock.json`
   records what Cure wrote. In a project without that file they cannot be recognised, only backed up.
+- **Unused code** is refused by `cure publish` from this version on, so an older project may need a clean-up.
+  See [Unused code](/reference/diagnostics#unused-code).
 - `--dry-run` shows what would change and writes nothing. A second run on an up-to-date project writes nothing.
 - A folder written by a newer `cure`, or a `cure/` that is a link to another place, is refused.
 

@@ -45,7 +45,7 @@ No artifact was declared valid; the mode was NOT lowered automatically.
 Options:
   1. Fix or replace the code or dependency named above.
   2. Accept the fallback explicitly: cure publish --target win-x64 --mode native --allow-fallback self-contained
-  3. Choose the compatibility mode: cure publish --target win-x64 --mode self-contained
+  3. Choose the compatibility mode: cure publish --target win-x64 --mode self-contained --no-trim
 ```
 
 ```text [Linux]
@@ -61,7 +61,7 @@ No artifact was declared valid; the mode was NOT lowered automatically.
 Options:
   1. Fix or replace the code or dependency named above.
   2. Accept the fallback explicitly: cure publish --target linux-x64 --mode native --allow-fallback self-contained
-  3. Choose the compatibility mode: cure publish --target linux-x64 --mode self-contained
+  3. Choose the compatibility mode: cure publish --target linux-x64 --mode self-contained --no-trim
 ```
 
 :::
@@ -96,6 +96,7 @@ warning: EXPLICIT FALLBACK to self-contained CoreCLR (requested through --allow-
   reason:   NativeAOT not compatible: IL2026, IL3050 (4 blocker(s)).
   runtime:  CoreCLR and the JIT are bundled; the target still needs no .NET Runtime installed.
   impact:   a larger artifact and a slower start than NativeAOT; the real numbers are in the size report.
+  trimming: off, because the code above would break when trimmed; the program is larger.
 info: Publishing self-contained for win-x64 ...
 
 Application: Hello
@@ -103,10 +104,9 @@ Target:      win-x64
 Mode:        self-contained
 Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 
-Main executable:       158.50 KB (162,304 B)
-Runtime components:    104.83 MB (109,918,264 B)
+Main executable:       47.89 MB (50,215,677 B)
 -----------------------------------------------
-Total publish output:  105.62 MB (110,749,695 B)  [339 files]
+Total publish output:  48.34 MB (50,692,550 B)  [7 files]
 
 Warnings:
 - Fallback from NativeAOT: NativeAOT not compatible: IL2026, IL3050 (4 blocker(s)).
@@ -118,6 +118,7 @@ warning: EXPLICIT FALLBACK to self-contained CoreCLR (requested through --allow-
   reason:   NativeAOT not compatible: IL2026, IL3050 (4 blocker(s)).
   runtime:  CoreCLR and the JIT are bundled; the target still needs no .NET Runtime installed.
   impact:   a larger artifact and a slower start than NativeAOT; the real numbers are in the size report.
+  trimming: off, because the code above would break when trimmed; the program is larger.
 info: Publishing self-contained for linux-x64 ...
 
 Application: Hello
@@ -125,9 +126,9 @@ Target:      linux-x64
 Mode:        self-contained
 Runtime:     CoreCLR + JIT bundled; no .NET Runtime needs to be installed
 
-Main executable:       76.42 KB (78,256 B)
+Main executable:       49.39 MB (51,785,161 B)
 -----------------------------------------------
-Total publish output:  104.69 MB (109,776,237 B)  [336 files]
+Total publish output:  49.47 MB (51,868,530 B)  [5 files]
 
 Warnings:
 - Fallback from NativeAOT: NativeAOT not compatible: IL2026, IL3050 (4 blocker(s)).
@@ -138,7 +139,8 @@ Warnings:
 Kode keluar 0. Penurunan mode terjadi karena kamu memintanya, dan tercatat: di layar, dan di manifest
 pada `requestedDeploymentMode`, `deploymentMode`, dan `fallbackReason`.
 
-Harganya terlihat: sekitar 105 MB melawan sekitar 12,5 MB.
+Harganya terlihat: sekitar 48 MB melawan sekitar 11 MB di Windows. Kode yang ditolak NativeAOT karena IL2026
+juga akan rusak bila di-trim, jadi trimming dimatikan di sini, dan Cure mengatakannya. Berkasnya tetap terkompresi.
 
 ::: info Yang tidak pernah jadi fallback
 `framework-dependent` tidak bisa dipakai sebagai fallback. Mode itu butuh .NET Runtime terpasang di
@@ -182,12 +184,12 @@ cure publish --target linux-x64
 
 ```text [Windows]
 Mode:        native-aot
-Main executable:       12.62 MB (13,230,592 B)
+Main executable:       10.63 MB (11,150,848 B)
 ```
 
 ```text [Linux]
 Mode:        native-aot
-Main executable:       12.60 MB (13,216,744 B)
+Main executable:       12.31 MB (12,911,864 B)
 ```
 
 :::

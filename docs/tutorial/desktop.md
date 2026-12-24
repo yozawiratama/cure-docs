@@ -210,6 +210,8 @@ Native dependencies:   13.33 MB (13,978,336 B)
 
 :::
 
+These sizes were recorded before `--opt size` became the default; yours will be a little smaller.
+
 The Linux size was recorded with the JSON context written by hand; the generated one adds a little (on Windows 0.07 MB).
 
 A window titled **Tasks** opens and shows the tasks from the API, with `3 task(s)` (or your own count)

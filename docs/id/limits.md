@@ -6,10 +6,10 @@ Halaman ini memisahkan yang sudah dibuktikan dari yang belum. Keadaan per 23 Des
 
 | Apa | Bukti |
 |---|---|
-| Build dan tes di Windows dan Linux | 0 peringatan; 396 dari 396 tes lulus di keduanya |
-| Alur CLI ujung-ke-ujung di Windows | 64 dari 64 pemeriksaan, ditambah 20 untuk `cure generate` dan 57 untuk `cure upgrade` |
-| Alur publish di Linux (WSL) | 26 dari 26 pemeriksaan |
-| Proyek baru, front end, `cure dev`, `cure generate`, dan `cure upgrade` di Linux (WSL) | 52 dari 52 pemeriksaan, dengan tool yang dipasang dari paketnya |
+| Build dan tes di Windows dan Linux | 0 peringatan; 409 dari 409 tes lulus di keduanya |
+| Alur CLI ujung-ke-ujung di Windows | 78 dari 78 pemeriksaan, ditambah 20 untuk `cure generate` dan 57 untuk `cure upgrade` |
+| Alur publish di Linux (WSL) | 31 dari 31 pemeriksaan |
+| Proyek baru, front end, `cure dev`, `cure generate`, dan `cure upgrade` di Linux (WSL) | 54 dari 54 pemeriksaan, dengan tool yang dipasang dari paketnya |
 | NativeAOT `linux-x64` di lingkungan tanpa .NET | API 12,60 MB dan worker 4,64 MB: `passed-clean` |
 | Fallback eksplisit di lingkungan tanpa .NET | `passed-clean` |
 | `cure` terpasang sebagai tool, dipakai di luar repo | seluruh tutorial di situs ini dijalankan begitu, di Windows dan di Linux |
@@ -53,7 +53,7 @@ bukan mesin terpisah. Mesin yang sungguh terpisah belum pernah dipakai.
 
 - **NativeAOT lintas sistem operasi hanya satu arah, dan eksperimental.** `cure publish --cross` membangun
   `linux-x64` (glibc) di host Windows x64 dengan toolchain link zig. Binernya dijalankan di Ubuntu 24.04.
-  Simbolnya tidak bisa dipisahkan, jadi ukurannya sekitar 57 MB, bukan sekitar 12,5 MB. Pasangan lain,
+  Simbolnya tidak bisa dipisahkan, jadi ukurannya sekitar 57 MB, bukan sekitar 12,3 MB (diukur sebelum `size` jadi bawaan). Pasangan lain,
   termasuk arm64, musl, dan macOS, tetap ditolak: bangun di OS tujuan.
 - **Biner native tetap bergantung pada OS tujuan**: libc, dan saat jalan libicu serta OpenSSL.
 - **Analyzer berbasis pola.** `CURE1003` dan `CURE2001` heuristik dan tidak mengikuti alur antar-metode.
@@ -87,6 +87,8 @@ tidak berarti apa-apa.
 | .NET, JIT | 25.939 | 4,55 ms | 57,2 MB | 105,5 MB |
 | .NET, NativeAOT polos | 23.919 | 6,68 ms | 29,1 MB | tidak diukur |
 | Go | 19.362 | 13,34 ms | 20,7 MB | 5,81 MB |
+
+Pengukuran ini memakai `--opt balanced`. Dengan `size`, yang kini jadi bawaan, program yang sama 10,7 MB.
 
 Yang bisa dikatakan: Cure tidak menambah beban di atas .NET NativeAOT polos, dan memakai sekitar
 separuh memori .NET JIT. Yang tidak bisa dikatakan: setara Rust. Rust unggul di ketiga ukuran.

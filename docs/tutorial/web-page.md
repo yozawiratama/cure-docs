@@ -160,6 +160,8 @@ Main executable:       14.31 MB (15,001,416 B)
 
 :::
 
+These sizes were recorded before `--opt size` became the default; yours will be a little smaller.
+
 The publish folder now holds a `wwwroot` folder next to the executable, with each file in three forms
 (`site.js`, `site.js.br`, `site.js.gz`). Copy the whole folder to the target machine.
 

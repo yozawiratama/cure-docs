@@ -134,16 +134,14 @@ cure publish --target linux-x64 --output out
 ::: code-group
 
 ```text [Windows]
-Main executable:       5.32 MB (5,574,144 B)
+Main executable:       4.65 MB (4,878,336 B)
 ```
 
 ```text [Linux]
-Main executable:       6.32 MB (6,626,752 B)
+Main executable:       6.16 MB (6,456,240 B)
 ```
 
 :::
-
-The Linux size was recorded with the JSON context written by hand; the generated one adds a little (on Windows 0.07 MB).
 
 One file, no .NET needed on the machine that runs it. `--output out` puts it in the `out` folder so
 the path stays short.

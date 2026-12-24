@@ -135,16 +135,14 @@ Sweeper__Seconds=2 ./artifacts/publish/linux-x64/native-aot/Sweeper
 ::: code-group
 
 ```text [Windows]
-Main executable:       7.31 MB (7,669,760 B)
+Main executable:       6.30 MB (6,607,360 B)
 ```
 
 ```text [Linux]
-Main executable:       7.81 MB (8,188,336 B)
+Main executable:       7.59 MB (7,955,856 B)
 ```
 
 :::
-
-Ukuran Linux direkam saat context JSON masih ditulis tangan; yang dibangkitkan menambah sedikit (di Windows 0,01 MB).
 
 `Sweeper:Seconds` adalah seberapa sering ia berjalan (bawaannya 10; di sini 2 supaya kamu tidak
 menunggu), dan `Sweeper:Server` adalah alamat API-nya. Di variabel lingkungan, titik dua ditulis

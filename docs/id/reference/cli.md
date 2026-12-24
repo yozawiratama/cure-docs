@@ -110,8 +110,8 @@ Empat sumbu yang terpisah. Opsi eksplisit menang atas `--profile`.
 |---|---|---|---|
 | Mode deploy | `--mode` | `native`, `self-contained`, `framework-dependent` | `native` |
 | Mutu | `--quality` | `dev`, `production`, `strict` | `production` |
-| Optimasi | `--opt` | `size`, `balanced`, `speed` | `balanced` |
-| Kemasan | `--package` | `dir`, `single-file`, `container` | `dir` |
+| Optimasi | `--opt` | `size`, `balanced`, `speed` | `size` |
+| Kemasan | `--package` | `dir`, `single-file`, `container` | `dir`; `single-file` untuk self-contained |
 
 `--profile <nama>` adalah bundel: `lean-production`, `lean-native`, `lean-self-contained`,
 `lean-framework-dependent`, `lean-dev`, `lean-strict`.
@@ -122,7 +122,8 @@ Empat sumbu yang terpisah. Opsi eksplisit menang atas `--profile`.
 | `--allow-fallback self-contained` | Izinkan turun ke self-contained bila NativeAOT tidak mungkin. Tanpa opsi ini publish gagal |
 | `--cross` | NativeAOT untuk OS lain. Eksperimental: hanya `linux-x64` dari host Windows x64. Mengunduh toolchain link zig dari NuGet; berkas proyek tidak diubah |
 | `--ready-to-run` | Optimasi start untuk mode CoreCLR. Bukan untuk NativeAOT |
-| `--trim` | Trimming penuh untuk self-contained. Keputusan eksplisit |
+| `--no-trim` | Self-contained: bawa seluruh .NET, untuk pustaka yang rusak bila di-trim. Trimming menyala bawaan |
+| `--no-compress` | Self-contained: jangan kompresi berkas tunggalnya |
 | `--invariant-globalization` | Buang data ICU. Mengubah perilaku budaya dan pengurutan |
 | `--build-image` | Bangun image container dengan Docker dan ukur ukurannya |
 | `--save-baseline` | Simpan ukuran build ini sebagai pembanding |
@@ -131,6 +132,18 @@ Empat sumbu yang terpisah. Opsi eksplisit menang atas `--profile`.
 
 NativeAOT tidak bisa lintas sistem operasi: target `linux-*` harus dibangun di Linux dan target `win-*`
 di Windows. `self-contained` bisa dipublish untuk OS lain.
+
+Kecil adalah bawaan. API contoh, tanpa simbol debug:
+
+| | Windows x64 | Linux x64 |
+|---|---:|---:|
+| NativeAOT, bawaan | 10,7 MB | 12,3 MB |
+| NativeAOT, `--opt balanced` | 12,6 MB | 12,6 MB |
+| Self-contained, bawaan | 13,2 MB | 14,8 MB |
+
+Dua permintaan API diukur dengan `size` dan `balanced` (`benchmarks/size-vs-balanced`): median keduanya berselisih paling
+besar 3%, ke dua arah. Program yang banyak menghitung sendiri belum diukur; coba `--opt speed` di sana.
+Di Windows, `size` memakai memori sekitar 3 MB lebih banyak (30, bukan 27 MB): data yang dipadatkan dibuka saat start.
 
 ## `cure smoke`
 
@@ -182,6 +195,8 @@ Selesai. Sekarang jalankan 'cure build': pemeriksaan baru bisa menemukan yang du
   kamu diberi tahu.
 - **Suntinganmu di `cure/`** dikenali dan disebut namanya mulai versi ini, karena `cure/cure.lock.json` mencatat
   isi yang ditulis Cure. Di proyek tanpa berkas itu, suntingan tidak bisa dikenali, hanya dicadangkan.
+- **Kode yang tidak terpakai** ditolak `cure publish` mulai versi ini, jadi proyek lama mungkin perlu dibersihkan.
+  Lihat [Kode tak terpakai](/id/reference/diagnostics#kode-tak-terpakai).
 - `--dry-run` menampilkan yang akan berubah tanpa menulis. Dijalankan lagi di proyek yang sudah terbaru, tidak
   ada yang ditulis.
 - Folder yang ditulis `cure` lebih baru, atau `cure/` yang berupa tautan ke tempat lain, ditolak.

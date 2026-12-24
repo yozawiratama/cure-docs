@@ -40,18 +40,19 @@ each system.
   "nativeAot": true,
   "readyToRun": false,
   "singleFile": false,
+  "compressed": false,
   "invariantGlobalization": false,
-  "optimizationPolicy": "balanced",
+  "optimizationPolicy": "size",
   "qualityProfile": "production",
   "packageShape": "directory",
   "nativeDependencyDiscovery": "not-available",
   "nativeDependencies": null,
   "artifacts": [
-    { "path": "Hello.exe", "bytes": 13178880, "category": "MainExecutable", "sha256": "befe2e26…" },
-    { "path": "Hello.pdb", "bytes": 56700928, "category": "Symbols", "sha256": "cff00a2b…" }
+    { "path": "Hello.exe", "bytes": 11120640, "category": "MainExecutable", "sha256": "befe2e26…" },
+    { "path": "Hello.pdb", "bytes": 56946688, "category": "Symbols", "sha256": "cff00a2b…" }
   ],
-  "mainExecutableBytes": 13178880,
-  "totalBytes": 69880090,
+  "mainExecutableBytes": 11120640,
+  "totalBytes": 68067609,
   "compatibilityWarnings": [],
   "cleanEnvironmentTest": {
     "status": "passed-unclean",
