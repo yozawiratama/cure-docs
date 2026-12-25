@@ -167,6 +167,9 @@ di sana. Tanpa WSL dan tanpa Docker tidak ada tempat untuk menjalankan hasil bui
 muncul adalah jawaban "could not be run" seperti di tab Linux (kasus itu tidak dijalankan untuk tutorial
 ini).
 
+WSL yang tidur harus menyala dulu, jadi Cure menunggu sampai 90 detik. Bila WSL terpasang tetapi tidak
+menjawab, pesannya mengatakan itu, beserta alasan dari WSL. Jalankan `wsl -e true` sampai berhasil, lalu ulangi.
+
 **Di Linux** statusnya `not-run`, kode keluar 7. Mesin Linux tidak bisa menjalankan executable Windows,
 dan Cure mengatakannya alih-alih berpura-pura. Hasil build Windows harus diuji di Windows.
 

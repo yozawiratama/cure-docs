@@ -6,7 +6,7 @@ This page separates what has been proven from what has not. State as of 23 Decem
 
 | What | Evidence |
 |---|---|
-| Build and tests on Windows and Linux | 0 warnings; 409 of 409 tests pass on both |
+| Build and tests on Windows and Linux | 0 warnings; 422 of 422 tests pass on both |
 | End-to-end CLI flow on Windows | 78 of 78 checks, plus 20 for `cure generate` and 57 for `cure upgrade` |
 | Publish flow on Linux (WSL) | 31 of 31 checks |
 | New projects, front end, `cure dev`, `cure generate` and `cure upgrade` on Linux (WSL) | 54 of 54 checks, with the tool installed from its package |

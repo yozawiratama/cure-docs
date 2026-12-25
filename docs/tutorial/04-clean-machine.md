@@ -166,6 +166,9 @@ error: The test could not be run: no environment can run target win-x64 from hos
 there. Without WSL and without Docker there is no place to run a Linux build, so expect the "could not
 be run" answer shown on the Linux tab (that case was not run for this tutorial).
 
+A sleeping WSL has to start first, so Cure waits up to 90 seconds for it. If WSL is installed but does not
+answer, the message says that, with the reason WSL gave. Run `wsl -e true` until it works, then try again.
+
 **On Linux** the status is `not-run`, exit code 7. A Linux machine cannot run a Windows executable, and
 Cure says so instead of pretending. The Windows build has to be tested on Windows.
 

@@ -6,7 +6,7 @@ Halaman ini memisahkan yang sudah dibuktikan dari yang belum. Keadaan per 23 Des
 
 | Apa | Bukti |
 |---|---|
-| Build dan tes di Windows dan Linux | 0 peringatan; 409 dari 409 tes lulus di keduanya |
+| Build dan tes di Windows dan Linux | 0 peringatan; 422 dari 422 tes lulus di keduanya |
 | Alur CLI ujung-ke-ujung di Windows | 78 dari 78 pemeriksaan, ditambah 20 untuk `cure generate` dan 57 untuk `cure upgrade` |
 | Alur publish di Linux (WSL) | 31 dari 31 pemeriksaan |
 | Proyek baru, front end, `cure dev`, `cure generate`, dan `cure upgrade` di Linux (WSL) | 54 dari 54 pemeriksaan, dengan tool yang dipasang dari paketnya |
