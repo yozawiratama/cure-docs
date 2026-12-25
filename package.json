@@ -1,8 +1,8 @@
 {
-  "name": "cure-docs",
+  "name": "dotcure-docs",
   "private": true,
   "version": "0.1.0",
-  "description": "Documentation and tutorial for .NET Cure (experimental), English and Indonesian",
+  "description": "Documentation and tutorial for DotCure (experimental), English and Indonesian",
   "license": "MIT",
   "type": "module",
   "scripts": {

@@ -20,12 +20,12 @@ variable set on the install page.
 Push-Location "$CureSrc\editors\vscode"
 npx @vscode/vsce package
 Pop-Location
-code --install-extension "$CureSrc\editors\vscode\dotnet-cure-0.1.0.vsix"
+code --install-extension "$CureSrc\editors\vscode\dotcure-0.1.0.vsix"
 ```
 
 ```bash [bash]
 (cd "$CURE_SRC/editors/vscode" && npx @vscode/vsce package)
-code --install-extension "$CURE_SRC/editors/vscode/dotnet-cure-0.1.0.vsix"
+code --install-extension "$CURE_SRC/editors/vscode/dotcure-0.1.0.vsix"
 ```
 
 :::
@@ -106,11 +106,11 @@ Indonesian display path is covered by unit tests only.
 ::: code-group
 
 ```powershell [PowerShell]
-code --uninstall-extension cure-experimental.dotnet-cure
+code --uninstall-extension cure-experimental.dotcure
 ```
 
 ```bash [bash]
-code --uninstall-extension cure-experimental.dotnet-cure
+code --uninstall-extension cure-experimental.dotcure
 ```
 
 :::

@@ -10,7 +10,7 @@ OUT=$ROOT/out
 FEED=$ROOT/feed
 sed -i 's/\r$//' "$SRC/eng/pack.sh"
 bash "$SRC/eng/pack.sh" "$FEED" > "$OUT/00-pack.txt" 2>&1; echo "[exit=$?]" >> "$OUT/00-pack.txt"
-dotnet tool install dotnet-cure --tool-path "$ROOT/tool" --add-source "$FEED" --version 0.1.0 --no-cache > "$OUT/00-install.txt" 2>&1
+dotnet tool install dotcure --tool-path "$ROOT/tool" --add-source "$FEED" --version 0.1.0 --no-cache > "$OUT/00-install.txt" 2>&1
 export PATH=$ROOT/tool:$PATH
 cd "$ROOT/work"
 step() { local name=$1; shift; "$@" > "$OUT/$name.txt" 2>&1; local code=$?; echo "[exit=$code]" >> "$OUT/$name.txt"; printf '%-28s exit=%s\n' "$name" "$code"; }

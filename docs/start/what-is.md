@@ -1,10 +1,10 @@
-# What is .NET Cure
+# What is DotCure
 
-.NET Cure is a developer platform on top of official .NET. It is not a new language, a new runtime, or a
+DotCure is a developer platform on top of official .NET. It is not a new language, a new runtime, or a
 fork. It is one command (`cure`), analyzers, generators, and a publish flow that make the result smaller,
 less dependent on an installed runtime, and more strictly checked.
 
-The name ".NET Cure" is temporary, and this version is 0.1, experimental.
+The logo reads `.CURE`, said "dotcure" the way `.NET` is said "dotnet". This version is 0.1, experimental.
 
 ## Four directions
 

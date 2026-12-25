@@ -1,7 +1,7 @@
 ---
 layout: home
 hero:
-  name: .NET Cure
+  name: .CURE
   text: Build Better. Ship Smaller.
   tagline: Alur kerja .NET yang native-first. Versi 0.1, eksperimental.
   actions:

@@ -1,10 +1,10 @@
-# Apa itu .NET Cure
+# Apa itu DotCure
 
-.NET Cure adalah platform pengembang di atas .NET resmi. Bukan bahasa baru, bukan runtime baru, bukan
+DotCure adalah platform pengembang di atas .NET resmi. Bukan bahasa baru, bukan runtime baru, bukan
 fork. Isinya satu perintah (`cure`), analyzer, generator, dan alur publish yang membuat hasil akhirnya
 lebih kecil, lebih mandiri dari runtime terpasang, dan lebih ketat diperiksa.
 
-Nama ".NET Cure" masih sementara, dan versi ini 0.1 eksperimental.
+Logonya `.CURE`, dibaca "dotcure" seperti `.NET` dibaca "dotnet". Versi ini 0.1, eksperimental.
 
 ## Empat arah
 

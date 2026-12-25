@@ -1,7 +1,7 @@
 ---
 layout: home
 hero:
-  name: .NET Cure
+  name: .CURE
   text: Build Better. Ship Smaller.
   tagline: A native-first .NET workflow. Version 0.1, experimental.
   actions:

@@ -57,13 +57,13 @@ lain di situs ini memakai variabel tersebut.
 ::: code-group
 
 ```powershell [PowerShell]
-git clone https://github.com/yozawiratama/dotnet-cure
-$CureSrc = "$PWD\dotnet-cure"
+git clone https://github.com/yozawiratama/dotcure
+$CureSrc = "$PWD\dotcure"
 ```
 
 ```bash [bash]
-git clone https://github.com/yozawiratama/dotnet-cure
-export CURE_SRC="$PWD/dotnet-cure"
+git clone https://github.com/yozawiratama/dotcure
+export CURE_SRC="$PWD/dotcure"
 ```
 
 :::
@@ -88,8 +88,8 @@ Cure.Async.0.1.0.nupkg                       0.01 MB
 Cure.Diagnostics.0.1.0.nupkg                 0.01 MB
 Cure.Hosting.0.1.0.nupkg                     0.01 MB
 Cure.Memory.0.1.0.nupkg                      0.00 MB
-dotnet-cure.0.1.0.nupkg                      5.43 MB
-Feed: C:\path\to\dotnet-cure\artifacts\feed
+dotcure.0.1.0.nupkg                      5.57 MB
+Feed: C:\path\to\dotcure\artifacts\feed
 ```
 
 ```text [Linux]
@@ -98,8 +98,8 @@ Cure.Async.0.1.0.nupkg     0.01 MB
 Cure.Diagnostics.0.1.0.nupkg     0.01 MB
 Cure.Hosting.0.1.0.nupkg     0.01 MB
 Cure.Memory.0.1.0.nupkg     0.00 MB
-dotnet-cure.0.1.0.nupkg     5.43 MB
-Feed: /home/dev/path/to/dotnet-cure/artifacts/feed
+dotcure.0.1.0.nupkg     5.57 MB
+Feed: /home/dev/path/to/dotcure/artifacts/feed
 ```
 
 :::
@@ -111,18 +111,18 @@ Variabel itu hanya hidup di terminal yang sedang terbuka. Setel lagi saat membuk
 ::: code-group
 
 ```powershell [PowerShell]
-dotnet tool install --global dotnet-cure --source "$CureSrc\artifacts\feed"
+dotnet tool install --global dotcure --source "$CureSrc\artifacts\feed"
 ```
 
 ```bash [bash]
-dotnet tool install --global dotnet-cure --source "$CURE_SRC/artifacts/feed"
+dotnet tool install --global dotcure --source "$CURE_SRC/artifacts/feed"
 ```
 
 :::
 
 ```text
 You can invoke the tool using the following command: cure
-Tool 'dotnet-cure' (version '0.1.0') was successfully installed.
+Tool 'dotcure' (version '0.1.0') was successfully installed.
 ```
 
 Buka terminal baru supaya PATH terbaca ulang, lalu:
@@ -140,7 +140,7 @@ cure --version
 :::
 
 ```text
-cure 0.1.0 (.NET Cure, experimental)
+cure 0.1.0 (DotCure, experimental)
 ```
 
 ::: tip Kalau `cure` tidak dikenali
@@ -171,7 +171,7 @@ Di mesin tempat tutorial ini direkam:
 ::: code-group
 
 ```text [Windows]
-.NET Cure doctor - host win-x64
+DotCure doctor - host win-x64
 [ ok ] .NET SDK 10.0.103
 [warn] No global.json; the SDK version is not pinned.
        next step: add a global.json so the build can be repeated exactly.
@@ -189,7 +189,7 @@ Nothing is blocking.
 ```
 
 ```text [Linux]
-.NET Cure doctor - host linux-x64
+DotCure doctor - host linux-x64
 [ ok ] .NET SDK 10.0.103
 [warn] No global.json; the SDK version is not pinned.
        next step: add a global.json so the build can be repeated exactly.
@@ -254,9 +254,10 @@ export CURE_LANG=id
 Keluaran di situs ini adalah versi Inggrisnya, juga di halaman berbahasa Indonesia, supaya cocok dengan
 yang muncul di terminalmu bila variabel itu tidak disetel.
 
-## Memasang ulang setelah kode Cure berubah
+## Pindah dari nama lama
 
-Versinya tetap 0.1.0, jadi `dotnet tool update` tidak melihat perubahan. Lepas, lalu pasang lagi:
+Sebelum 26 Desember 2026 paketnya bernama `dotnet-cure`. Kedua paket memberi perintah `cure`, jadi lepas
+yang lama sebelum langkah 2:
 
 ::: code-group
 
@@ -266,6 +267,25 @@ dotnet tool uninstall --global dotnet-cure
 
 ```bash [bash]
 dotnet tool uninstall --global dotnet-cure
+```
+
+:::
+
+Proyekmu tetap jalan; tidak ada yang perlu diubah di dalamnya. Kalau extension VS Code-nya juga terpasang
+dengan nama lama, lepas dengan `code --uninstall-extension cure-experimental.dotnet-cure`.
+
+## Memasang ulang setelah kode Cure berubah
+
+Versinya tetap 0.1.0, jadi `dotnet tool update` tidak melihat perubahan. Lepas, lalu pasang lagi:
+
+::: code-group
+
+```powershell [PowerShell]
+dotnet tool uninstall --global dotcure
+```
+
+```bash [bash]
+dotnet tool uninstall --global dotcure
 ```
 
 :::

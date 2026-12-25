@@ -56,13 +56,13 @@ the site uses this variable.
 ::: code-group
 
 ```powershell [PowerShell]
-git clone https://github.com/yozawiratama/dotnet-cure
-$CureSrc = "$PWD\dotnet-cure"
+git clone https://github.com/yozawiratama/dotcure
+$CureSrc = "$PWD\dotcure"
 ```
 
 ```bash [bash]
-git clone https://github.com/yozawiratama/dotnet-cure
-export CURE_SRC="$PWD/dotnet-cure"
+git clone https://github.com/yozawiratama/dotcure
+export CURE_SRC="$PWD/dotcure"
 ```
 
 :::
@@ -87,8 +87,8 @@ Cure.Async.0.1.0.nupkg                       0.01 MB
 Cure.Diagnostics.0.1.0.nupkg                 0.01 MB
 Cure.Hosting.0.1.0.nupkg                     0.01 MB
 Cure.Memory.0.1.0.nupkg                      0.00 MB
-dotnet-cure.0.1.0.nupkg                      5.43 MB
-Feed: C:\path\to\dotnet-cure\artifacts\feed
+dotcure.0.1.0.nupkg                      5.57 MB
+Feed: C:\path\to\dotcure\artifacts\feed
 ```
 
 ```text [Linux]
@@ -97,8 +97,8 @@ Cure.Async.0.1.0.nupkg     0.01 MB
 Cure.Diagnostics.0.1.0.nupkg     0.01 MB
 Cure.Hosting.0.1.0.nupkg     0.01 MB
 Cure.Memory.0.1.0.nupkg     0.00 MB
-dotnet-cure.0.1.0.nupkg     5.43 MB
-Feed: /home/dev/path/to/dotnet-cure/artifacts/feed
+dotcure.0.1.0.nupkg     5.57 MB
+Feed: /home/dev/path/to/dotcure/artifacts/feed
 ```
 
 :::
@@ -110,18 +110,18 @@ The variable lives only in the current terminal. Set it again when you open a ne
 ::: code-group
 
 ```powershell [PowerShell]
-dotnet tool install --global dotnet-cure --source "$CureSrc\artifacts\feed"
+dotnet tool install --global dotcure --source "$CureSrc\artifacts\feed"
 ```
 
 ```bash [bash]
-dotnet tool install --global dotnet-cure --source "$CURE_SRC/artifacts/feed"
+dotnet tool install --global dotcure --source "$CURE_SRC/artifacts/feed"
 ```
 
 :::
 
 ```text
 You can invoke the tool using the following command: cure
-Tool 'dotnet-cure' (version '0.1.0') was successfully installed.
+Tool 'dotcure' (version '0.1.0') was successfully installed.
 ```
 
 Open a new terminal so PATH is read again, then:
@@ -139,7 +139,7 @@ cure --version
 :::
 
 ```text
-cure 0.1.0 (.NET Cure, experimental)
+cure 0.1.0 (DotCure, experimental)
 ```
 
 ::: tip If `cure` is not recognised
@@ -170,7 +170,7 @@ On the machines this tutorial was recorded on:
 ::: code-group
 
 ```text [Windows]
-.NET Cure doctor - host win-x64
+DotCure doctor - host win-x64
 [ ok ] .NET SDK 10.0.103
 [warn] No global.json; the SDK version is not pinned.
        next step: add a global.json so the build can be repeated exactly.
@@ -188,7 +188,7 @@ Nothing is blocking.
 ```
 
 ```text [Linux]
-.NET Cure doctor - host linux-x64
+DotCure doctor - host linux-x64
 [ ok ] .NET SDK 10.0.103
 [warn] No global.json; the SDK version is not pinned.
        next step: add a global.json so the build can be repeated exactly.
@@ -252,9 +252,10 @@ export CURE_LANG=id
 
 The outputs on this site are the English ones.
 
-## Reinstalling after the Cure source changes
+## Moving from the old name
 
-The version stays 0.1.0, so `dotnet tool update` sees no change. Uninstall, then install again:
+Before 26 December 2026 the package was called `dotnet-cure`. Both packages provide the command `cure`,
+so remove the old one before step 2:
 
 ::: code-group
 
@@ -264,6 +265,25 @@ dotnet tool uninstall --global dotnet-cure
 
 ```bash [bash]
 dotnet tool uninstall --global dotnet-cure
+```
+
+:::
+
+Your projects keep working; nothing in them has to change. If you also installed the VS Code extension
+under the old name, remove it with `code --uninstall-extension cure-experimental.dotnet-cure`.
+
+## Reinstalling after the Cure source changes
+
+The version stays 0.1.0, so `dotnet tool update` sees no change. Uninstall, then install again:
+
+::: code-group
+
+```powershell [PowerShell]
+dotnet tool uninstall --global dotcure
+```
+
+```bash [bash]
+dotnet tool uninstall --global dotcure
 ```
 
 :::

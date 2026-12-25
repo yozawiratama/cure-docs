@@ -1,6 +1,6 @@
-# .NET Cure documentation
+# DotCure documentation
 
-Tutorials and reference for [.NET Cure](https://github.com/yozawiratama/dotnet-cure), one command that
+Tutorials and reference for [DotCure](https://github.com/yozawiratama/dotcure), one command that
 takes a C# project from an empty folder to a small native program. Version 0.1, experimental.
 
 **English** and **Bahasa Indonesia**: every page exists in both, and one click switches between them.
@@ -10,8 +10,8 @@ takes a C# project from an empty folder to a small native program. Version 0.1, 
 Run the site on your own machine. You need [Node.js](https://nodejs.org).
 
 ```
-git clone https://github.com/yozawiratama/cure-docs
-cd cure-docs
+git clone https://github.com/yozawiratama/dotcure-docs
+cd dotcure-docs
 npx pnpm install
 npx pnpm dev
 ```
@@ -41,7 +41,7 @@ has a PowerShell and a bash tab.
 - `npx pnpm build` fails on a dead link.
 
 A step that does not work on your machine is a finding:
-[open an issue](https://github.com/yozawiratama/cure-docs/issues).
+[open an issue](https://github.com/yozawiratama/dotcure-docs/issues).
 
 ## License
 

@@ -61,7 +61,7 @@ function sidebar(p: string, l: Labels): DefaultTheme.SidebarItem[] {
 const en: Labels = {
   start: 'Start', tutorial: 'Tutorial', reference: 'Reference', limits: 'Limits',
   limitsLong: 'Limits and what is unproven',
-  whatIs: 'What is .NET Cure', install: 'Install', vscode: 'VS Code extension',
+  whatIs: 'What is DotCure', install: 'Install', vscode: 'VS Code extension',
   t: ['First API', 'Analyzers catch mistakes', 'Publish NativeAOT', 'Clean-machine test', 'When NativeAOT refuses', 'AutoImport', 'Worker with TaskScope'],
   basics: 'Tutorial · Basics', build: 'Tutorial · Build an application', adds: 'Tutorial · What Cure adds to .NET',
   platforms: 'What you can build', generate: 'Creating a feature', tasksApi: 'A larger API', tasksCli: 'A command-line tool',
@@ -72,7 +72,7 @@ const en: Labels = {
 const id: Labels = {
   start: 'Mulai', tutorial: 'Tutorial', reference: 'Rujukan', limits: 'Batas',
   limitsLong: 'Batas dan yang belum terbukti',
-  whatIs: 'Apa itu .NET Cure', install: 'Pasang', vscode: 'Extension VS Code',
+  whatIs: 'Apa itu DotCure', install: 'Pasang', vscode: 'Extension VS Code',
   t: ['API pertama', 'Analyzer menangkap kesalahan', 'Publish NativeAOT', 'Uji mesin bersih', 'Saat NativeAOT menolak', 'AutoImport', 'Worker dengan TaskScope'],
   basics: 'Tutorial · Dasar', build: 'Tutorial · Membangun aplikasi', adds: 'Tutorial · Yang ditambahkan Cure pada .NET',
   platforms: 'Apa yang bisa dibangun', generate: 'Membuat fitur', tasksApi: 'API yang lebih besar', tasksCli: 'Alat baris perintah',
@@ -81,7 +81,7 @@ const id: Labels = {
 }
 
 export default defineConfig({
-  title: '.NET Cure',
+  title: '.CURE',
   cleanUrls: true,
   lastUpdated: false,
   themeConfig: {
@@ -107,18 +107,18 @@ export default defineConfig({
     root: {
       label: 'English',
       lang: 'en-US',
-      description: 'Documentation and tutorial for .NET Cure 0.1 (experimental): Build Better. Ship Smaller.',
+      description: 'Documentation and tutorial for DotCure 0.1 (experimental): Build Better. Ship Smaller.',
       themeConfig: {
         nav: nav('', en),
         sidebar: sidebar('', en),
         outline: { level: [2, 3] },
-        footer: { message: '.NET Cure 0.1, experimental. The name is temporary.' },
+        footer: { message: 'DotCure 0.1, experimental.' },
       },
     },
     id: {
       label: 'Indonesia',
       lang: 'id-ID',
-      description: 'Dokumentasi dan tutorial .NET Cure 0.1 (eksperimental): Build Better. Ship Smaller.',
+      description: 'Dokumentasi dan tutorial DotCure 0.1 (eksperimental): Build Better. Ship Smaller.',
       themeConfig: {
         nav: nav('/id', id),
         sidebar: sidebar('/id', id),
@@ -128,7 +128,7 @@ export default defineConfig({
         sidebarMenuLabel: 'Menu',
         returnToTopLabel: 'Ke atas',
         langMenuLabel: 'Ganti bahasa',
-        footer: { message: '.NET Cure 0.1, eksperimental. Nama masih sementara.' },
+        footer: { message: 'DotCure 0.1, eksperimental.' },
       },
     },
   },

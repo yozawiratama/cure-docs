@@ -3,7 +3,7 @@ param([string]$Feed, [string]$Root)
 $ErrorActionPreference = 'Continue'
 Remove-Item $Root -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$Root\tool", "$Root\work", "$Root\out" | Out-Null
-dotnet tool install dotnet-cure --tool-path "$Root\tool" --add-source $Feed --version 0.1.0 --no-cache *> "$Root\out\00-install.txt"
+dotnet tool install dotcure --tool-path "$Root\tool" --add-source $Feed --version 0.1.0 --no-cache *> "$Root\out\00-install.txt"
 $env:PATH = "$Root\tool;$env:PATH"
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'; $env:DOTNET_NOLOGO = '1'
 Remove-Item Env:CURE_LANG -ErrorAction SilentlyContinue
