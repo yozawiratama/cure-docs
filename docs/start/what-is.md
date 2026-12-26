@@ -25,7 +25,7 @@ The logo reads `.CURE`, said "dotcure" the way `.NET` is said "dotnet". This ver
 - **Libraries**: `Cure.Async` (`TaskScope`, `CureChannel`), `Cure.Memory` (`MemoryBuffer`),
   `Cure.Hosting`, `Cure.AspNetCore`, `Cure.Diagnostics`.
 - **AutoImport**: use types and functions of the project and its dependencies without writing `using`. Resolved at build time; two candidates stop the build instead of being guessed. On by default.
-- **A VS Code extension**.
+- **A [VS Code extension](/start/vscode)**: the editor follows each save without a build, one-click fixes, and a panel that shows how your program fits together.
 
 ## Supported systems
 

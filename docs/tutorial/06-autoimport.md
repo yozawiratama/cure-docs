@@ -411,7 +411,7 @@ project with `cure new ... --no-autoimport`, or set `"enabled": false` in `cure.
 `<CureAutoImport>false</CureAutoImport>` in the project file. A `using` you write yourself always wins:
 AutoImport only acts on names that are not bound.
 
-Editors do not run the resolver. They show the imports of your last `cure build`, so a name you have
-just typed stays underlined until you build. See [Limits](/limits).
+In VS Code with the [Cure extension](/start/vscode), a name is known a moment after you save the file. Other
+editors show the imports of your last `cure build`, so a new name stays underlined there until you build. See [Limits](/limits).
 
 Next: [Worker with TaskScope](/tutorial/07-worker).

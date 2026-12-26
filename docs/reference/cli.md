@@ -11,6 +11,7 @@ cure <command> [options]
 | `cure upgrade` | Give an older project the `cure/` folder of this version; the old one is kept. See [`cure upgrade`](#cure-upgrade) |
 | `cure add [name\|package-id][@version]` | Add a NuGet package. A short name (`Sqlite`) comes from the list that ships with this `cure` version and is printed with its package id; a name with a dot is used as written; a short name not on the list is refused, not sent to NuGet. `--id` takes a name as an exact package id. At a terminal, `cure add` without a name shows the short names to pick from |
 | `cure list` | Show the packages in this project, read from the project file. `--all` shows every short name this `cure` version knows, marked `[x]` when the project already has the package |
+| `cure map [name]` | Show what the program is made of and who uses what. See [`cure map`](#cure-map) |
 | `cure dev` | Run the application (`dotnet run`). See [`cure dev`](#cure-dev) for the keys |
 | `cure build` | Build the project (`dotnet build`) |
 | `cure test` | Run the tests (`dotnet test`) |
@@ -21,8 +22,8 @@ cure <command> [options]
 | `cure benchmark` | Run the benchmark project |
 | `cure help [command]` | The list of commands, or the help of one command. The same as `--help` |
 
-Four more commands exist for the build to call, not for you: `cure autoimport resolve`,
-`cure json resolve`, `cure api resolve`, and `cure wire resolve`. They are left out of `cure help`; each
+Five more commands exist for other programs to call, not for you. The build uses `cure autoimport resolve`,
+`cure json resolve`, `cure api resolve`, and `cure wire resolve`; the VS Code extension uses `cure editor`. They are left out of `cure help`; each
 still answers `--help`.
 
 A command that does not exist is never guessed. When it is close to a real one, or is the word another
@@ -79,6 +80,27 @@ Options that `cure` does not know on `build`, `test`, and `dev` are passed on to
 `-p:Name=value` needs no quotes in PowerShell, cmd, or bash. When the value has spaces, use double
 quotes: `"-p:Name=two words"`. Single quotes do not work in cmd: it passes them on as ordinary characters.
 :::
+
+## `cure map`
+
+Prints the endpoints, workers, services, and models of a project, and how they are connected. It reads the
+code; it does not run the program. Build the project once first.
+
+```text
+Endpoints (2)
+  GET / -> Greeting  Program.cs:3
+  GET /todo -> IEnumerable<Todo>  Todo/TodoEndpoints.cs:8
+      TodoService (scoped)
+
+Services (1)
+  TodoService (scoped)  Todo/TodoService.cs:4
+      used by GET /todo
+```
+
+`cure map TodoService` shows only the parts with that text in their name. `--json` prints everything for
+another program. What Cure cannot read, such as a registration inside a package, is listed as a note instead
+of being left out. The [VS Code extension](/start/vscode#the-architecture-panel) shows the same map as a panel
+and a drawing.
 
 ## Language
 

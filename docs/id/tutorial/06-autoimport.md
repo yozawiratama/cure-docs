@@ -411,7 +411,8 @@ proyek dengan `cure new ... --no-autoimport`, atau setel `"enabled": false` di `
 `<CureAutoImport>false</CureAutoImport>` di berkas proyek. `using` yang kamu tulis sendiri selalu
 menang: AutoImport hanya bekerja pada nama yang belum terikat.
 
-Editor tidak menjalankan resolver. Editor menampilkan impor dari `cure build` terakhirmu, jadi nama
-yang baru kamu ketik tetap bergaris bawah sampai kamu build. Lihat [Batas](/id/limits).
+Di VS Code dengan [extension Cure](/id/start/vscode), sebuah nama dikenal sebentar sesudah berkasnya kamu
+simpan. Editor lain menampilkan impor dari `cure build` terakhirmu, jadi nama baru tetap bergaris bawah di sana
+sampai kamu build. Lihat [Batas](/id/limits).
 
 Lanjut: [Worker dengan TaskScope](/id/tutorial/07-worker).

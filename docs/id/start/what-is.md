@@ -25,7 +25,7 @@ Logonya `.CURE`, dibaca "dotcure" seperti `.NET` dibaca "dotnet". Versi ini 0.1,
 - **Pustaka**: `Cure.Async` (`TaskScope`, `CureChannel`), `Cure.Memory` (`MemoryBuffer`),
   `Cure.Hosting`, `Cure.AspNetCore`, `Cure.Diagnostics`.
 - **AutoImport**: pakai tipe dan fungsi milik proyek dan dependensinya tanpa menulis `using`. Diselesaikan saat build; dua kandidat menghentikan build, tidak ditebak. Menyala secara bawaan.
-- **Extension VS Code**.
+- **[Extension VS Code](/id/start/vscode)**: editor mengikuti setiap penyimpanan tanpa build, perbaikan sekali klik, dan panel yang menunjukkan susunan programmu.
 
 ## Sistem yang didukung
 

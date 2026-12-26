@@ -11,6 +11,7 @@ cure <command> [options]
 | `cure upgrade` | Beri proyek lama folder `cure/` versi ini; yang lama disimpan. Lihat [`cure upgrade`](#cure-upgrade) |
 | `cure add [nama\|id-paket][@versi]` | Tambah paket NuGet. Nama pendek (`Sqlite`) diambil dari daftar yang terbawa bersama `cure` versi ini dan dicetak bersama id paketnya; nama bertitik dipakai apa adanya; nama pendek yang tidak ada di daftar ditolak, tidak dikirim ke NuGet. `--id` memakai nama persis sebagai id paket. Di terminal, `cure add` tanpa nama menampilkan nama pendek untuk dipilih |
 | `cure list` | Tampilkan paket di proyek ini, dibaca dari berkas proyek. `--all` menampilkan semua nama pendek yang dikenal `cure` versi ini, bertanda `[x]` bila proyek sudah punya paketnya |
+| `cure map [nama]` | Tampilkan isi program dan siapa memakai siapa. Lihat [`cure map`](#cure-map) |
 | `cure dev` | Jalankan aplikasi (`dotnet run`). Tombolnya ada di [`cure dev`](#cure-dev) |
 | `cure build` | Bangun proyek (`dotnet build`) |
 | `cure test` | Jalankan tes (`dotnet test`) |
@@ -21,8 +22,9 @@ cure <command> [options]
 | `cure benchmark` | Jalankan proyek benchmark |
 | `cure help [perintah]` | Daftar perintah, atau bantuan satu perintah. Sama dengan `--help` |
 
-Ada empat perintah lagi yang dipanggil oleh build, bukan oleh kamu: `cure autoimport resolve`,
-`cure json resolve`, `cure api resolve`, dan `cure wire resolve`. Keempatnya tidak ditampilkan di
+Ada lima perintah lagi yang dipanggil program lain, bukan oleh kamu. Build memakai `cure autoimport resolve`,
+`cure json resolve`, `cure api resolve`, dan `cure wire resolve`; extension VS Code memakai `cure editor`.
+Kelimanya tidak ditampilkan di
 `cure help`; masing-masing tetap menjawab `--help`.
 
 Perintah yang tidak ada tidak pernah ditebak. Kalau mirip dengan perintah yang ada, atau itu kata yang
@@ -81,6 +83,23 @@ Opsi yang tidak dikenal `cure` pada `build`, `test`, dan `dev` diteruskan ke `do
 `-p:Nama=nilai` tidak perlu dikutip di PowerShell, cmd, maupun bash. Bila nilainya berspasi, pakai kutip
 ganda: `"-p:Nama=dua kata"`. Kutip tunggal tidak bekerja di cmd: ia diteruskan sebagai huruf biasa.
 :::
+
+## `cure map`
+
+Mencetak endpoint, worker, service, dan model sebuah proyek, dan bagaimana semuanya terhubung. Ia membaca
+kodenya, tidak menjalankan programnya. Build proyeknya sekali dulu.
+
+```text
+Endpoints (2)
+  GET / -> Greeting  Program.cs:3
+  GET /todo -> IEnumerable<Todo>  Todo/TodoEndpoints.cs:8
+      TodoService (scoped)
+```
+
+`cure map TodoService` hanya menampilkan bagian yang namanya memuat teks itu. `--json` mencetak semuanya untuk
+program lain. Yang tidak bisa dibaca Cure, misalnya pendaftaran di dalam paket, ditulis sebagai catatan, bukan
+dihilangkan. [Extension VS Code](/id/start/vscode#panel-arsitektur) menampilkan peta yang sama sebagai panel dan
+gambar.
 
 ## Bahasa
 

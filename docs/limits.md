@@ -14,7 +14,7 @@ This page separates what has been proven from what has not. State as of 23 Decem
 | Explicit fallback in an environment without .NET | `passed-clean` |
 | `cure` installed as a tool, used outside the repository | every tutorial on this site was run that way, on Windows and on Linux |
 | The feed script for non-Windows hosts (`eng/pack.sh`) | run on Ubuntu 24.04; the tutorial's Linux tool came from it |
-| VS Code extension | 18 checks in VS Code 1.151 on Windows with an isolated profile; dialog answers injected by a script |
+| VS Code extension | 42 checks in VS Code on Windows with an isolated profile, 24 of them next to the C# extension; dialog answers injected by a script |
 
 ## Not proven
 
@@ -67,12 +67,13 @@ a separate machine. No truly separate machine has been used.
   compilation. That includes CI and Docker builds.
 - **The worker smoke proves start, not work.** It passes once every hosted service has started. A
   background service that throws a moment later is not caught by it.
-- **AutoImport** has only the `strict` mode and is not integrated with editors: a name typed since the
-  last `cure build` stays underlined until the next one. It does not see code written by source
+- **AutoImport** has only the `strict` mode. In VS Code a new name is known a moment after you save; in other
+  editors it stays underlined until the next `cure build`. It does not see code written by source
   generators, does not cover nested types by their short name, and does not use static members of .NET
   itself. It adds about 1.5 to 2 seconds to a build after a source change (measured on the API template);
   a build with nothing changed skips it.
-- **The VS Code extension** gives no IntelliSense or debugging.
+- **The VS Code extension** needs the C# extension for IntelliSense and debugging. The architecture map shows
+  what is written in the code, not what a package registers while the program runs.
 - **Language.** Terminal messages are English or Indonesian (`CURE_LANG=id`). Manifests, analyzer and
   AutoImport diagnostics, and library exception messages are English only.
 

@@ -87,7 +87,7 @@ Cure.Async.0.1.0.nupkg                       0.01 MB
 Cure.Diagnostics.0.1.0.nupkg                 0.01 MB
 Cure.Hosting.0.1.0.nupkg                     0.01 MB
 Cure.Memory.0.1.0.nupkg                      0.00 MB
-dotcure.0.1.0.nupkg                      5.57 MB
+dotcure.0.1.0.nupkg                      5.61 MB
 Feed: C:\path\to\dotcure\artifacts\feed
 ```
 
@@ -97,7 +97,7 @@ Cure.Async.0.1.0.nupkg     0.01 MB
 Cure.Diagnostics.0.1.0.nupkg     0.01 MB
 Cure.Hosting.0.1.0.nupkg     0.01 MB
 Cure.Memory.0.1.0.nupkg     0.00 MB
-dotcure.0.1.0.nupkg     5.57 MB
+dotcure.0.1.0.nupkg     5.61 MB
 Feed: /home/dev/path/to/dotcure/artifacts/feed
 ```
 

@@ -14,7 +14,7 @@ Halaman ini memisahkan yang sudah dibuktikan dari yang belum. Keadaan per 23 Des
 | Fallback eksplisit di lingkungan tanpa .NET | `passed-clean` |
 | `cure` terpasang sebagai tool, dipakai di luar repo | seluruh tutorial di situs ini dijalankan begitu, di Windows dan di Linux |
 | Skrip feed untuk host non-Windows (`eng/pack.sh`) | dijalankan di Ubuntu 24.04; tool Linux untuk tutorial berasal dari sana |
-| Extension VS Code | 18 pemeriksaan di VS Code 1.151 pada Windows dengan profil terisolasi; jawaban dialog disuntikkan skrip |
+| Extension VS Code | 42 pemeriksaan di VS Code pada Windows dengan profil terisolasi, 24 di antaranya bersama extension C#; jawaban dialog disuntikkan skrip |
 
 ## Belum terbukti
 
@@ -66,12 +66,13 @@ bukan mesin terpisah. Mesin yang sungguh terpisah belum pernah dipakai.
   Itu termasuk build di CI dan Docker.
 - **Smoke worker membuktikan start, bukan kerja.** Ia lulus begitu semua hosted service menyala.
   Layanan latar yang melempar galat sesaat kemudian tidak tertangkap olehnya.
-- **AutoImport** hanya punya mode `strict` dan belum terintegrasi dengan editor: nama yang diketik sejak
-  `cure build` terakhir tetap bergaris bawah sampai build berikutnya. Ia tidak melihat kode yang ditulis
+- **AutoImport** hanya punya mode `strict`. Di VS Code nama baru dikenal sebentar sesudah kamu menyimpan; di
+  editor lain ia tetap bergaris bawah sampai `cure build` berikutnya. Ia tidak melihat kode yang ditulis
   source generator, tidak menjangkau tipe bersarang lewat nama pendeknya, dan tidak memakai anggota
   statis milik .NET sendiri. Ia menambah sekitar 1,5–2 detik pada build setelah sumber berubah (diukur pada
   templat API); build tanpa perubahan melewatinya.
-- **Extension VS Code** tidak memberi IntelliSense atau debug.
+- **Extension VS Code** membutuhkan extension C# untuk IntelliSense dan debug. Peta arsitektur menunjukkan yang
+  tertulis di kode, bukan yang didaftarkan sebuah paket saat program jalan.
 - **Bahasa.** Pesan terminal berbahasa Inggris atau Indonesia (`CURE_LANG=id`). Manifest, diagnostik
   analyzer dan AutoImport, serta pesan exception pustaka hanya berbahasa Inggris.
 
